@@ -279,33 +279,34 @@ export default {
       "agoDays": "hace {{count}} d"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "Estudio vertical 9:16 automático para TikTok, Shorts y Reels",
-          "heroTitleA": "Del directo a las redes.",
-          "heroTitleB": "Sin editar.",
-          "heroDesc": "StreamPulse Clips transforma automáticamente tus clips de Twitch y Kick en vídeos verticales 9:16 para TikTok, YouTube Shorts e Instagram Reels.",
-          "openStudio": "Abrir estudio 9:16",
-          "ctaNote": "100 % gratis en tu navegador · Sin cuenta requerida",
-          "mockupCam": "Cámara detectada",
-          "mockupGame": "Juego 16:9 reencuadrado",
-          "mockupSubtitles": "Subtítulos sincronizados con IA",
-          "feat1Title": "Encuadre inteligente 9:16",
-          "feat1Body": "Detección automática de cámara y juego. Sin bandas negras en móviles.",
-          "feat2Title": "Subtítulos animados con IA",
-          "feat2Body": "Transcripción instantánea y animaciones dinámicas palabra por palabra.",
-          "feat3Title": "Exportación directa a TikTok, Reels, Shorts",
-          "feat3Body": "Descarga inmediata en HD 1080x1920 a 60 FPS sin marca de agua.",
-          "recentTitle": "Clips recientes",
-          "clearHistory": "Borrar",
-          "openInSp": "Editar en 9:16",
-          "remove": "Quitar de la lista",
-          "featuresTitle": "¿Por qué StreamPulse Clips?",
-          "openInSpLabel": "Editar {{name}} en 9:16 (pestaña nueva)",
-          "emptyHint": "Aún no hay clips. En un clip de Twitch, pulsa el botón de StreamPulse Clips del reproductor: aparecerá aquí.",
-          "clearConfirm": "¿Borrar todos los clips recientes?",
-          "cancel": "Cancelar",
-          "removed": "Clip quitado de la lista"
+      "title": "StreamPulse Clips",
+      "tagline": "Estudio vertical 9:16 automático para TikTok, Shorts y Reels",
+      "heroTitleA": "Del directo a las redes.",
+      "heroTitleB": "Sin editar.",
+      "heroDesc": "StreamPulse Clips transforma automáticamente tus clips de Twitch y Kick en vídeos verticales 9:16 para TikTok, YouTube Shorts e Instagram Reels.",
+      "openStudio": "Abrir estudio 9:16",
+      "ctaNote": "100 % gratis en tu navegador · Sin cuenta requerida",
+      "mockupCam": "Cámara detectada",
+      "mockupGame": "Juego 16:9 reencuadrado",
+      "mockupSubtitles": "Subtítulos sincronizados con IA",
+      "feat1Title": "Encuadre inteligente 9:16",
+      "feat1Body": "Detección automática de cámara y juego. Sin bandas negras en móviles.",
+      "feat2Title": "Subtítulos animados con IA",
+      "feat2Body": "Transcripción instantánea y animaciones dinámicas palabra por palabra.",
+      "feat3Title": "Exportación directa a TikTok, Reels, Shorts",
+      "feat3Body": "Descarga inmediata en HD 1080x1920 a 60 FPS sin marca de agua.",
+      "recentTitle": "Clips recientes",
+      "clearHistory": "Borrar",
+      "openInSp": "Editar en 9:16",
+      "remove": "Quitar de la lista",
+      "featuresTitle": "¿Por qué StreamPulse Clips?",
+      "openInSpLabel": "Editar {{name}} en 9:16 (pestaña nueva)",
+      "emptyHint": "Aún no hay clips. En un clip de Twitch, pulsa el botón de StreamPulse Clips del reproductor: aparecerá aquí.",
+      "clearConfirm": "¿Borrar todos los clips recientes?",
+      "cancel": "Cancelar",
+      "removed": "Clip quitado de la lista",
+      "openOnYoutube": "Abrir en YouTube",
+      "openOnYoutubeLabel": "Abrir {{name}} en YouTube (nueva pestaña)"
     },
     "plus": {
       "perkFxCount": "{{badges}} efectos de insignia y {{names}} de nombre, visibles en el chat de Twitch.",
@@ -999,6 +1000,10 @@ export default {
       "settings": "Ajustes"
     },
     "refresh": "Actualizar",
+    "resize": {
+      "grip": "Arrastra para cambiar el tamaño · doble clic: tamaño original",
+      "detach": "Abrir en una ventana"
+    },
     "greetingLiveCount": {
       "one": "{{count}} streamer en directo",
       "many": "{{count}} streamers en directo",
@@ -1174,7 +1179,9 @@ export default {
       "syncTitle": "Sincronizar entre mis dispositivos",
       "syncDescription": "Tus streamers, ajustes e idioma siguen el perfil de tu navegador, sin cuenta ni servidor de StreamPulse. Tiempo de visualización, puntos y Drops se quedan en este dispositivo.",
       "syncStatus": "Última sincronización: {{time}}",
-      "syncError": "Sincronización en pausa: se alcanzó el límite de almacenamiento del navegador, acorta tu lista de streamers."
+      "syncError": "Sincronización en pausa: se alcanzó el límite de almacenamiento del navegador, acorta tu lista de streamers.",
+      "youtubeClipTitle": "Clips en YouTube",
+      "youtubeClipDescription": "Añade un botón de Clip al reproductor de YouTube (directos y vídeos) para capturar los últimos segundos (Instant Replay), grabar en directo y recortar antes de descargar."
     },
     "watchTime": {
       "totalTime": "Tiempo total",
@@ -1226,7 +1233,9 @@ export default {
       "fastForwardDisabled": "Botón de avance rápido desactivado.",
       "watchTimeEnabled": "Recuento del tiempo de visualización activado.",
       "watchTimeDisabled": "Recuento del tiempo de visualización desactivado.",
-      "languageUpdated": "Idioma actualizado."
+      "languageUpdated": "Idioma actualizado.",
+      "youtubeClipEnabled": "Botón de Clip de YouTube activado.",
+      "youtubeClipDisabled": "Botón de Clip de YouTube desactivado."
     },
     "errors": {
       "generic": "Se ha producido un error. Vuelve a intentarlo en un momento; si se repite, cierra y vuelve a abrir StreamPulse.",
@@ -1723,6 +1732,40 @@ export default {
     "previews": {
       "live": "EN DIRECTO",
       "loading": "Cargando…"
+    },
+    "youtubeClip": {
+      "btnLabel": "Hacer clip (Instant Replay · Alt+X) · Clic derecho: opciones",
+      "btnReady": "Hacer clip ({{seconds}}s listos · Alt+X)",
+      "recBtnStart": "Grabar en directo (REC)",
+      "btnRecording": "Detener grabación REC",
+      "menuInstant": "Capturar los últimos segundos",
+      "menuInstantReady": "Hacer clip ({{seconds}}s listos)",
+      "menuRecStart": "Grabación manual (REC)",
+      "menuRecStop": "Detener grabación (REC)",
+      "menuBuffer30": "Búfer retroactivo: 30 s",
+      "menuBuffer60": "Búfer retroactivo: 60 s",
+      "menuBufferPause": "Pausar búfer retroactivo",
+      "menuBufferResume": "Reanudar búfer retroactivo",
+      "recBadgeStop": "Terminar",
+      "modalTitle": "Crear un clip de YouTube",
+      "close": "Cerrar",
+      "titleLabel": "Título del clip",
+      "titlePlaceholder": "Ponle un título a tu clip...",
+      "trimStart": "Inicio",
+      "trimEnd": "Fin",
+      "trimDuration": "Duración",
+      "presetAll": "Todo",
+      "mutedNotice": "El sonido del reproductor estaba silenciado durante la captura.",
+      "copyLink": "Copiar enlace con marca de tiempo",
+      "linkCopied": "Enlace de YouTube copiado",
+      "download": "Descargar clip",
+      "exporting": "Recortando clip... {{percent}} %",
+      "cancelExport": "Cancelar",
+      "savedToast": "Clip guardado y añadido a la pestaña Clips",
+      "bufferEmpty": "El búfer aún está vacío. Reproduce unos segundos o usa el botón REC.",
+      "errorProtected": "Contenido protegido: no se puede capturar este vídeo.",
+      "errorUnsupported": "Este navegador no admite la captura de vídeo.",
+      "errorExport": "No se pudo recortar el clip. Inténtalo de nuevo o descarga el clip completo."
     }
   }
 };

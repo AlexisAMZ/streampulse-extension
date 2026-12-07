@@ -280,33 +280,34 @@ export default {
       "agoDays": "{{count}} дн. назад"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "Автоматическая вертикальная студия 9:16 для TikTok, Shorts и Reels",
-          "heroTitleA": "Со стрима в соцсети.",
-          "heroTitleB": "Без монтажа.",
-          "heroDesc": "StreamPulse Clips автоматически превращает клипы Twitch и Kick в яркие вертикальные видео 9:16 для TikTok, YouTube Shorts и Instagram Reels.",
-          "openStudio": "Открыть студию 9:16",
-          "ctaNote": "100% бесплатно в браузере · Без регистрации",
-          "mockupCam": "Камера обнаружена",
-          "mockupGame": "Геймплей 16:9 перекадрирован",
-          "mockupSubtitles": "Субтитры с ИИ-синхронизацией",
-          "feat1Title": "Умное кадрирование 9:16",
-          "feat1Body": "Автоматическое определение лица стримера и игры. Без черных полос на смартфонах.",
-          "feat2Title": "Анимированные ИИ-субтитры",
-          "feat2Body": "Мгновенная расшифровка и пословная анимация для удержания внимания.",
-          "feat3Title": "Прямой экспорт для TikTok, Reels, Shorts",
-          "feat3Body": "Мгновенное скачивание в HD 1080x1920 60 FPS без водяных знаков.",
-          "recentTitle": "Недавние клипы",
-          "clearHistory": "Очистить",
-          "openInSp": "Монтировать в 9:16",
-          "remove": "Убрать из списка",
-          "featuresTitle": "Преимущества StreamPulse Clips",
-          "openInSpLabel": "Редактировать {{name}} в 9:16 (новая вкладка)",
-          "emptyHint": "Клипов пока нет. На странице клипа Twitch нажмите кнопку StreamPulse Clips в плеере: клип появится здесь.",
-          "clearConfirm": "Очистить все недавние клипы?",
-          "cancel": "Отмена",
-          "removed": "Клип убран из списка"
+      "title": "StreamPulse Clips",
+      "tagline": "Автоматическая вертикальная студия 9:16 для TikTok, Shorts и Reels",
+      "heroTitleA": "Со стрима в соцсети.",
+      "heroTitleB": "Без монтажа.",
+      "heroDesc": "StreamPulse Clips автоматически превращает клипы Twitch и Kick в яркие вертикальные видео 9:16 для TikTok, YouTube Shorts и Instagram Reels.",
+      "openStudio": "Открыть студию 9:16",
+      "ctaNote": "100% бесплатно в браузере · Без регистрации",
+      "mockupCam": "Камера обнаружена",
+      "mockupGame": "Геймплей 16:9 перекадрирован",
+      "mockupSubtitles": "Субтитры с ИИ-синхронизацией",
+      "feat1Title": "Умное кадрирование 9:16",
+      "feat1Body": "Автоматическое определение лица стримера и игры. Без черных полос на смартфонах.",
+      "feat2Title": "Анимированные ИИ-субтитры",
+      "feat2Body": "Мгновенная расшифровка и пословная анимация для удержания внимания.",
+      "feat3Title": "Прямой экспорт для TikTok, Reels, Shorts",
+      "feat3Body": "Мгновенное скачивание в HD 1080x1920 60 FPS без водяных знаков.",
+      "recentTitle": "Недавние клипы",
+      "clearHistory": "Очистить",
+      "openInSp": "Монтировать в 9:16",
+      "remove": "Убрать из списка",
+      "featuresTitle": "Преимущества StreamPulse Clips",
+      "openInSpLabel": "Редактировать {{name}} в 9:16 (новая вкладка)",
+      "emptyHint": "Клипов пока нет. На странице клипа Twitch нажмите кнопку StreamPulse Clips в плеере: клип появится здесь.",
+      "clearConfirm": "Очистить все недавние клипы?",
+      "cancel": "Отмена",
+      "removed": "Клип убран из списка",
+      "openOnYoutube": "Открыть на YouTube",
+      "openOnYoutubeLabel": "Открыть {{name}} на YouTube (новая вкладка)"
     },
     "plus": {
       "perkFxCount": "{{badges}} эффектов значка и {{names}} эффектов ника в чате Twitch.",
@@ -1007,6 +1008,10 @@ export default {
       "settings": "Настройки"
     },
     "refresh": "Обновить",
+    "resize": {
+      "grip": "Потяните, чтобы изменить размер · двойной щелчок: исходный размер",
+      "detach": "Открыть в отдельном окне"
+    },
     "greetingLiveCount": {
       "one": "{{count}} стример в эфире",
       "few": "Стримеров в эфире: {{count}}",
@@ -1183,7 +1188,9 @@ export default {
       "syncTitle": "Синхронизировать между моими устройствами",
       "syncDescription": "Твои стримеры, настройки и язык следуют за профилем браузера, без аккаунта и без сервера StreamPulse. Время просмотра, баллы и Drops остаются на этом устройстве.",
       "syncStatus": "Последняя синхронизация: {{time}}",
-      "syncError": "Синхронизация приостановлена: достигнут лимит хранилища браузера, сократите список стримеров."
+      "syncError": "Синхронизация приостановлена: достигнут лимит хранилища браузера, сократите список стримеров.",
+      "youtubeClipTitle": "Клипы на YouTube",
+      "youtubeClipDescription": "Добавляет кнопку «Клип» в плеер YouTube (стримы и видео) для захвата последних секунд (Instant Replay), записи в реальном времени и обрезки перед скачиванием."
     },
     "watchTime": {
       "totalTime": "Общее время",
@@ -1235,7 +1242,9 @@ export default {
       "fastForwardDisabled": "Кнопка перемотки выключена.",
       "watchTimeEnabled": "Подсчёт времени просмотра включён.",
       "watchTimeDisabled": "Подсчёт времени просмотра выключен.",
-      "languageUpdated": "Язык обновлён."
+      "languageUpdated": "Язык обновлён.",
+      "youtubeClipEnabled": "Кнопка клипов YouTube включена.",
+      "youtubeClipDisabled": "Кнопка клипов YouTube выключена."
     },
     "errors": {
       "generic": "Что-то пошло не так. Попробуй ещё раз через минуту; если ошибка повторится, закрой и снова открой StreamPulse.",
@@ -1734,6 +1743,40 @@ export default {
     "previews": {
       "live": "В ЭФИРЕ",
       "loading": "Загрузка…"
+    },
+    "youtubeClip": {
+      "btnLabel": "Клип (Instant Replay · Alt+X) · ПКМ: опции",
+      "btnReady": "Клип ({{seconds}}с готово · Alt+X)",
+      "recBtnStart": "Записать (REC)",
+      "btnRecording": "Остановить запись REC",
+      "menuInstant": "Сохранить последние секунды",
+      "menuInstantReady": "Сделать клип ({{seconds}}с готово)",
+      "menuRecStart": "Ручная запись (REC)",
+      "menuRecStop": "Остановить запись (REC)",
+      "menuBuffer30": "Буфер повтора: 30 с",
+      "menuBuffer60": "Буфер повтора: 60 с",
+      "menuBufferPause": "Приостановить буфер",
+      "menuBufferResume": "Возобновить буфер",
+      "recBadgeStop": "Готово",
+      "modalTitle": "Создать клип YouTube",
+      "close": "Закрыть",
+      "titleLabel": "Название клипа",
+      "titlePlaceholder": "Дай название клипу...",
+      "trimStart": "Начало",
+      "trimEnd": "Конец",
+      "trimDuration": "Длина",
+      "presetAll": "Всё",
+      "mutedNotice": "Звук плеера был выключен во время захвата.",
+      "copyLink": "Скопировать ссылку с таймкодом",
+      "linkCopied": "Ссылка YouTube с таймкодом скопирована",
+      "download": "Скачать клип",
+      "exporting": "Обрезка клипа... {{percent}} %",
+      "cancelExport": "Отмена",
+      "savedToast": "Клип сохранён и добавлен во вкладку «Клипы»",
+      "bufferEmpty": "Буфер пока пуст. Посмотри видео пару секунд или нажми кнопку REC.",
+      "errorProtected": "Защищённый контент: захват этого видео невозможен.",
+      "errorUnsupported": "Захват видео не поддерживается в этом браузере.",
+      "errorExport": "Не удалось обрезать клип. Попробуй снова или скачай клип целиком."
     }
   }
 };

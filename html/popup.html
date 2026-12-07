@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StreamPulse</title>
+    <!-- Taille choisie avec la poignée, posée avant le premier rendu. -->
+    <script src="../js/popup-size-boot.js"></script>
     <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/popup.css" />
     <link rel="stylesheet" href="../css/settings-pager.css" />
@@ -11,6 +13,7 @@
     <link rel="stylesheet" href="../css/clips-tab.css" />
     <link rel="stylesheet" href="../css/fx-effects.css" />
     <link rel="stylesheet" href="../css/theme-gta6.css" />
+    <link rel="stylesheet" href="../css/popup-resize.css" />
   </head>
   <body data-theme="dark">
     <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
@@ -22,12 +25,12 @@
         <button id="open-plus" class="plus-badge" type="button" data-i18n-attr-title="popup.plus.open" data-i18n-attr-ariaLabel="popup.plus.open" title="Découvrir l'abonnement StreamPulse+" aria-label="Découvrir l'abonnement StreamPulse+"><svg class="plus-badge-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg><svg class="plus-badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span data-i18n="popup.plus.badge">PLUS</span></button>
       </div>
       <nav class="tabs" role="tablist" data-i18n-attr-ariaLabel="popup.osd.tabsLabel">
-        <button id="tab-streamers" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="streamers-view" data-tab="streamers" data-i18n="popup.tabs.streamers">Streamers</button>
-        <button id="tab-history" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="history" data-i18n="popup.tabs.history">Historique</button>
-        <button id="tab-clips" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="clips-universe" data-tab="clips" tabindex="-1"><span data-i18n="popup.osd.menuClips">Clips</span></button>
-        <button id="tab-drops" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="drops" tabindex="-1"><span data-i18n="popup.osd.menuDrops">Drops</span><span class="new-dot" data-new="drops" hidden><span class="visually-hidden" data-i18n="popup.news.new">Nouveau</span></span></button>
-        <button id="tab-badges" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="badges" tabindex="-1"><span data-i18n="popup.osd.menuBadges">Badges</span><span class="new-dot" data-new="badges" hidden><span class="visually-hidden" data-i18n="popup.news.new">Nouveau</span></span></button>
-        <button id="tab-settings" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="settings" data-i18n="popup.tabs.settings">Réglages</button>
+        <button id="tab-streamers" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="streamers-view" data-tab="streamers"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span class="tab-label" data-i18n="popup.tabs.streamers">Streamers</span></button>
+        <button id="tab-history" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="history"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="tab-label" data-i18n="popup.tabs.history">Historique</span></button>
+        <button id="tab-clips" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="clips-universe" data-tab="clips" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="tab-label" data-i18n="popup.osd.menuClips">Clips</span></button>
+        <button id="tab-drops" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="drops" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg><span class="tab-label" data-i18n="popup.osd.menuDrops">Drops</span><span class="new-dot" data-new="drops" hidden><span class="visually-hidden" data-i18n="popup.news.new">Nouveau</span></span></button>
+        <button id="tab-badges" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="badges" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14.2-1 7.8 4-2 4 2-1-7.8"/></svg><span class="tab-label" data-i18n="popup.osd.menuBadges">Badges</span><span class="new-dot" data-new="badges" hidden><span class="visually-hidden" data-i18n="popup.news.new">Nouveau</span></span></button>
+        <button id="tab-settings" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="settings-section" data-tab="settings"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="tab-label" data-i18n="popup.tabs.settings">Réglages</span></button>
       </nav>
       <div class="topbar-end">
         <span class="stat-pill stat-points" data-i18n-attr-title="popup.stats.pointsClaimed" title="Points récupérés">
@@ -43,6 +46,9 @@
         <button id="header-patch-notes" type="button" class="icon-button news-button" data-i18n-attr-title="popup.osd.changelog" data-i18n-attr-ariaLabel="popup.osd.changelog" title="Nouveautés" aria-label="Nouveautés">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>
           <span class="unread-dot" id="header-patch-dot" hidden></span>
+        </button>
+        <button id="open-window" type="button" class="icon-button window-button" title="Ouvrir dans une fenêtre" aria-label="Ouvrir dans une fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="m20 4-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
         </button>
         <button id="refresh-button" type="button" class="icon-button" data-i18n-attr-title="popup.refresh" data-i18n-attr-ariaLabel="popup.refresh" title="Actualiser" aria-label="Actualiser">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
@@ -199,7 +205,7 @@
       <footer class="dock" id="add-bar">
         <div class="platform-picker" id="platform-picker" role="group" data-i18n-attr-ariaLabel="popup.platformSelectorLabel"></div>
         <p class="platform-hint" id="chzzk-hint" hidden data-i18n="popup.errors.chzzkHint">Chrome va te demander l'accès à chzzk.naver.com. C'est uniquement pour voir si cette chaîne est en live.</p>
-        <button id="open-bulk-add" type="button" class="button button-quiet" data-i18n="popup.bulkAdd.open">Ajouter plusieurs streamers</button>
+        <button id="open-bulk-add" type="button" class="button button-quiet" data-i18n-attr-title="popup.bulkAdd.open" title="Ajouter plusieurs streamers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span class="dock-label" data-i18n="popup.bulkAdd.open">Ajouter plusieurs streamers</span></button>
         <form id="add-streamer-form" autocomplete="off" class="add-form">
           <label for="streamer-input" class="visually-hidden" data-i18n="popup.addStreamerTitleBase">Ajouter un streamer</label>
           <div class="add-field">
@@ -209,9 +215,9 @@
           </div>
           <p id="feedback-message" class="feedback-message" hidden></p>
         </form>
-        <button id="open-recap" type="button" class="button button-ghost">
+        <button id="open-recap" type="button" class="button button-ghost" data-i18n-attr-title="popup.cplus.recap" title="Mon récap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 14v2M12 10v6M16 12v4"/></svg>
-          <span data-i18n="popup.cplus.recap">Mon récap</span>
+          <span class="dock-label" data-i18n="popup.cplus.recap">Mon récap</span>
         </button>
       </footer>
 
@@ -642,6 +648,13 @@
               <span class="settings-description" data-i18n="popup.settings.pipButtonDescription">Ajouter un bouton au lecteur pour regarder le live dans une mini-fenêtre.</span>
             </span>
             <input id="pref-pip-button" type="checkbox" role="switch" />
+          </label>
+          <label class="settings-toggle">
+            <span class="settings-text">
+              <span class="settings-title" data-i18n="popup.settings.youtubeClipTitle">Clips sur YouTube</span>
+              <span class="settings-description" data-i18n="popup.settings.youtubeClipDescription">Ajoute un bouton Clip au lecteur YouTube (lives et vidéos) pour capturer les dernières secondes (Instant Replay), enregistrer en direct et découper avant téléchargement.</span>
+            </span>
+            <input id="pref-youtube-clip" type="checkbox" role="switch" />
           </label>
           <div class="field-stack">
             <div class="field-head">
@@ -1491,6 +1504,7 @@
           <div class="clips-sources">
             <span class="clips-source"><img src="../images/platforms/twitch.svg" alt="" width="22" height="22" /></span>
             <span class="clips-source"><img src="../images/platforms/kick.svg" alt="" width="22" height="22" /></span>
+            <span class="clips-source"><img src="../images/platforms/youtube.svg" alt="" width="22" height="22" /></span>
           </div>
           <span class="clips-flow"></span>
           <div class="clips-phone">
@@ -1507,6 +1521,8 @@
       </div>
     </section>
 
+    <!-- Poignée de redimensionnement (js/popup-resize.js), absente en fenêtre détachée. -->
+    <div class="resize-grip" id="resize-grip" role="button" tabindex="0" data-side="left" title="Tirer pour redimensionner" aria-label="Tirer pour redimensionner"></div>
     <script type="module" src="../js/popup.js"></script>
   </body>
 </html>

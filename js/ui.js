@@ -327,7 +327,8 @@ function loadThumbnail(streamer, active, image, width, height, onFail, { priorit
 function alertToggle(className, streamer, alert, callbacks, withLabel) {
   const enabled = streamer[alert.key] !== false;
   const node = button(className, { icon: alert.icon, label: t(alert.hint) });
-  if (withLabel) node.append(document.createTextNode(t(alert.label)));
+  // Libellé dans un span : la popup étroite le masque et garde l'icône (css/popup-resize.css).
+  if (withLabel) node.append(el("span", "alert-label", t(alert.label)));
   node.setAttribute("aria-pressed", String(enabled));
   node.addEventListener("click", async () => {
     const next = node.getAttribute("aria-pressed") !== "true";

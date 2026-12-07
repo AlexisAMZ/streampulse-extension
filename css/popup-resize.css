@@ -1,0 +1,228 @@
+/* Popup redimensionnable (direction B « Grille »).
+
+   - Taille : --popup-w / --popup-h, posées avant le premier rendu par
+     js/popup-size-boot.js et changées par la poignée (js/popup-resize.js).
+     Sans réglage, 780 × 600 : la V7 ne bouge pas.
+   - Fenêtre détachée et onglets (?layout=window) : html.is-window, la page
+     remplit sa fenêtre, sans poignée ni bouton « fenêtre ».
+   - body est le conteneur « popup » : toutes les adaptations passent par des
+     @container, qui marchent pareil dans la popup, la fenêtre et le banc. */
+
+html { width: var(--popup-w, 780px); height: var(--popup-h, 600px); }
+html.is-window { width: 100%; min-width: 400px; height: 100%; min-height: 420px; }
+body { width: 100%; height: 100%; container: popup / size; }
+html.is-resizing,
+html.is-resizing * { cursor: nwse-resize !important; user-select: none !important; }
+html.is-resizing .resize-grip[data-side="left"],
+html.is-resizing .resize-grip[data-side="left"] * { cursor: nesw-resize !important; }
+
+/* ── Poignée et bouton « fenêtre » ───────────────────────────────────────── */
+.resize-grip {
+  position: absolute;
+  z-index: 60;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  color: var(--text-3);
+  cursor: nwse-resize;
+  touch-action: none;
+  --dot: radial-gradient(circle, currentColor 1.3px, transparent 1.7px);
+}
+.resize-grip[data-side="right"] {
+  inset-inline-end: auto;
+  right: 0;
+  background: var(--dot) 12px 12px / 5px 5px no-repeat, var(--dot) 7px 12px / 5px 5px no-repeat, var(--dot) 12px 7px / 5px 5px no-repeat, var(--dot) 2px 12px / 5px 5px no-repeat, var(--dot) 7px 7px / 5px 5px no-repeat, var(--dot) 12px 2px / 5px 5px no-repeat;
+}
+.resize-grip[data-side="left"] {
+  left: 0;
+  cursor: nesw-resize;
+  background: var(--dot) 1px 12px / 5px 5px no-repeat, var(--dot) 6px 12px / 5px 5px no-repeat, var(--dot) 1px 7px / 5px 5px no-repeat, var(--dot) 11px 12px / 5px 5px no-repeat, var(--dot) 6px 7px / 5px 5px no-repeat, var(--dot) 1px 2px / 5px 5px no-repeat;
+}
+.resize-grip:hover,
+.resize-grip:focus-visible,
+html.is-resizing .resize-grip { color: var(--lcd); }
+html.is-window .resize-grip,
+html.is-window .window-button { display: none; }
+
+/* ── Barre du haut : onglets en icônes quand elle déborde (popup-layout.js) ── */
+.tab-icon { display: none; }
+.topbar.is-icons .tabs { gap: 2px; }
+.topbar.is-icons .tab-button { justify-content: center; width: 32px; border-radius: 9px; }
+.topbar.is-icons .tab-icon { display: block; width: 16px; height: 16px; }
+.topbar.is-icons .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.topbar.is-icons .tab-button.active { background: rgba(255, 255, 255, 0.14); box-shadow: none; }
+body.is-settings .topbar.is-icons .tab-button.active { background: var(--surface-2); }
+.topbar.is-icons .unread-dot,
+.topbar.is-icons .new-dot { inset-inline-end: 2px; }
+.topbar.is-bare .brand-name { display: none; }
+
+/* ── Dock : icônes seules quand la place manque ─────────────────────────── */
+#open-bulk-add svg { display: none; }
+#open-recap svg,
+#open-bulk-add svg { width: 15px; height: 15px; }
+
+/* ── Grande popup ou fenêtre : les lives passent en grille ───────────────── */
+/* La bande des lives mesure sa propre hauteur : assez haute pour plus d'une
+   ligne de cartes, elle devient une grille qui défile verticalement. À la
+   taille V7 (780 × 600), elle reste une bande horizontale. */
+.live-strip { container: lives / size; }
+@container lives (min-height: 236px) {
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+    align-content: start;
+    gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .strip::-webkit-scrollbar { display: block; width: 6px; }
+  .mini,
+  .skeleton-card { flex: none; width: auto; height: auto; aspect-ratio: 204 / 132; }
+  .strip-more { display: none !important; }
+}
+
+/* Fenêtre haute : la scène grandit un peu avec elle, les lives prennent le reste. */
+@container popup (min-height: 680px) {
+  .home { grid-template-rows: clamp(300px, 300px + (100cqh - 600px) * 0.3, 400px) 46px minmax(0, 1fr) 60px; }
+  .home:has(> .ask:not([hidden])) { grid-template-rows: clamp(300px, 300px + (100cqh - 600px) * 0.3, 400px) 62px minmax(0, 1fr) 60px; }
+  .greeting-title { font-size: clamp(30px, 2.6cqw, 40px); }
+}
+@container popup (min-width: 1000px) {
+  .greeting { max-width: 720px; }
+}
+
+/* ── Petite popup : tout l'accueil défile, lives en grille ──────────────── */
+/* Plus étroite ou plus basse que la V7 : la scène passe en flux (bonjour en
+   haut, live mis en avant en dessous), la ligne d'activité se replie, les
+   lives forment une grille de 2 colonnes ou plus, et la barre d'ajout reste
+   collée en bas. Rien n'est écrasé : ce qui ne tient pas défile. */
+@container popup (max-width: 659px) or (max-height: 589px) {
+  .topbar { background: linear-gradient(180deg, rgba(11, 12, 34, 0.96) 0%, rgba(11, 12, 34, 0.82) 100%); }
+  body.is-settings .topbar { background: var(--surface); }
+
+  .home,
+  .home:has(> .ask:not([hidden])) { display: flex; flex-direction: column; height: 100%; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+  .home > * { flex: none; }
+
+  .stage { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 0; padding: 66px 16px 12px; }
+  body.has-trial .stage { padding-top: 100px; }
+  .greeting,
+  body.has-trial .greeting { position: relative; top: auto; inset-inline-start: auto; max-width: none; }
+  .stage:has(> .stage-pager:not([hidden])) .greeting { padding-inline-end: 128px; }
+  .greeting-title { font-size: clamp(22px, 6.4cqw, 30px); }
+  .greeting-hint { margin-top: 6px; font-size: 12px; }
+  .stage-pager { top: 66px; }
+  body.has-trial .stage-pager { top: 100px; }
+  .stage-feature { position: relative; inset: auto; }
+  .stage-empty { max-width: none; }
+
+  .activity { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 2px; overflow: visible; }
+  .search-trigger { flex: 1 1 150px; width: auto; }
+  .ask { margin-block: 10px 2px; padding-block: 8px; }
+
+  .live-strip { display: block; container-type: normal; }
+  .strip-head { height: 40px; }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 10px;
+    overflow: visible;
+    padding-bottom: 14px;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .mini,
+  .skeleton-card { flex: none; width: auto; height: auto; aspect-ratio: 204 / 132; }
+  .strip-more { display: none !important; }
+
+  .dock { position: sticky; z-index: 5; bottom: 0; height: 60px; margin-top: auto; }
+  .trial-strip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* La feuille « toutes les chaînes » suit la popup, pas le défilement de l'accueil. */
+  .sheet-scrim { position: fixed; }
+  .sheet { position: fixed; height: min(480px, 100cqh - 48px); }
+}
+
+/* Étroite : boutons du live mis en avant sur leur propre ligne, libellés en icônes. */
+@container popup (max-width: 659px) {
+  .feature { flex-wrap: wrap; align-items: center; row-gap: 12px; }
+  .feature-text { flex: 1 1 calc(100% - 70px); }
+  .feature-alerts { margin-inline-start: auto; }
+  .alert-label { display: none; }
+  .alert-toggle { padding: 0 8px; }
+
+  #open-bulk-add,
+  #open-recap { width: 40px; padding: 0; }
+  #open-bulk-add svg { display: block; }
+  .dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Côté gauche : place pour la poignée de coin. */
+  .dock { gap: 8px; padding-left: 18px; padding-right: 12px; }
+
+  .strip-head { gap: 10px; }
+  .strip-title { flex: none; white-space: nowrap; }
+  .strip-head .segmented { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+}
+@container popup (max-width: 479px) {
+  .trial-strip { gap: 8px; padding-inline-start: 10px; }
+  .watch-button { padding: 0 12px; }
+}
+
+/* ── Réglages et onglets du menu (Historique, Drops, Badges…) ───────────── */
+/* La grille de l'historique prend autant de colonnes que la largeur permet :
+   trois à la taille V7, plus dans une grande fenêtre, deux en petite popup. */
+.history-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@container popup (min-width: 1000px) {
+  .menu-panel:not(.history-panel) { max-width: 720px; }
+}
+
+/* Étroite : la colonne des rubriques ne garde que les icônes (le nom reste
+   lu par les lecteurs d'écran et s'affiche au survol, js/popup-resize.js). */
+@container popup (max-width: 659px) {
+  .menu { grid-template-columns: 56px minmax(0, 1fr); }
+  .menu-nav { padding: 10px 6px; scrollbar-width: none; }
+  .menu-tab { position: relative; justify-content: center; gap: 0; padding: 0; }
+  .menu-tab > span[data-i18n] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-tab .new-dot-inline { position: absolute; top: 6px; inset-inline-end: 6px; margin: 0; }
+  .menu-panel { padding: 16px 16px 20px; }
+  .settings-filter { padding: 10px 16px; }
+  .history-head { flex-wrap: wrap; row-gap: 10px; margin-inline: 12px; }
+  .history-head .segmented { margin-inline-start: 0; }
+  .history-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding-inline: 12px; }
+}
+@container popup (max-width: 659px) {
+  .pts-head { flex-wrap: wrap; row-gap: 8px; }
+}
+
+/* ── Onglet Clips : le téléphone d'illustration laisse la place au texte ── */
+@container popup (max-width: 599px) {
+  .clips-scroll { grid-template-columns: minmax(0, 1fr); padding-inline: 20px; }
+  .clips-visual { display: none; }
+}
+
+/* ── Grilles des réglages et vue StreamPulse+ en petite popup ──────────── */
+@container popup (max-width: 659px) {
+  .referral-tiers,
+  .pts-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-picker { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .badge-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .smart-layout,
+  .pts-detail-bottom,
+  .layout-grid { grid-template-columns: minmax(0, 1fr); }
+  .pts-row { grid-template-columns: 22px 24px minmax(0, 1fr) 80px 56px; gap: 8px; }
+  button.pts-row { grid-template-columns: 22px 24px minmax(0, 1fr) 80px 56px 10px; }
+  .plus-menu-status { flex-wrap: wrap; }
+  .plus-menu-status .settings-description { flex-basis: calc(100% - 60px); }
+
+  /* StreamPulse+ : l'offre puis le paiement, l'un sous l'autre, et la vue défile. */
+  .plus-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; align-content: start; padding: 66px 16px 20px; overflow-y: auto; }
+  .plus-main,
+  .plus-side { grid-column: 1; grid-row: auto; min-height: auto; overflow: visible; }
+  .plus-close { top: 62px; inset-inline-end: 12px; z-index: 2; }
+  .plus-offer { margin-top: 8px; }
+  .plus-title { padding-inline-end: 40px; font-size: 26px; }
+}

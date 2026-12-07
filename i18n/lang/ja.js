@@ -277,33 +277,34 @@ export default {
       "agoDays": "{{count}}日前"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "TikTok、Shorts、Reels向けの自動9:16縦型動画スタジオ",
-          "heroTitleA": "配信からSNSへ。",
-          "heroTitleB": "編集いらず。",
-          "heroDesc": "StreamPulse ClipsはTwitchやKickのクリップをTikTok、YouTube Shorts、Instagram Reels向けの魅力的な9:16縦型動画に自動変換します。",
-          "openStudio": "9:16スタジオを開く",
-          "ctaNote": "ブラウザ上で完全無料 · アカウント登録不要",
-          "mockupCam": "カメラを検出",
-          "mockupGame": "16:9ゲーム画面を自動調整",
-          "mockupSubtitles": "AI同期字幕",
-          "feat1Title": "スマートな9:16フレーミング",
-          "feat1Body": "配信者カメラとゲーム画面を自動認識。スマホ全画面で黒帯なし。",
-          "feat2Title": "AIによるアニメーション字幕",
-          "feat2Body": "瞬時に音声をテキスト化し、テンポの良い単語アニメーションを生成。",
-          "feat3Title": "TikTok、Reels、Shortsへ直接書き出し",
-          "feat3Body": "ウォーターマークなしで1080x1920 60 FPS HDの即時ダウンロードが可能。",
-          "recentTitle": "最近のクリップ",
-          "clearHistory": "消去",
-          "openInSp": "9:16で編集",
-          "remove": "リストから削除",
-          "featuresTitle": "StreamPulse Clipsの特長",
-          "openInSpLabel": "{{name}}を9:16で編集（新しいタブ）",
-          "emptyHint": "クリップはまだありません。Twitchのクリップでプレーヤーの StreamPulse Clips ボタンをクリックすると、ここに表示されます。",
-          "clearConfirm": "最近のクリップをすべて消去しますか？",
-          "cancel": "キャンセル",
-          "removed": "クリップをリストから削除しました"
+      "title": "StreamPulse Clips",
+      "tagline": "TikTok、Shorts、Reels向けの自動9:16縦型動画スタジオ",
+      "heroTitleA": "配信からSNSへ。",
+      "heroTitleB": "編集いらず。",
+      "heroDesc": "StreamPulse ClipsはTwitchやKickのクリップをTikTok、YouTube Shorts、Instagram Reels向けの魅力的な9:16縦型動画に自動変換します。",
+      "openStudio": "9:16スタジオを開く",
+      "ctaNote": "ブラウザ上で完全無料 · アカウント登録不要",
+      "mockupCam": "カメラを検出",
+      "mockupGame": "16:9ゲーム画面を自動調整",
+      "mockupSubtitles": "AI同期字幕",
+      "feat1Title": "スマートな9:16フレーミング",
+      "feat1Body": "配信者カメラとゲーム画面を自動認識。スマホ全画面で黒帯なし。",
+      "feat2Title": "AIによるアニメーション字幕",
+      "feat2Body": "瞬時に音声をテキスト化し、テンポの良い単語アニメーションを生成。",
+      "feat3Title": "TikTok、Reels、Shortsへ直接書き出し",
+      "feat3Body": "ウォーターマークなしで1080x1920 60 FPS HDの即時ダウンロードが可能。",
+      "recentTitle": "最近のクリップ",
+      "clearHistory": "消去",
+      "openInSp": "9:16で編集",
+      "remove": "リストから削除",
+      "featuresTitle": "StreamPulse Clipsの特長",
+      "openInSpLabel": "{{name}}を9:16で編集（新しいタブ）",
+      "emptyHint": "クリップはまだありません。Twitchのクリップでプレーヤーの StreamPulse Clips ボタンをクリックすると、ここに表示されます。",
+      "clearConfirm": "最近のクリップをすべて消去しますか？",
+      "cancel": "キャンセル",
+      "removed": "クリップをリストから削除しました",
+      "openOnYoutube": "YouTubeで開く",
+      "openOnYoutubeLabel": "{{name}} をYouTubeで開く（新しいタブ）"
     },
     "plus": {
       "perkFxCount": "Twitch チャットで見えるバッジエフェクト {{badges}} 種と名前エフェクト {{names}} 種。",
@@ -983,6 +984,10 @@ export default {
       "settings": "設定"
     },
     "refresh": "更新",
+    "resize": {
+      "grip": "ドラッグでサイズ変更 · ダブルクリックで元のサイズ",
+      "detach": "ウィンドウで開く"
+    },
     "greetingLiveCount": {
       "other": "{{count}}人のストリーマーが配信中"
     },
@@ -1156,7 +1161,9 @@ export default {
       "syncTitle": "デバイス間で同期",
       "syncDescription": "配信者・設定・言語がブラウザのプロファイルに追随します。アカウントも StreamPulse のサーバーも不要です。視聴時間・ポイント・ドロップはこの端末に残ります。",
       "syncStatus": "最終同期：{{time}}",
-      "syncError": "同期を一時停止中：ブラウザの保存容量の上限に達したため、配信者リストを減らしてください。"
+      "syncError": "同期を一時停止中：ブラウザの保存容量の上限に達したため、配信者リストを減らしてください。",
+      "youtubeClipTitle": "YouTubeクリップ",
+      "youtubeClipDescription": "YouTubeプレーヤー（ライブと動画）にクリップボタンを追加し、直前の数秒をキャプチャ（Instant Replay）、手動録画、トリミングしてダウンロードできます。"
     },
     "watchTime": {
       "totalTime": "合計時間",
@@ -1208,7 +1215,9 @@ export default {
       "fastForwardDisabled": "早送りボタンが無効になっています。",
       "watchTimeEnabled": "視聴時間の記録をオンにしました。",
       "watchTimeDisabled": "視聴時間の記録をオフにしました。",
-      "languageUpdated": "言語が更新されました。"
+      "languageUpdated": "言語が更新されました。",
+      "youtubeClipEnabled": "YouTubeクリップボタンを有効にしました。",
+      "youtubeClipDisabled": "YouTubeクリップボタンを無効にしました。"
     },
     "errors": {
       "generic": "エラーが発生しました。少し待ってからもう一度お試しください。繰り返す場合は、StreamPulse を閉じて開き直してください。",
@@ -1701,6 +1710,40 @@ export default {
     "previews": {
       "live": "ライブ",
       "loading": "読み込み中…"
+    },
+    "youtubeClip": {
+      "btnLabel": "クリップ（Instant Replay · Alt+X） · 右クリック：オプション",
+      "btnReady": "クリップ（{{seconds}}秒準備完了 · Alt+X）",
+      "recBtnStart": "録画を開始（REC）",
+      "btnRecording": "REC録画を停止",
+      "menuInstant": "直前の数秒をクリップ",
+      "menuInstantReady": "クリップ作成（{{seconds}}秒準備完了）",
+      "menuRecStart": "手動録画（REC）",
+      "menuRecStop": "録画を停止（REC）",
+      "menuBuffer30": "リプレイバッファ：30秒",
+      "menuBuffer60": "リプレイバッファ：60秒",
+      "menuBufferPause": "バッファを一時停止",
+      "menuBufferResume": "バッファを再開",
+      "recBadgeStop": "終了",
+      "modalTitle": "YouTubeクリップを作成",
+      "close": "閉じる",
+      "titleLabel": "クリップのタイトル",
+      "titlePlaceholder": "クリップのタイトルを入力...",
+      "trimStart": "開始",
+      "trimEnd": "終了",
+      "trimDuration": "長さ",
+      "presetAll": "すべて",
+      "mutedNotice": "キャプチャ中、プレーヤーの音声はミュートでした。",
+      "copyLink": "タイムスタンプ付きリンクをコピー",
+      "linkCopied": "タイムスタンプ付きYouTubeリンクをコピーしました",
+      "download": "クリップをダウンロード",
+      "exporting": "トリミング中... {{percent}}%",
+      "cancelExport": "キャンセル",
+      "savedToast": "クリップを保存し、クリップタブに追加しました",
+      "bufferEmpty": "バッファはまだ空です。数秒再生するか、RECボタンを使用してください。",
+      "errorProtected": "保護されたコンテンツのため、この動画はキャプチャできません。",
+      "errorUnsupported": "このブラウザでは動画キャプチャに対応していません。",
+      "errorExport": "クリップをトリミングできませんでした。再試行するか全体をダウンロードしてください。"
     }
   }
 };

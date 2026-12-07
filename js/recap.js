@@ -502,7 +502,28 @@ function wirePlatformChips() {
   });
 }
 
+// ─── Mise en page ────────────────────────────────────────────────────────────
+
+/** Marge haute de la colonne collée (top: 28px dans recap.css) et respiration en bas. */
+const SIDE_PIN_MARGIN = 56;
+
+/**
+ * La colonne de réglages ne reste collée en haut que si elle tient dans la
+ * fenêtre : plus haute, elle garderait le bouton Télécharger hors d'atteinte
+ * jusqu'en bas de la page. Recalculé à chaque redimensionnement de la fenêtre
+ * ou de la colonne (langue, période, bouton Partager qui apparaît).
+ */
+function pinSideWhenItFits() {
+  const side = document.querySelector(".recap-side");
+  if (!side) return;
+  const update = () => side.classList.toggle("is-pinned", side.offsetHeight + SIDE_PIN_MARGIN <= window.innerHeight);
+  new ResizeObserver(update).observe(side);
+  window.addEventListener("resize", update);
+  update();
+}
+
 async function init() {
+  pinSideWhenItFits();
   await initI18n();
   applyTranslations(document);
   document.documentElement.lang = getCurrentLanguage();

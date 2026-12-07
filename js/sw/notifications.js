@@ -29,7 +29,7 @@ export const OPEN_POPUP_URL = "streampulse:popup";
 
 /** Ouvre le popup ; sans chrome.action.openPopup (ancien navigateur, refus), le popup s'ouvre dans un onglet. */
 function openPopupFromNotification() {
-  const fallback = () => chrome.tabs.create({ url: chrome.runtime.getURL("html/popup.html") });
+  const fallback = () => chrome.tabs.create({ url: chrome.runtime.getURL("html/popup.html?layout=window") });
   if (typeof chrome.action?.openPopup !== "function") {
     fallback();
     return;

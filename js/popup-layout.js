@@ -33,21 +33,37 @@ function normalize(value) {
 }
 
 /**
- * Libellés longs (allemand, russe…) ou onglets ajoutés : si la barre du haut
- * déborde, on retire d'abord la durée de visionnage, puis le compteur de points.
+ * Libellés longs (allemand, russe…), onglets ajoutés ou popup rétrécie avec la
+ * poignée : tant que la barre du haut déborde, on la resserre par étapes. D'abord
+ * la durée de visionnage, puis les onglets passent en icônes, puis le compteur de
+ * points, enfin le nom StreamPulse à côté du logo.
  */
+const TOPBAR_STEPS = ["is-tight", "is-icons", "is-tighter", "is-bare"];
+
 function fitTopbar() {
   const bar = document.querySelector(".topbar");
   if (!bar) return;
-  // Déborde dès que la fin de la barre mord sur la marge droite.
+  // Déborde dès que la fin de la barre mord sur sa marge de fin : la droite,
+  // ou la gauche en arabe (de droite à gauche).
   const overflows = () => {
-    const end = bar.querySelector(".topbar-end")?.getBoundingClientRect().right || 0;
-    return end > bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight) + 1;
+    const end = bar.querySelector(".topbar-end")?.getBoundingClientRect();
+    if (!end) return false;
+    const box = bar.getBoundingClientRect();
+    const style = getComputedStyle(bar);
+    if (style.direction === "rtl") return end.left < box.left + parseFloat(style.paddingLeft) - 1;
+    return end.right > box.right - parseFloat(style.paddingRight) + 1;
   };
-  bar.classList.remove("is-tight", "is-tighter");
-  if (!overflows()) return;
-  bar.classList.add("is-tight");
-  if (overflows()) bar.classList.add("is-tighter");
+  bar.classList.remove(...TOPBAR_STEPS);
+  for (const step of TOPBAR_STEPS) {
+    if (!overflows()) break;
+    bar.classList.add(step);
+  }
+  // Onglets en icônes : le nom passe dans l'infobulle.
+  const iconic = bar.classList.contains("is-icons");
+  bar.querySelectorAll(".tab-button").forEach((tab) => {
+    if (iconic) tab.title = tab.querySelector(".tab-label")?.textContent.trim() || "";
+    else tab.removeAttribute("title");
+  });
 }
 
 /** Réordonne le DOM et masque ce qui doit l'être ; les éléments inconnus gardent leur place en fin. */
@@ -204,7 +220,8 @@ export async function initLayout() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(fitTopbar);
     });
-    document.querySelectorAll(".tabs, .topbar-end").forEach((element) => observer.observe(element));
+    // La barre elle-même aussi : elle rétrécit avec la popup (poignée, fenêtre détachée).
+    document.querySelectorAll(".topbar, .tabs, .topbar-end").forEach((element) => observer.observe(element));
   }
   const stored = await chrome.storage.local.get(LAYOUT_KEY);
   layout = normalize(stored[LAYOUT_KEY]);

@@ -37,10 +37,12 @@ export function handleOpenSettings(request, sender, sendResponse) {
   try {
     // Cible optionnelle : le popup lit ?menu=<panneau> et ouvre les
     // réglages sur cette rubrique (bouton « Page complète » du tiroir).
+    // layout=window : dans un onglet, la page remplit la fenêtre au lieu
+    // de garder la taille de la popup (js/popup-size-boot.js).
     const settingsPanel = String(request.panel || "");
-    const settingsUrl =
-      chrome.runtime.getURL("html/popup.html") +
-      (settingsPanel ? "?menu=" + encodeURIComponent(settingsPanel) : "");
+    const params = new URLSearchParams({ layout: "window" });
+    if (settingsPanel) params.set("menu", settingsPanel);
+    const settingsUrl = chrome.runtime.getURL("html/popup.html") + "?" + params;
     chrome.tabs.create({ url: settingsUrl });
     sendResponse({ success: true });
   } catch (e) {

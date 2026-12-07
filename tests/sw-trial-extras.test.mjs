@@ -173,7 +173,7 @@ test("clic sur le rappel : ouvre le popup, et à défaut le popup dans un onglet
   await NotificationCenter.handleClicked("n2");
   await new Promise((resolve) => setTimeout(resolve, 0));
   const tab = fake.calls.find(([name]) => name === "tabs.create");
-  assert.equal(tab[1].url, "chrome-extension://test-extension-id/html/popup.html");
+  assert.equal(tab[1].url, "chrome-extension://test-extension-id/html/popup.html?layout=window");
 });
 
 // ─── Point sur l'icône (canvas hors écran simulé) ────────────────────────────

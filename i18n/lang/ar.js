@@ -282,33 +282,34 @@ export default {
       "agoDays": "قبل {{count}} ي"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "استوديو عمودي 9:16 تلقائي لمنصات TikTok وShorts وReels",
-          "heroTitleA": "من البث المباشر إلى المنصات الاجتماعية.",
-          "heroTitleB": "دون عناء المونتاج.",
-          "heroDesc": "يقوم StreamPulse Clips بتحويل مقاطع Twitch وKick تلقائيًا إلى مقاطع فيديو عمودية جذابة بنسبة 9:16 لمنصات TikTok وYouTube Shorts وInstagram Reels.",
-          "openStudio": "فتح استوديو 9:16",
-          "ctaNote": "مجاني 100% في المتصفح · لا يلزم إنشاء حساب",
-          "mockupCam": "تم اكتشاف الكاميرا",
-          "mockupGame": "إعادة تأطير شاشة اللعب 16:9",
-          "mockupSubtitles": "ترجمة فورية متزامنة بالذكاء الاصطناعي",
-          "feat1Title": "تأطير ذكي 9:16",
-          "feat1Body": "اكتشاف تلقائي لكاميرا صانع المحتوى واللعبة. دون حواف سوداء على الهاتف.",
-          "feat2Title": "ترجمة نصية تفاعلية بالذكاء الاصطناعي",
-          "feat2Body": "نسخ صوتي فوري وحركات كلمة بكلمة لزيادة التفاعل.",
-          "feat3Title": "تصدير مباشر إلى TikTok وReels وShorts",
-          "feat3Body": "تنزيل فوري بدقة HD 1080x1920 ومعدل 60 إطارًا بالثانية دون علامة مائية.",
-          "recentTitle": "المقاطع الحديثة",
-          "clearHistory": "مسح",
-          "openInSp": "تعديل بنسبة 9:16",
-          "remove": "إزالة من القائمة",
-          "featuresTitle": "لماذا StreamPulse Clips؟",
-          "openInSpLabel": "تعديل {{name}} بنسبة 9:16 (تبويب جديد)",
-          "emptyHint": "لا توجد مقاطع بعد. في مقطع من Twitch، انقر زر StreamPulse Clips في المشغّل وسيظهر هنا.",
-          "clearConfirm": "هل تريد مسح كل المقاطع الأخيرة؟",
-          "cancel": "إلغاء",
-          "removed": "أُزيل المقطع من القائمة"
+      "title": "StreamPulse Clips",
+      "tagline": "استوديو عمودي 9:16 تلقائي لمنصات TikTok وShorts وReels",
+      "heroTitleA": "من البث المباشر إلى المنصات الاجتماعية.",
+      "heroTitleB": "دون عناء المونتاج.",
+      "heroDesc": "يقوم StreamPulse Clips بتحويل مقاطع Twitch وKick تلقائيًا إلى مقاطع فيديو عمودية جذابة بنسبة 9:16 لمنصات TikTok وYouTube Shorts وInstagram Reels.",
+      "openStudio": "فتح استوديو 9:16",
+      "ctaNote": "مجاني 100% في المتصفح · لا يلزم إنشاء حساب",
+      "mockupCam": "تم اكتشاف الكاميرا",
+      "mockupGame": "إعادة تأطير شاشة اللعب 16:9",
+      "mockupSubtitles": "ترجمة فورية متزامنة بالذكاء الاصطناعي",
+      "feat1Title": "تأطير ذكي 9:16",
+      "feat1Body": "اكتشاف تلقائي لكاميرا صانع المحتوى واللعبة. دون حواف سوداء على الهاتف.",
+      "feat2Title": "ترجمة نصية تفاعلية بالذكاء الاصطناعي",
+      "feat2Body": "نسخ صوتي فوري وحركات كلمة بكلمة لزيادة التفاعل.",
+      "feat3Title": "تصدير مباشر إلى TikTok وReels وShorts",
+      "feat3Body": "تنزيل فوري بدقة HD 1080x1920 ومعدل 60 إطارًا بالثانية دون علامة مائية.",
+      "recentTitle": "المقاطع الحديثة",
+      "clearHistory": "مسح",
+      "openInSp": "تعديل بنسبة 9:16",
+      "remove": "إزالة من القائمة",
+      "featuresTitle": "لماذا StreamPulse Clips؟",
+      "openInSpLabel": "تعديل {{name}} بنسبة 9:16 (تبويب جديد)",
+      "emptyHint": "لا توجد مقاطع بعد. في مقطع من Twitch، انقر زر StreamPulse Clips في المشغّل وسيظهر هنا.",
+      "clearConfirm": "هل تريد مسح كل المقاطع الأخيرة؟",
+      "cancel": "إلغاء",
+      "removed": "أُزيل المقطع من القائمة",
+      "openOnYoutube": "فتح على YouTube",
+      "openOnYoutubeLabel": "فتح {{name}} على YouTube (علامة تبويب جديدة)"
     },
     "plus": {
       "perkFxCount": "{{badges}} تأثير للشارات و{{names}} تأثير لأسماء المستخدمين، تظهر في دردشة Twitch.",
@@ -1023,6 +1024,10 @@ export default {
       "settings": "الإعدادات"
     },
     "refresh": "تحديث",
+    "resize": {
+      "grip": "اسحب لتغيير الحجم · نقرة مزدوجة: الحجم الأصلي",
+      "detach": "فتح في نافذة"
+    },
     "greetingLiveCount": {
       "zero": "{{count}} بثّاثين يبثون الآن",
       "one": "{{count}} بثّاث يبث الآن",
@@ -1201,7 +1206,9 @@ export default {
       "syncTitle": "المزامنة بين أجهزتي",
       "syncDescription": "يتبع بثّاثوك وإعداداتك ولغتك ملف متصفحك، بلا حساب وبلا خادم StreamPulse. يبقى وقت المشاهدة والنقاط وDrops على هذا الجهاز.",
       "syncStatus": "آخر مزامنة: {{time}}",
-      "syncError": "توقفت المزامنة: بلغ تخزين المتصفح حدّه، قلّص قائمة بثّاثيك."
+      "syncError": "توقفت المزامنة: بلغ تخزين المتصفح حدّه، قلّص قائمة بثّاثيك.",
+      "youtubeClipTitle": "مقاطع YouTube",
+      "youtubeClipDescription": "يضيف زر مقطع إلى مشغل YouTube (البث المباشر والفيديوهات) لالتقاط آخر الثواني (Instant Replay) أو التسجيل المباشر وقصه قبل التنزيل."
     },
     "watchTime": {
       "totalTime": "الوقت الكلي",
@@ -1253,7 +1260,9 @@ export default {
       "fastForwardDisabled": "عُطّل زر التقديم السريع.",
       "watchTimeEnabled": "فُعّل متتبّع وقت المشاهدة.",
       "watchTimeDisabled": "عُطّل متتبّع وقت المشاهدة.",
-      "languageUpdated": "تم تحديث اللغة."
+      "languageUpdated": "تم تحديث اللغة.",
+      "youtubeClipEnabled": "تم تفعيل زر مقاطع YouTube.",
+      "youtubeClipDisabled": "تم إيقاف زر مقاطع YouTube."
     },
     "errors": {
       "generic": "حدث خطأ ما. يرجى المحاولة مجددًا.",
@@ -1756,6 +1765,40 @@ export default {
     "previews": {
       "live": "مباشر",
       "loading": "جارٍ التحميل…"
+    },
+    "youtubeClip": {
+      "btnLabel": "مقطع (Instant Replay · Alt+X) · زر أيمن: خيارات",
+      "btnReady": "مقطع ({{seconds}}ث جاهزة · Alt+X)",
+      "recBtnStart": "تسجيل مباشر (REC)",
+      "btnRecording": "إيقاف التسجيل REC",
+      "menuInstant": "التقاط آخر الثواني",
+      "menuInstantReady": "إنشاء مقطع ({{seconds}}ث جاهزة)",
+      "menuRecStart": "تسجيل يدوي (REC)",
+      "menuRecStop": "إيقاف التسجيل (REC)",
+      "menuBuffer30": "ذاكرة الإعادة: 30 ثانية",
+      "menuBuffer60": "ذاكرة الإعادة: 60 ثانية",
+      "menuBufferPause": "إيقاف ذاكرة الإعادة مؤقتًا",
+      "menuBufferResume": "استئناف ذاكرة الإعادة",
+      "recBadgeStop": "إنهاء",
+      "modalTitle": "إنشاء مقطع YouTube",
+      "close": "إغلاق",
+      "titleLabel": "عنوان المقطع",
+      "titlePlaceholder": "اكتب عنوانًا لمقطعك...",
+      "trimStart": "البداية",
+      "trimEnd": "النهاية",
+      "trimDuration": "المدة",
+      "presetAll": "الكل",
+      "mutedNotice": "كان صوت المشغل مكتومًا أثناء الالتقاط.",
+      "copyLink": "نسخ الرابط بالوقت المحدد",
+      "linkCopied": "تم نسخ رابط YouTube بالوقت المحدد",
+      "download": "تنزيل المقطع",
+      "exporting": "جارٍ قص المقطع... {{percent}}%",
+      "cancelExport": "إلغاء",
+      "savedToast": "تم حفظ المقطع وإضافته إلى تبويب المقاطع",
+      "bufferEmpty": "الذاكرة لا تزال فارغة. شغّل الفيديو لبضع ثوانٍ أو استخدم زر REC.",
+      "errorProtected": "محتوى محمي: لا يمكن التقاط هذا الفيديو.",
+      "errorUnsupported": "التقاط الفيديو غير مدعوم في هذا المتصفح.",
+      "errorExport": "تعذر قص المقطع. أعد المحاولة أو نزّل المقطع كاملًا."
     }
   }
 };

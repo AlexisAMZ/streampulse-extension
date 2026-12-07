@@ -277,33 +277,34 @@ export default {
       "agoDays": "{{count}}일 전"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "TikTok, Shorts, Reels를 위한 자동 9:16 세로 편집 스튜디오",
-          "heroTitleA": "방송에서 SNS로 바로.",
-          "heroTitleB": "편집 없이 간편하게.",
-          "heroDesc": "StreamPulse Clips는 Twitch와 Kick 클립을 TikTok, YouTube Shorts, Instagram Reels를 위한 매력적인 9:16 세로 영상으로 자동 변환합니다.",
-          "openStudio": "9:16 스튜디오 열기",
-          "ctaNote": "브라우저에서 100% 무료 · 계정 불필요",
-          "mockupCam": "카메라 감지됨",
-          "mockupGame": "16:9 게임 화면 리프레이밍",
-          "mockupSubtitles": "AI 동기화 자막",
-          "feat1Title": "스마트 9:16 화면 맞춤",
-          "feat1Body": "웹캠과 게임 영역을 자동 인식하여 스마트폰에 꽉 차는 화면 제공.",
-          "feat2Title": "AI 애니메이션 자막",
-          "feat2Body": "즉각적인 음성 인식과 단어 단위 모션 그래픽 자막 적용.",
-          "feat3Title": "TikTok, Reels, Shorts 바로 내보내기",
-          "feat3Body": "워터마크 없는 1080x1920 60 FPS HD 품질로 즉시 다운로드.",
-          "recentTitle": "최근 클립",
-          "clearHistory": "지우기",
-          "openInSp": "9:16으로 편집",
-          "remove": "목록에서 제거",
-          "featuresTitle": "StreamPulse Clips의 장점",
-          "openInSpLabel": "{{name}}을(를) 9:16으로 편집 (새 탭)",
-          "emptyHint": "아직 클립이 없습니다. Twitch 클립에서 플레이어의 StreamPulse Clips 버튼을 클릭하면 여기에 표시됩니다.",
-          "clearConfirm": "최근 클립을 모두 지울까요?",
-          "cancel": "취소",
-          "removed": "클립을 목록에서 제거했습니다"
+      "title": "StreamPulse Clips",
+      "tagline": "TikTok, Shorts, Reels를 위한 자동 9:16 세로 편집 스튜디오",
+      "heroTitleA": "방송에서 SNS로 바로.",
+      "heroTitleB": "편집 없이 간편하게.",
+      "heroDesc": "StreamPulse Clips는 Twitch와 Kick 클립을 TikTok, YouTube Shorts, Instagram Reels를 위한 매력적인 9:16 세로 영상으로 자동 변환합니다.",
+      "openStudio": "9:16 스튜디오 열기",
+      "ctaNote": "브라우저에서 100% 무료 · 계정 불필요",
+      "mockupCam": "카메라 감지됨",
+      "mockupGame": "16:9 게임 화면 리프레이밍",
+      "mockupSubtitles": "AI 동기화 자막",
+      "feat1Title": "스마트 9:16 화면 맞춤",
+      "feat1Body": "웹캠과 게임 영역을 자동 인식하여 스마트폰에 꽉 차는 화면 제공.",
+      "feat2Title": "AI 애니메이션 자막",
+      "feat2Body": "즉각적인 음성 인식과 단어 단위 모션 그래픽 자막 적용.",
+      "feat3Title": "TikTok, Reels, Shorts 바로 내보내기",
+      "feat3Body": "워터마크 없는 1080x1920 60 FPS HD 품질로 즉시 다운로드.",
+      "recentTitle": "최근 클립",
+      "clearHistory": "지우기",
+      "openInSp": "9:16으로 편집",
+      "remove": "목록에서 제거",
+      "featuresTitle": "StreamPulse Clips의 장점",
+      "openInSpLabel": "{{name}}을(를) 9:16으로 편집 (새 탭)",
+      "emptyHint": "아직 클립이 없습니다. Twitch 클립에서 플레이어의 StreamPulse Clips 버튼을 클릭하면 여기에 표시됩니다.",
+      "clearConfirm": "최근 클립을 모두 지울까요?",
+      "cancel": "취소",
+      "removed": "클립을 목록에서 제거했습니다",
+      "openOnYoutube": "YouTube에서 열기",
+      "openOnYoutubeLabel": "{{name}}을(를) YouTube에서 열기 (새 탭)"
     },
     "plus": {
       "perkFxCount": "Twitch 채팅에 보이는 배지 효과 {{badges}}개와 닉네임 효과 {{names}}개.",
@@ -983,6 +984,10 @@ export default {
       "settings": "설정"
     },
     "refresh": "새로 고침",
+    "resize": {
+      "grip": "드래그해서 크기 조절 · 더블클릭하면 원래 크기",
+      "detach": "창으로 열기"
+    },
     "greetingLiveCount": {
       "other": "{{count}}명의 스트리머가 생방송 중입니다"
     },
@@ -1156,7 +1161,9 @@ export default {
       "syncTitle": "내 기기 간 동기화",
       "syncDescription": "스트리머, 설정, 언어가 브라우저 프로필을 따라갑니다. 계정도 StreamPulse 서버도 필요 없습니다. 시청 시간, 포인트, 드롭은 이 기기에 남습니다.",
       "syncStatus": "마지막 동기화: {{time}}",
-      "syncError": "동기화 일시 중지: 브라우저 저장소 한도에 도달했습니다. 스트리머 목록을 줄여 주세요."
+      "syncError": "동기화 일시 중지: 브라우저 저장소 한도에 도달했습니다. 스트리머 목록을 줄여 주세요.",
+      "youtubeClipTitle": "YouTube 클립",
+      "youtubeClipDescription": "YouTube 플레이어(라이브 및 동영상)에 클립 버튼을 추가해 방금 지나간 장면을 저장(Instant Replay)하거나 직접 녹화하고 잘라서 다운로드할 수 있어요."
     },
     "watchTime": {
       "totalTime": "총 소요 시간",
@@ -1208,7 +1215,9 @@ export default {
       "fastForwardDisabled": "빨리 감기 버튼이 비활성화되었습니다.",
       "watchTimeEnabled": "시청 시간 집계를 켰습니다.",
       "watchTimeDisabled": "시청 시간 집계를 껐습니다.",
-      "languageUpdated": "언어가 업데이트되었습니다."
+      "languageUpdated": "언어가 업데이트되었습니다.",
+      "youtubeClipEnabled": "YouTube 클립 버튼이 켜졌어요.",
+      "youtubeClipDisabled": "YouTube 클립 버튼이 꺼졌어요."
     },
     "errors": {
       "generic": "문제가 발생했습니다. 잠시 후 다시 시도하고, 계속되면 StreamPulse를 닫았다가 다시 여세요.",
@@ -1701,6 +1710,40 @@ export default {
     "previews": {
       "live": "생방송",
       "loading": "불러오는 중…"
+    },
+    "youtubeClip": {
+      "btnLabel": "클립 (Instant Replay · Alt+X) · 우클릭: 옵션",
+      "btnReady": "클립 ({{seconds}}초 준비됨 · Alt+X)",
+      "recBtnStart": "녹화 시작 (REC)",
+      "btnRecording": "REC 녹화 중지",
+      "menuInstant": "방금 지나간 장면 클립",
+      "menuInstantReady": "클립 만들기 ({{seconds}}초 준비됨)",
+      "menuRecStart": "수동 녹화 (REC)",
+      "menuRecStop": "녹화 중지 (REC)",
+      "menuBuffer30": "리플레이 버퍼: 30초",
+      "menuBuffer60": "리플레이 버퍼: 60초",
+      "menuBufferPause": "리플레이 버퍼 일시정지",
+      "menuBufferResume": "리플레이 버퍼 재개",
+      "recBadgeStop": "완료",
+      "modalTitle": "YouTube 클립 만들기",
+      "close": "닫기",
+      "titleLabel": "클립 제목",
+      "titlePlaceholder": "클립 제목을 입력하세요...",
+      "trimStart": "시작",
+      "trimEnd": "끝",
+      "trimDuration": "길이",
+      "presetAll": "전체",
+      "mutedNotice": "캡처하는 동안 플레이어 소리가 음소거되어 있었어요.",
+      "copyLink": "타임스탬프 링크 복사",
+      "linkCopied": "타임스탬프 YouTube 링크가 복사되었어요",
+      "download": "클립 다운로드",
+      "exporting": "클립 자르는 중... {{percent}}%",
+      "cancelExport": "취소",
+      "savedToast": "클립이 저장되고 클립 탭에 추가되었어요",
+      "bufferEmpty": "버퍼가 아직 비어 있어요. 몇 초 재생하거나 REC 버튼을 사용하세요.",
+      "errorProtected": "보호된 콘텐츠라 이 동영상은 캡처할 수 없어요.",
+      "errorUnsupported": "이 브라우저에서는 동영상 캡처를 지원하지 않아요.",
+      "errorExport": "클립을 자르지 못했어요. 다시 시도하거나 전체 클립을 다운로드하세요."
     }
   }
 };

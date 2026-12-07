@@ -571,7 +571,7 @@ input[type="checkbox"][role="switch"]:checked::before { background: var(--paper)
 .history-empty-body { max-width: 44ch; color: var(--text-2); }
 
 /* Regarder plus tard : bouton sur la vignette, puis la liste « À voir » sous la grille */
-.watch-later-save { position: absolute; top: 96px; inset-inline-start: 8px; z-index: 2; height: 26px; padding: 0 9px; border-radius: 8px; background: rgba(11, 12, 34, 0.82); color: var(--paper); font-size: 12px; font-weight: 700; opacity: 0; transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.watch-later-save { position: absolute; top: 96px; inset-inline-start: 8px; z-index: 2; max-width: calc(100% - 16px); height: 26px; padding: 0 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 8px; background: rgba(11, 12, 34, 0.82); color: var(--paper); font-size: 12px; font-weight: 700; opacity: 0; transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease; }
 .history-grid > li:hover .watch-later-save,
 .watch-later-save:focus-visible,
 .watch-later-save:disabled { opacity: 1; }
@@ -1500,8 +1500,7 @@ input[type="checkbox"][role="switch"]:indeterminate::before { background: var(--
 .trial-strip { position: absolute; z-index: 19; top: 54px; inset-inline: 16px; display: flex; align-items: center; gap: 12px; padding: 4px 4px 4px 14px; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8); border-radius: 10px; background: var(--lcd); color: var(--lcd-ink); }
 .trial-strip[hidden] { display: none; }
 /* Le bandeau flotte sous la barre : les vues à défilement lui laissent la place. */
-body.has-trial .menu,
-body.has-trial .history { padding-top: 96px; }
+body.has-trial .menu { padding-top: 96px; }
 /* Accueil : le bonjour et les flèches descendent sous le bandeau (le popup Chrome plafonne à 600 px de haut). */
 body.has-trial .greeting,
 body.has-trial .stage-pager { top: 100px; }

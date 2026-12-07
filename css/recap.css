@@ -1,7 +1,10 @@
 /* Recap page: controls on the left, the image being generated on the right. */
 
 .recap { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 44px; }
-.recap-side { position: sticky; top: 28px; display: grid; gap: 26px; }
+.recap-side { display: grid; gap: 26px; }
+/* Collee seulement quand elle tient dans la fenetre (classe posee par recap.js) :
+   plus haute que l'ecran, elle cacherait le bouton Telecharger jusqu'en bas de page. */
+.recap-side.is-pinned { position: sticky; top: 28px; }
 .recap-intro { display: grid; gap: 16px; }
 .page-title { font-size: clamp(44px, 5vw, 68px); }
 
@@ -37,13 +40,21 @@
 .stage {
   display: grid;
   place-items: center;
-  padding: 18px;
   border-radius: 26px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line), 0 50px 80px -50px rgba(0, 0, 0, 0.85);
 }
 .stage { padding: 14px; }
-.stage canvas { display: block; width: 100%; height: auto; border-radius: 14px; }
+/* L'image garde son ratio et tient dans la fenetre en largeur comme en hauteur :
+   sans plafond, le format 9:16 depassait l'ecran quelle que soit sa taille. */
+.stage canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: max(320px, 100dvh - 96px);
+  border-radius: 14px;
+}
 .empty { display: grid; gap: 8px; padding: 36px; }
 .empty-title { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 .empty-body { max-width: 52ch; color: var(--text-2); }
@@ -78,7 +89,7 @@
 
 @media (max-width: 920px) {
   .recap { grid-template-columns: 1fr; gap: 32px; }
-  .recap-side { position: static; }
+  .recap-side.is-pinned { position: static; }
 }
 
 /* StreamPulse+ : le « + » du logo, plus grand que le nom. */

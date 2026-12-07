@@ -1,0 +1,725 @@
+/* StreamPulse YouTube Clipper : boutons lecteur, menu rapide et mini-éditeur épuré.
+   Aligné sur l'univers noir mat de StreamPulse Clips (#0c0c0e, filets 1px, pilule blanche).
+   Variables préfixées --sp-yt-* pour éviter toute collision avec YouTube. */
+
+:root {
+  --sp-yt-bg: #0c0c0e;
+  --sp-yt-surface: #151519;
+  --sp-yt-surface-2: #1d1d23;
+  --sp-yt-border: rgba(255, 255, 255, 0.1);
+  --sp-yt-border-strong: rgba(255, 255, 255, 0.22);
+  --sp-yt-text: #f5f5f7;
+  --sp-yt-text-2: rgba(245, 245, 247, 0.62);
+  --sp-yt-text-3: rgba(245, 245, 247, 0.42);
+  --sp-yt-accent: #f5f5f7;
+  --sp-yt-red: #ff453a;
+  --sp-yt-green: #30d158;
+  --sp-yt-font: "Onest", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-yt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Boutons Clip et REC dans la barre droite du lecteur YouTube (.ytp-right-controls) */
+.sp-yt-clip-btn,
+.sp-yt-rec-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: top !important;
+  width: 40px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  opacity: 0.9;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.sp-yt-clip-btn:hover,
+.sp-yt-rec-btn:hover {
+  opacity: 1;
+}
+
+.sp-yt-clip-btn:focus-visible,
+.sp-yt-rec-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+.sp-yt-clip-btn svg,
+.sp-yt-rec-btn svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+  pointer-events: none;
+}
+
+.sp-yt-clip-btn .sp-yt-buf-dot {
+  position: absolute;
+  top: 10px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sp-yt-green);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.sp-yt-clip-btn.is-buffer-ready .sp-yt-buf-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sp-yt-rec-btn.is-recording {
+  color: var(--sp-yt-red) !important;
+  opacity: 1;
+}
+
+.sp-yt-rec-btn.is-recording svg {
+  animation: spYtPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes spYtPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.86); }
+}
+
+/* Badge REC flottant dans le coin supérieur gauche du lecteur YouTube */
+.sp-yt-rec-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 69, 58, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--sp-yt-text);
+  font-family: var(--sp-yt-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sp-yt-rec-badge:hover {
+  background: rgba(255, 69, 58, 0.2);
+  border-color: var(--sp-yt-red);
+}
+
+.sp-yt-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sp-yt-red);
+  animation: spYtPulse 1.2s infinite ease-in-out;
+}
+
+.sp-yt-rec-stop {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sp-yt-text-2);
+}
+
+/* Menu contextuel rapide (clic droit sur le bouton Clip) */
+.sp-yt-menu {
+  position: fixed;
+  z-index: 2147483500;
+  min-width: 240px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(12, 12, 14, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--sp-yt-border);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--sp-yt-font);
+  color: var(--sp-yt-text);
+  user-select: none;
+}
+
+.sp-yt-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--sp-yt-text);
+  font: 500 13px/1.3 var(--sp-yt-font);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.sp-yt-menu-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.sp-yt-menu-item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.sp-yt-menu-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sp-yt-menu-item svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--sp-yt-text-2);
+}
+
+.sp-yt-menu-kbd {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sp-yt-text-2);
+}
+
+.sp-yt-menu-check {
+  color: var(--sp-yt-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.sp-yt-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--sp-yt-border);
+}
+
+/* Toast de retour */
+.sp-yt-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 2147483647;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--sp-yt-border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  color: var(--sp-yt-text);
+  font: 600 13px/1.35 var(--sp-yt-font);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--sp-yt-ease), transform 200ms var(--sp-yt-ease);
+}
+
+.sp-yt-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sp-yt-toast.is-error {
+  border-color: rgba(255, 69, 58, 0.55);
+}
+
+/* Modale Mini-Éditeur épurée (surface unique, zéro carte imbriquée) */
+.sp-yt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--sp-yt-font);
+  color: var(--sp-yt-text);
+}
+
+.sp-yt-modal {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--sp-yt-bg);
+  border: 1px solid var(--sp-yt-border);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.82);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  animation: spYtModalIn 180ms var(--sp-yt-ease) both;
+}
+
+@keyframes spYtModalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sp-yt-modal * {
+  box-sizing: border-box;
+}
+
+.sp-yt-modal ::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* En-tête minimaliste : une seule ligne, sans badge ni contour superflu */
+.sp-yt-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px 13px 20px;
+  border-bottom: 1px solid var(--sp-yt-border);
+}
+
+.sp-yt-modal-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sp-yt-modal-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sp-yt-text);
+  white-space: nowrap;
+}
+
+.sp-yt-modal-channel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sp-yt-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-yt-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sp-yt-text-2);
+  cursor: pointer;
+  flex: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sp-yt-modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sp-yt-text);
+}
+
+.sp-yt-modal-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sp-yt-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Vidéo bord à bord : le clip reste le centre visuel */
+.sp-yt-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+  background: #000;
+}
+
+.sp-yt-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+/* Corps de contrôle unique, directement sur la surface sombre */
+.sp-yt-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px 18px;
+}
+
+.sp-yt-muted-notice {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffd60a;
+}
+
+/* Barre de temps et raccourcis de durée */
+.sp-yt-trim-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sp-yt-trim-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-yt-text-2);
+}
+
+.sp-yt-trim-range-text {
+  color: var(--sp-yt-text);
+  font-weight: 600;
+}
+
+.sp-yt-trim-sep {
+  color: var(--sp-yt-text-3);
+}
+
+.sp-yt-trim-span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sp-yt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sp-yt-trim-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sp-yt-preset-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--sp-yt-text-2);
+  font: 600 12px/1 var(--sp-yt-font);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sp-yt-preset-btn:hover {
+  color: var(--sp-yt-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sp-yt-preset-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.sp-yt-preset-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Piste de découpe épurée (cadre blanc net, poignées fines) */
+.sp-yt-timeline {
+  position: relative;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--sp-yt-surface-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.sp-yt-timeline-dim-left,
+.sp-yt-timeline-dim-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
+.sp-yt-timeline-dim-left {
+  left: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.sp-yt-timeline-dim-right {
+  right: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.sp-yt-timeline-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  pointer-events: none;
+}
+
+.sp-yt-timeline-playhead {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.sp-yt-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.sp-yt-handle::after {
+  content: "";
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(12, 12, 14, 0.55);
+}
+
+.sp-yt-handle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Barre de progression lors de la découpe */
+.sp-yt-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-yt-progress-wrap[hidden] {
+  display: none;
+}
+
+.sp-yt-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-yt-text-2);
+}
+
+.sp-yt-progress-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.sp-yt-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #fff;
+  transition: width 120ms linear;
+}
+
+/* Pied de modale : titre inline à gauche, actions nettes à droite */
+.sp-yt-modal-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sp-yt-border);
+}
+
+.sp-yt-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sp-yt-border);
+  background: var(--sp-yt-surface);
+  color: var(--sp-yt-text);
+  caret-color: #fff;
+  font: 500 13.5px/1 var(--sp-yt-font);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sp-yt-title-input::placeholder {
+  color: var(--sp-yt-text-3);
+}
+
+.sp-yt-title-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.36);
+  background: var(--sp-yt-surface-2);
+}
+
+.sp-yt-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.sp-yt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: 600 13px/1 var(--sp-yt-font);
+  cursor: pointer;
+  border: 0;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease, opacity 140ms ease;
+}
+
+.sp-yt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sp-yt-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sp-yt-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.sp-yt-btn-icon {
+  width: 38px;
+  padding: 0;
+  background: transparent;
+  color: var(--sp-yt-text-2);
+  border: 1px solid var(--sp-yt-border);
+}
+
+.sp-yt-btn-icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sp-yt-text);
+}
+
+/* Action principale unique : pilule blanche pleine, comme StreamPulse Clips */
+.sp-yt-btn-primary {
+  background: var(--sp-yt-accent);
+  color: #09090b;
+  font-weight: 700;
+  padding: 0 18px;
+}
+
+.sp-yt-btn-primary:hover:not(:disabled) {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.sp-yt-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sp-yt-btn-cancel {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--sp-yt-text-2);
+}
+
+.sp-yt-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sp-yt-text);
+}
+
+@media (max-width: 560px) {
+  .sp-yt-modal-foot {
+    flex-wrap: wrap;
+  }
+  .sp-yt-title-input {
+    flex: 1 1 100%;
+  }
+  .sp-yt-foot-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-yt-modal {
+    animation: none;
+  }
+  .sp-yt-rec-btn.is-recording svg,
+  .sp-yt-rec-dot {
+    animation: none;
+  }
+  .sp-yt-clip-btn,
+  .sp-yt-rec-btn,
+  .sp-yt-clip-btn .sp-yt-buf-dot,
+  .sp-yt-toast,
+  .sp-yt-btn,
+  .sp-yt-progress-bar {
+    transition: none;
+  }
+}

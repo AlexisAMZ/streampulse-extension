@@ -5,7 +5,8 @@
     <!-- Prévisualisation du vrai popup hors extension. Servir la racine du projet,
          puis ouvrir /scripts/dev/popup-harness.html?state=live|offline|empty|many|loading
          &theme=light&lang=en&tab=menu|history&panel=data&next=1&sheet=1&query=lu
-         &plus=1 (licence active) &plusview=1 (écran StreamPulse+) &scrollto=<id> -->
+         &plus=1 (licence active) &plusview=1 (écran StreamPulse+) &scrollto=<id>
+         &size=440x560 (taille choisie à la poignée) &layout=window (fenêtre détachée) -->
     <base href="/html/" />
     <title>StreamPulse · banc du popup</title>
     <link rel="stylesheet" href="../css/tokens.css" />
@@ -37,6 +38,12 @@
 
       await import("/js/popup.js");
       document.dispatchEvent(new Event("DOMContentLoaded"));
+      // &size=440x560 : popup redimensionnée avec la poignée ; &layout=window : fenêtre détachée.
+      const size = /^(\d+)x(\d+)$/.exec(params.get("size") || "");
+      if (size) {
+        document.documentElement.style.setProperty("--popup-w", `${size[1]}px`);
+        document.documentElement.style.setProperty("--popup-h", `${size[2]}px`);
+      }
 
       const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       // popup.js wires its buttons after an async storage read: let it finish.

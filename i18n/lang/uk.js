@@ -280,33 +280,34 @@ export default {
       "agoDays": "{{count}} д тому"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "Автоматична вертикальна студія 9:16 для TikTok, Shorts та Reels",
-          "heroTitleA": "Зі стріму до соцмереж.",
-          "heroTitleB": "Без монтажу.",
-          "heroDesc": "StreamPulse Clips автоматично перетворює кліпи Twitch та Kick на захопливі вертикальні відео 9:16 для TikTok, YouTube Shorts та Instagram Reels.",
-          "openStudio": "Відкрити студію 9:16",
-          "ctaNote": "100% безкоштовно у браузері · Без реєстрації",
-          "mockupCam": "Камеру виявлено",
-          "mockupGame": "Геймплей 16:9 кадровано",
-          "mockupSubtitles": "Субтитри синхронізовані ШІ",
-          "feat1Title": "Розумне кадрування 9:16",
-          "feat1Body": "Автоматичне виявлення веб-камери та гри. Жодних чорних смуг на телефоні.",
-          "feat2Title": "Анімовані субтитри від ШІ",
-          "feat2Body": "Миттєва транскрипція та динамічна анімація слово за словом.",
-          "feat3Title": "Прямий експорт для TikTok, Reels, Shorts",
-          "feat3Body": "Миттєве завантаження в HD 1080x1920 60 FPS без водяного знака.",
-          "recentTitle": "Нещодавні кліпи",
-          "clearHistory": "Очистити",
-          "openInSp": "Монтувати в 9:16",
-          "remove": "Прибрати зі списку",
-          "featuresTitle": "Чому StreamPulse Clips?",
-          "openInSpLabel": "Редагувати {{name}} у 9:16 (нова вкладка)",
-          "emptyHint": "Кліпів поки немає. На сторінці кліпу Twitch натисніть кнопку StreamPulse Clips у програвачі: кліп з’явиться тут.",
-          "clearConfirm": "Очистити всі нещодавні кліпи?",
-          "cancel": "Скасувати",
-          "removed": "Кліп прибрано зі списку"
+      "title": "StreamPulse Clips",
+      "tagline": "Автоматична вертикальна студія 9:16 для TikTok, Shorts та Reels",
+      "heroTitleA": "Зі стріму до соцмереж.",
+      "heroTitleB": "Без монтажу.",
+      "heroDesc": "StreamPulse Clips автоматично перетворює кліпи Twitch та Kick на захопливі вертикальні відео 9:16 для TikTok, YouTube Shorts та Instagram Reels.",
+      "openStudio": "Відкрити студію 9:16",
+      "ctaNote": "100% безкоштовно у браузері · Без реєстрації",
+      "mockupCam": "Камеру виявлено",
+      "mockupGame": "Геймплей 16:9 кадровано",
+      "mockupSubtitles": "Субтитри синхронізовані ШІ",
+      "feat1Title": "Розумне кадрування 9:16",
+      "feat1Body": "Автоматичне виявлення веб-камери та гри. Жодних чорних смуг на телефоні.",
+      "feat2Title": "Анімовані субтитри від ШІ",
+      "feat2Body": "Миттєва транскрипція та динамічна анімація слово за словом.",
+      "feat3Title": "Прямий експорт для TikTok, Reels, Shorts",
+      "feat3Body": "Миттєве завантаження в HD 1080x1920 60 FPS без водяного знака.",
+      "recentTitle": "Нещодавні кліпи",
+      "clearHistory": "Очистити",
+      "openInSp": "Монтувати в 9:16",
+      "remove": "Прибрати зі списку",
+      "featuresTitle": "Чому StreamPulse Clips?",
+      "openInSpLabel": "Редагувати {{name}} у 9:16 (нова вкладка)",
+      "emptyHint": "Кліпів поки немає. На сторінці кліпу Twitch натисніть кнопку StreamPulse Clips у програвачі: кліп з’явиться тут.",
+      "clearConfirm": "Очистити всі нещодавні кліпи?",
+      "cancel": "Скасувати",
+      "removed": "Кліп прибрано зі списку",
+      "openOnYoutube": "Відкрити на YouTube",
+      "openOnYoutubeLabel": "Відкрити {{name}} на YouTube (нова вкладка)"
     },
     "plus": {
       "perkFxCount": "Ефектів значка: {{badges}}, ефектів ніка: {{names}} — їх бачать у чаті Twitch.",
@@ -1007,6 +1008,10 @@ export default {
       "settings": "Налаштування"
     },
     "refresh": "Оновити",
+    "resize": {
+      "grip": "Потягніть, щоб змінити розмір · подвійне клацання: початковий розмір",
+      "detach": "Відкрити в окремому вікні"
+    },
     "greetingLiveCount": {
       "one": "{{count}} стрімер в ефірі",
       "few": "У прямому ефірі: {{count}}",
@@ -1183,7 +1188,9 @@ export default {
       "syncTitle": "Синхронізація між моїми пристроями",
       "syncDescription": "Твої стрімери, налаштування й мова слідують за профілем браузера, без облікового запису й без сервера StreamPulse. Час перегляду, бали та Drops залишаються на цьому пристрої.",
       "syncStatus": "Остання синхронізація: {{time}}",
-      "syncError": "Синхронізацію призупинено: досягнуто ліміту сховища браузера, скоротіть список стрімерів."
+      "syncError": "Синхронізацію призупинено: досягнуто ліміту сховища браузера, скоротіть список стрімерів.",
+      "youtubeClipTitle": "Кліпи на YouTube",
+      "youtubeClipDescription": "Додає кнопку «Кліп» у плеєр YouTube (стріми та відео) для захоплення останніх секунд (Instant Replay), запису наживо й обрізання перед завантаженням."
     },
     "watchTime": {
       "totalTime": "Загальний час",
@@ -1235,7 +1242,9 @@ export default {
       "fastForwardDisabled": "Кнопку «Наздогнати ефір» вимкнено.",
       "watchTimeEnabled": "Облік часу перегляду ввімкнено.",
       "watchTimeDisabled": "Облік часу перегляду вимкнено.",
-      "languageUpdated": "Мову змінено."
+      "languageUpdated": "Мову змінено.",
+      "youtubeClipEnabled": "Кнопку кліпів YouTube увімкнено.",
+      "youtubeClipDisabled": "Кнопку кліпів YouTube вимкнено."
     },
     "errors": {
       "generic": "Сталася помилка. Спробуйте ще раз.",
@@ -1734,6 +1743,40 @@ export default {
     "previews": {
       "live": "В ЕФІРІ",
       "loading": "Завантаження…"
+    },
+    "youtubeClip": {
+      "btnLabel": "Кліп (Instant Replay · Alt+X) · ПКМ: опції",
+      "btnReady": "Кліп ({{seconds}}с готово · Alt+X)",
+      "recBtnStart": "Записати (REC)",
+      "btnRecording": "Зупинити запис REC",
+      "menuInstant": "Зберегти останні секунди",
+      "menuInstantReady": "Зробити кліп ({{seconds}}с готово)",
+      "menuRecStart": "Ручний запис (REC)",
+      "menuRecStop": "Зупинити запис (REC)",
+      "menuBuffer30": "Буфер повтору: 30 с",
+      "menuBuffer60": "Буфер повтору: 60 с",
+      "menuBufferPause": "Призупинити буфер",
+      "menuBufferResume": "Відновити буфер",
+      "recBadgeStop": "Завершити",
+      "modalTitle": "Створити кліп YouTube",
+      "close": "Закрити",
+      "titleLabel": "Назва кліпу",
+      "titlePlaceholder": "Дай назву своєму кліпу...",
+      "trimStart": "Початок",
+      "trimEnd": "Кінець",
+      "trimDuration": "Тривалість",
+      "presetAll": "Усе",
+      "mutedNotice": "Звук плеєра був вимкнений під час захоплення.",
+      "copyLink": "Скопіювати посилання з таймкодом",
+      "linkCopied": "Посилання YouTube із таймкодом скопійовано",
+      "download": "Завантажити кліп",
+      "exporting": "Обрізання кліпу... {{percent}} %",
+      "cancelExport": "Скасувати",
+      "savedToast": "Кліп збережено й додано у вкладку «Кліпи»",
+      "bufferEmpty": "Буфер ще порожній. Подивися відео кілька секунд або натисни кнопку REC.",
+      "errorProtected": "Захищений контент: неможливо захопити це відео.",
+      "errorUnsupported": "Захоплення відео не підтримується в цьому браузері.",
+      "errorExport": "Не вдалося обрізати кліп. Спробуй ще раз або завантаж кліп повністю."
     }
   }
 };

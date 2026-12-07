@@ -278,33 +278,34 @@ export default {
       "agoDays": "{{count}} g önce"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "TikTok, Shorts ve Reels için otomatik 9:16 dikey stüdyo",
-          "heroTitleA": "Yayından sosyal medyaya.",
-          "heroTitleB": "Montaj zahmeti olmadan.",
-          "heroDesc": "StreamPulse Clips, Twitch ve Kick kliplerinizi TikTok, YouTube Shorts ve Instagram Reels için otomatik olarak etkileyici 9:16 dikey videolara dönüştürür.",
-          "openStudio": "9:16 Stüdyoyu Aç",
-          "ctaNote": "Tarayıcınızda %100 ücretsiz · Hesap gerekmez",
-          "mockupCam": "Kamera algılandı",
-          "mockupGame": "16:9 oyun görüntüsü uyarlandı",
-          "mockupSubtitles": "Yapay zeka ile senkronize altyazılar",
-          "feat1Title": "Akıllı 9:16 kadraj",
-          "feat1Body": "Otomatik kamera ve oyun alanı tespiti. Akıllı telefonda siyah şeritler yok.",
-          "feat2Title": "Yapay zeka animasyonlu altyazılar",
-          "feat2Body": "Anında transkripsiyon ve kelime kelime dinamik animasyonlar.",
-          "feat3Title": "Doğrudan TikTok, Reels, Shorts dışa aktarma",
-          "feat3Body": "Filigransız 1080x1920 60 FPS HD kalitesinde anında indirme.",
-          "recentTitle": "Son klipler",
-          "clearHistory": "Temizle",
-          "openInSp": "9:16 düzenle",
-          "remove": "Listeden kaldır",
-          "featuresTitle": "Neden StreamPulse Clips?",
-          "openInSpLabel": "{{name}} klibini 9:16 düzenle (yeni sekme)",
-          "emptyHint": "Henüz klip yok. Bir Twitch klibinde oynatıcıdaki StreamPulse Clips düğmesine tıkla: burada görünecek.",
-          "clearConfirm": "Tüm son klipler silinsin mi?",
-          "cancel": "İptal",
-          "removed": "Klip listeden kaldırıldı"
+      "title": "StreamPulse Clips",
+      "tagline": "TikTok, Shorts ve Reels için otomatik 9:16 dikey stüdyo",
+      "heroTitleA": "Yayından sosyal medyaya.",
+      "heroTitleB": "Montaj zahmeti olmadan.",
+      "heroDesc": "StreamPulse Clips, Twitch ve Kick kliplerinizi TikTok, YouTube Shorts ve Instagram Reels için otomatik olarak etkileyici 9:16 dikey videolara dönüştürür.",
+      "openStudio": "9:16 Stüdyoyu Aç",
+      "ctaNote": "Tarayıcınızda %100 ücretsiz · Hesap gerekmez",
+      "mockupCam": "Kamera algılandı",
+      "mockupGame": "16:9 oyun görüntüsü uyarlandı",
+      "mockupSubtitles": "Yapay zeka ile senkronize altyazılar",
+      "feat1Title": "Akıllı 9:16 kadraj",
+      "feat1Body": "Otomatik kamera ve oyun alanı tespiti. Akıllı telefonda siyah şeritler yok.",
+      "feat2Title": "Yapay zeka animasyonlu altyazılar",
+      "feat2Body": "Anında transkripsiyon ve kelime kelime dinamik animasyonlar.",
+      "feat3Title": "Doğrudan TikTok, Reels, Shorts dışa aktarma",
+      "feat3Body": "Filigransız 1080x1920 60 FPS HD kalitesinde anında indirme.",
+      "recentTitle": "Son klipler",
+      "clearHistory": "Temizle",
+      "openInSp": "9:16 düzenle",
+      "remove": "Listeden kaldır",
+      "featuresTitle": "Neden StreamPulse Clips?",
+      "openInSpLabel": "{{name}} klibini 9:16 düzenle (yeni sekme)",
+      "emptyHint": "Henüz klip yok. Bir Twitch klibinde oynatıcıdaki StreamPulse Clips düğmesine tıkla: burada görünecek.",
+      "clearConfirm": "Tüm son klipler silinsin mi?",
+      "cancel": "İptal",
+      "removed": "Klip listeden kaldırıldı",
+      "openOnYoutube": "YouTube'da aç",
+      "openOnYoutubeLabel": "{{name}} klibini YouTube'da aç (yeni sekme)"
     },
     "plus": {
       "perkFxCount": "Twitch sohbetinde görünen {{badges}} rozet efekti ve {{names}} kullanıcı adı efekti.",
@@ -991,6 +992,10 @@ export default {
       "settings": "Ayarlar"
     },
     "refresh": "Yenile",
+    "resize": {
+      "grip": "Boyutlandırmak için sürükle · çift tıkla: varsayılan boyut",
+      "detach": "Pencerede aç"
+    },
     "greetingLiveCount": {
       "one": "{{count}} yayıncı canlı yayında",
       "other": "{{count}} canlı yayıncı"
@@ -1165,7 +1170,9 @@ export default {
       "syncTitle": "Cihazlarım arasında eşitle",
       "syncDescription": "Yayıncıların, ayarların ve dilin tarayıcı profilini takip eder; hesap ve StreamPulse sunucusu gerekmez. İzleme süresi, puanlar ve Drops bu cihazda kalır.",
       "syncStatus": "Son eşitleme: {{time}}",
-      "syncError": "Eşitleme duraklatıldı: tarayıcının depolama sınırına ulaşıldı, yayıncı listeni kısalt."
+      "syncError": "Eşitleme duraklatıldı: tarayıcının depolama sınırına ulaşıldı, yayıncı listeni kısalt.",
+      "youtubeClipTitle": "YouTube Klipleri",
+      "youtubeClipDescription": "YouTube oynatıcısına (canlı yayınlar ve videolar) son saniyeleri yakalamak (Instant Replay), canlı kaydetmek ve indirmeden önce kırpmak için Klip düğmesi ekler."
     },
     "watchTime": {
       "totalTime": "Toplam süre",
@@ -1217,7 +1224,9 @@ export default {
       "fastForwardDisabled": "Hızlı ileri sarma düğmesi devre dışı bırakıldı.",
       "watchTimeEnabled": "İzleme süresi sayımı açıldı.",
       "watchTimeDisabled": "İzleme süresi sayımı kapatıldı.",
-      "languageUpdated": "Dil güncellendi."
+      "languageUpdated": "Dil güncellendi.",
+      "youtubeClipEnabled": "YouTube Klip düğmesi etkinleştirildi.",
+      "youtubeClipDisabled": "YouTube Klip düğmesi devre dışı bırakıldı."
     },
     "errors": {
       "generic": "Bir hata oluştu. Birazdan tekrar dene; yine olursa StreamPulse'u kapatıp yeniden aç.",
@@ -1712,6 +1721,40 @@ export default {
     "previews": {
       "live": "CANLI",
       "loading": "Yükleniyor…"
+    },
+    "youtubeClip": {
+      "btnLabel": "Klip al (Instant Replay · Alt+X) · Sağ tık: seçenekler",
+      "btnReady": "Klip al ({{seconds}}s hazır · Alt+X)",
+      "recBtnStart": "Kaydet (REC)",
+      "btnRecording": "REC kaydını durdur",
+      "menuInstant": "Son saniyeleri kliplen",
+      "menuInstantReady": "Klip al ({{seconds}}s hazır)",
+      "menuRecStart": "Manuel kayıt (REC)",
+      "menuRecStop": "Kaydı durdur (REC)",
+      "menuBuffer30": "Geriye dönük arabellek: 30 sn",
+      "menuBuffer60": "Geriye dönük arabellek: 60 sn",
+      "menuBufferPause": "Arabelleği duraklat",
+      "menuBufferResume": "Arabelleği devam ettir",
+      "recBadgeStop": "Bitir",
+      "modalTitle": "YouTube klibi oluştur",
+      "close": "Kapat",
+      "titleLabel": "Klip başlığı",
+      "titlePlaceholder": "Klibine bir başlık ver...",
+      "trimStart": "Başlangıç",
+      "trimEnd": "Bitiş",
+      "trimDuration": "Süre",
+      "presetAll": "Tümü",
+      "mutedNotice": "Yakalama sırasında oynatıcı sesi kapalıydı.",
+      "copyLink": "Zaman damgalı bağlantıyı kopyala",
+      "linkCopied": "Zaman damgalı YouTube bağlantısı kopyalandı",
+      "download": "Klibi indir",
+      "exporting": "Klip kırpılıyor... %{{percent}}",
+      "cancelExport": "İptal",
+      "savedToast": "Klip kaydedildi ve Klipler sekmesine eklendi",
+      "bufferEmpty": "Arabellek henüz boş. Videoyu birkaç saniye oynat veya REC düğmesini kullan.",
+      "errorProtected": "Korumalı içerik: bu video yakalanamıyor.",
+      "errorUnsupported": "Video yakalama bu tarayıcıda desteklenmiyor.",
+      "errorExport": "Klip kırpılamadı. Tekrar dene veya tam klibi indir."
     }
   }
 };

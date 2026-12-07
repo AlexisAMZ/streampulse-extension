@@ -76,6 +76,7 @@ const ES_MODULES = [
   "js/drops-gql.js",
   "js/popup-drops.js",
   "js/popup-layout.js",
+  "js/popup-resize.js",
   "js/popup-review.js",
   "js/ask-budget.js",
   "js/open-channel.js",

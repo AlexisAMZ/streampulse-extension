@@ -2,6 +2,7 @@
 // Séparé de popup.js pour garder chaque fichier lisible ; tout passe par
 // chrome.storage, que le service worker alimente.
 
+import { closePopup } from "./popup-resize.js";
 import { t, tp, getCurrentLanguage } from "./i18n.js";
 import { thankPlusSubscriber } from "./plus-thanks.js";
 import { initPoints } from "./popup-points.js";
@@ -495,7 +496,7 @@ function initPlus() {
   $("plus-close")?.addEventListener("click", () => closePlus());
   $("plus-menu-open")?.addEventListener("click", openPlus);
   $("plus-menu-recap")?.addEventListener("click", () => {
-    chrome.tabs.create({ url: chrome.runtime.getURL("html/recap.html") }, () => window.close());
+    chrome.tabs.create({ url: chrome.runtime.getURL("html/recap.html") }, () => closePopup());
   });
   $("plus-view")?.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closePlus();

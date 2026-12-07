@@ -63,7 +63,7 @@ function writeHistory(list) {
 
 /** Logo de la plateforme : le vrai, en pastille. */
 function platformChipHtml(platform) {
-  const name = platform === "kick" ? "Kick" : "Twitch";
+  const name = platform === "kick" ? "Kick" : platform === "youtube" ? "YouTube" : "Twitch";
   return `<span class="clips-card-platform clips-card-platform-${platform}" role="img" aria-label="${name}"><img src="../images/platforms/${platform}.svg" alt="" width="18" height="18" /></span>`;
 }
 
@@ -75,19 +75,26 @@ function leadingVisualHtml(clip, platform) {
 }
 
 function clipRowHtml(clip) {
-  const platform = clip.platform === "kick" ? "kick" : "twitch";
+  const platform = clip.platform === "kick" ? "kick" : clip.platform === "youtube" ? "youtube" : "twitch";
   const label = clipLabel(clip);
-  const editorUrl = buildEditorUrl(clip.url || clip.canonicalUrl || clip.id, "popup_clips_history");
+  const isYoutube = platform === "youtube";
+  const rawUrl = clip.url || clip.canonicalUrl || "";
+  const actionUrl = isYoutube
+    ? (/^https:\/\/(?:www\.)?youtube\.com\//i.test(rawUrl) ? rawUrl : "https://www.youtube.com/")
+    : buildEditorUrl(rawUrl || clip.id, "popup_clips_history");
   const slug = String(clip.slug || clip.id || "");
+  const durationLabel = typeof clip.duration === "number" && clip.duration > 0 ? `${Math.round(clip.duration)}s` : "";
   const sub = [
     clip.channel && label !== `@${clip.channel}` ? `@${clip.channel}` : "",
     agoLabel(clip.openedAt || clip.createdAt),
-    slug && slug !== label ? slug : "",
+    durationLabel,
+    !isYoutube && slug && slug !== label ? slug : "",
   ]
     .filter(Boolean)
     .join(" · ");
   const removeLabel = escapeHtml(t("popup.clips.remove"));
-  const openLabel = escapeHtml(t("popup.clips.openInSpLabel", { name: label }));
+  const openText = escapeHtml(t(isYoutube ? "popup.clips.openOnYoutube" : "popup.clips.openInSp"));
+  const openLabel = escapeHtml(t(isYoutube ? "popup.clips.openOnYoutubeLabel" : "popup.clips.openInSpLabel", { name: label }));
   return `
     <li class="clips-card" data-clip-id="${escapeHtml(String(clip.id))}">
       ${leadingVisualHtml(clip, platform)}
@@ -96,7 +103,7 @@ function clipRowHtml(clip) {
         ${sub ? `<span class="clips-card-sub">${escapeHtml(sub)}</span>` : ""}
       </div>
       <div class="clips-card-actions">
-        <a href="${escapeHtml(editorUrl)}" target="_blank" rel="noopener" class="clips-card-open" aria-label="${openLabel}">${escapeHtml(t("popup.clips.openInSp"))}</a>
+        <a href="${escapeHtml(actionUrl)}" target="_blank" rel="noopener" class="clips-card-open" aria-label="${openLabel}">${openText}</a>
         <button type="button" class="clips-card-remove" data-clip-id="${escapeHtml(String(clip.id))}" title="${removeLabel}" aria-label="${removeLabel}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>

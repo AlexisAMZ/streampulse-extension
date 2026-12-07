@@ -280,33 +280,34 @@ export default {
       "agoDays": "{{count}} dni temu"
     },
     "clips": {
-    
-          "title": "StreamPulse Clips",
-          "tagline": "Automatyczne pionowe studio 9:16 dla TikTok, Shorts i Reels",
-          "heroTitleA": "Ze streamu do mediów społecznościowych.",
-          "heroTitleB": "Bez montażu.",
-          "heroDesc": "StreamPulse Clips automatycznie przekształca klipy z Twitch i Kick w pionowe wideo 9:16 na TikTok, YouTube Shorts i Instagram Reels.",
-          "openStudio": "Otwórz studio 9:16",
-          "ctaNote": "100% za darmo w przeglądarce · Bez rejestracji",
-          "mockupCam": "Wykryto kamerę",
-          "mockupGame": "Gra 16:9 dopasowana",
-          "mockupSubtitles": "Napisy synchronizowane przez AI",
-          "feat1Title": "Inteligentne kadrowanie 9:16",
-          "feat1Body": "Automatyczne wykrywanie kamery i rozgrywki. Bez czarnych pasów na telefonie.",
-          "feat2Title": "Animowane napisy AI",
-          "feat2Body": "Błyskawiczna transkrypcja i dynamiczne animacje słowo po słowie.",
-          "feat3Title": "Bezpośredni eksport na TikTok, Reels, Shorts",
-          "feat3Body": "Pobieranie w HD 1080x1920 60 FPS bez znaku wodnego. Gotowe do publikacji.",
-          "recentTitle": "Ostatnie klipy",
-          "clearHistory": "Wyczyść",
-          "openInSp": "Edytuj w 9:16",
-          "remove": "Usuń z listy",
-          "featuresTitle": "Dlaczego StreamPulse Clips?",
-          "openInSpLabel": "Edytuj {{name}} w 9:16 (nowa karta)",
-          "emptyHint": "Brak klipów. Na klipie z Twitcha kliknij przycisk StreamPulse Clips w odtwarzaczu: pojawi się tutaj.",
-          "clearConfirm": "Usunąć wszystkie ostatnie klipy?",
-          "cancel": "Anuluj",
-          "removed": "Klip usunięty z listy"
+      "title": "StreamPulse Clips",
+      "tagline": "Automatyczne pionowe studio 9:16 dla TikTok, Shorts i Reels",
+      "heroTitleA": "Ze streamu do mediów społecznościowych.",
+      "heroTitleB": "Bez montażu.",
+      "heroDesc": "StreamPulse Clips automatycznie przekształca klipy z Twitch i Kick w pionowe wideo 9:16 na TikTok, YouTube Shorts i Instagram Reels.",
+      "openStudio": "Otwórz studio 9:16",
+      "ctaNote": "100% za darmo w przeglądarce · Bez rejestracji",
+      "mockupCam": "Wykryto kamerę",
+      "mockupGame": "Gra 16:9 dopasowana",
+      "mockupSubtitles": "Napisy synchronizowane przez AI",
+      "feat1Title": "Inteligentne kadrowanie 9:16",
+      "feat1Body": "Automatyczne wykrywanie kamery i rozgrywki. Bez czarnych pasów na telefonie.",
+      "feat2Title": "Animowane napisy AI",
+      "feat2Body": "Błyskawiczna transkrypcja i dynamiczne animacje słowo po słowie.",
+      "feat3Title": "Bezpośredni eksport na TikTok, Reels, Shorts",
+      "feat3Body": "Pobieranie w HD 1080x1920 60 FPS bez znaku wodnego. Gotowe do publikacji.",
+      "recentTitle": "Ostatnie klipy",
+      "clearHistory": "Wyczyść",
+      "openInSp": "Edytuj w 9:16",
+      "remove": "Usuń z listy",
+      "featuresTitle": "Dlaczego StreamPulse Clips?",
+      "openInSpLabel": "Edytuj {{name}} w 9:16 (nowa karta)",
+      "emptyHint": "Brak klipów. Na klipie z Twitcha kliknij przycisk StreamPulse Clips w odtwarzaczu: pojawi się tutaj.",
+      "clearConfirm": "Usunąć wszystkie ostatnie klipy?",
+      "cancel": "Anuluj",
+      "removed": "Klip usunięty z listy",
+      "openOnYoutube": "Otwórz na YouTube",
+      "openOnYoutubeLabel": "Otwórz {{name}} na YouTube (nowa karta)"
     },
     "plus": {
       "perkFxCount": "{{badges}} efektów odznaki i {{names}} efektów nicku, widocznych na czacie Twitcha.",
@@ -1007,6 +1008,10 @@ export default {
       "settings": "Ustawienia"
     },
     "refresh": "Odśwież",
+    "resize": {
+      "grip": "Przeciągnij, aby zmienić rozmiar · dwuklik: rozmiar domyślny",
+      "detach": "Otwórz w oknie"
+    },
     "greetingLiveCount": {
       "one": "{{count}} streamer na żywo",
       "few": "Streamerzy na żywo: {{count}}",
@@ -1183,7 +1188,9 @@ export default {
       "syncTitle": "Synchronizuj między moimi urządzeniami",
       "syncDescription": "Twoi streamerzy, ustawienia i język podążają za profilem przeglądarki, bez konta i bez serwera StreamPulse. Czas oglądania, punkty i Drops zostają na tym urządzeniu.",
       "syncStatus": "Ostatnia synchronizacja: {{time}}",
-      "syncError": "Synchronizacja wstrzymana: osiągnięto limit pamięci przeglądarki, skróć listę streamerów."
+      "syncError": "Synchronizacja wstrzymana: osiągnięto limit pamięci przeglądarki, skróć listę streamerów.",
+      "youtubeClipTitle": "Klipy na YouTube",
+      "youtubeClipDescription": "Dodaje przycisk Klip do odtwarzacza YouTube (transmisje i filmy), aby zapisać ostatnie sekundy (Instant Replay), nagrywać na żywo i przyciąć przed pobraniem."
     },
     "watchTime": {
       "totalTime": "Całkowity czas",
@@ -1235,7 +1242,9 @@ export default {
       "fastForwardDisabled": "Przycisk przewijania do przodu wyłączony.",
       "watchTimeEnabled": "Liczenie czasu oglądania włączone.",
       "watchTimeDisabled": "Liczenie czasu oglądania wyłączone.",
-      "languageUpdated": "Język zaktualizowany."
+      "languageUpdated": "Język zaktualizowany.",
+      "youtubeClipEnabled": "Przycisk Klip YouTube włączony.",
+      "youtubeClipDisabled": "Przycisk Klip YouTube wyłączony."
     },
     "errors": {
       "generic": "Coś poszło nie tak. Spróbuj ponownie za chwilę; jeśli to się powtórzy, zamknij i otwórz StreamPulse ponownie.",
@@ -1734,6 +1743,40 @@ export default {
     "previews": {
       "live": "NA ŻYWO",
       "loading": "Ładowanie…"
+    },
+    "youtubeClip": {
+      "btnLabel": "Zrób klip (Instant Replay · Alt+X) · PPM: opcje",
+      "btnReady": "Zrób klip ({{seconds}}s gotowe · Alt+X)",
+      "recBtnStart": "Nagrywaj (REC)",
+      "btnRecording": "Zatrzymaj nagrywanie REC",
+      "menuInstant": "Zapisz ostatnie sekundy",
+      "menuInstantReady": "Zrób klip ({{seconds}}s gotowe)",
+      "menuRecStart": "Nagrywanie ręczne (REC)",
+      "menuRecStop": "Zatrzymaj nagrywanie (REC)",
+      "menuBuffer30": "Bufor powtórki: 30 s",
+      "menuBuffer60": "Bufor powtórki: 60 s",
+      "menuBufferPause": "Wstrzymaj bufor powtórki",
+      "menuBufferResume": "Wznów bufor powtórki",
+      "recBadgeStop": "Zakończ",
+      "modalTitle": "Utwórz klip YouTube",
+      "close": "Zamknij",
+      "titleLabel": "Tytuł klipu",
+      "titlePlaceholder": "Nadaj tytuł klipowi...",
+      "trimStart": "Początek",
+      "trimEnd": "Koniec",
+      "trimDuration": "Czas",
+      "presetAll": "Całość",
+      "mutedNotice": "Dźwięk odtwarzacza był wyciszony podczas przechwytywania.",
+      "copyLink": "Kopiuj link ze znacznikiem czasu",
+      "linkCopied": "Skopiowano link YouTube",
+      "download": "Pobierz klip",
+      "exporting": "Przycinanie klipu... {{percent}}%",
+      "cancelExport": "Anuluj",
+      "savedToast": "Klip zapisany i dodany do zakładki Klipy",
+      "bufferEmpty": "Bufor jest jeszcze pusty. Odtwarzaj wideo kilka sekund lub użyj przycisku REC.",
+      "errorProtected": "Treść chroniona: nie można przechwycić tego filmu.",
+      "errorUnsupported": "Przechwytywanie wideo nie jest obsługiwane w tej przeglądarce.",
+      "errorExport": "Nie udało się przyciąć klipu. Spróbuj ponownie lub pobierz cały klip."
     }
   }
 };

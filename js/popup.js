@@ -55,6 +55,7 @@ import { initWatchLater } from "./popup-watch-later.js";
 import { initLinkedAccounts } from "./popup-linked-accounts.js";
 import { ACCENT_KEY, initProfileCard } from "./popup-profile-card.js";
 import { initClipsTab, renderClipsPanel } from "./popup-clips.js";
+import { initResize, closePopup } from "./popup-resize.js";
 
 const defaultPreferences = DEFAULT_PREFERENCES;
 let preferenceControls = null;
@@ -127,6 +128,7 @@ const streamerFaviconToggle = document.getElementById("pref-enable-streamer-favi
 const tabLiveIconToggle = document.getElementById("pref-enable-tab-live-icon");
 const keepQualityToggle = document.getElementById("pref-keep-quality");
 const pipButtonToggle = document.getElementById("pref-pip-button");
+const youtubeClipToggle = document.getElementById("pref-youtube-clip");
 const autoRefreshToggle = document.getElementById("pref-auto-refresh");
 const clipDownloadToggle = document.getElementById("pref-clip-download");
 const vodUnmuteToggle = document.getElementById("pref-vod-unmute");
@@ -657,7 +659,7 @@ const streamerCallbacks = {
   onOpen: async (url) => {
     try {
       await openChannel(chrome, url);
-      window.close();
+      closePopup();
     } catch (error) {
       console.warn("[popup] ouverture de la chaîne impossible", error);
       showFeedback(t("popup.feedback.openFailed"), "error");
@@ -1434,6 +1436,9 @@ function renderPreferences() {
   if (pipButtonToggle) {
     pipButtonToggle.checked = prefs.enablePipButton !== false;
   }
+  if (youtubeClipToggle) {
+    youtubeClipToggle.checked = prefs.enableYoutubeClip !== false;
+  }
   if (autoRefreshToggle) {
     autoRefreshToggle.checked = prefs.autoRefreshPlayerErrors !== false;
   }
@@ -1982,7 +1987,7 @@ async function handleImportCsv(file) {
 function handleImportClick() {
   // A file picker opened from the popup makes Chrome close the popup, which
   // dropped the chosen file without a word: restoring runs in its own tab.
-  chrome.tabs.create({ url: chrome.runtime.getURL("html/restore.html") }, () => window.close());
+  chrome.tabs.create({ url: chrome.runtime.getURL("html/restore.html") }, () => closePopup());
 }
 
 function updateLanguageButtonsState() {
@@ -2137,6 +2142,7 @@ async function updatePreferences(updates, { silent = false } = {}) {
     autoClaimChannelPoints: ["popup.preferences.autoClaimEnabled", "popup.preferences.autoClaimDisabled"],
     autoRefreshPlayerErrors: ["popup.preferences.autoRefreshEnabled", "popup.preferences.autoRefreshDisabled"],
     enablePipButton: ["popup.preferences.pipButtonEnabled", "popup.preferences.pipButtonDisabled"],
+    enableYoutubeClip: ["popup.preferences.youtubeClipEnabled", "popup.preferences.youtubeClipDisabled"],
     enableClipDownload: ["popup.preferences.clipDownloadEnabled", "popup.preferences.clipDownloadDisabled"],
     keepQualityInBackground: ["popup.preferences.keepQualityEnabled", "popup.preferences.keepQualityDisabled"],
     enableFastForwardButton: ["popup.preferences.fastForwardEnabled", "popup.preferences.fastForwardDisabled"],
@@ -2229,6 +2235,8 @@ function initStripWheel() {
 
   streamerListEl.addEventListener("wheel", (event) => {
     if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    // Grande popup : les lives sont en grille qui défile verticalement, la molette garde son sens.
+    if (streamerListEl.scrollWidth <= streamerListEl.clientWidth + 1) return;
     event.preventDefault();
     const max = streamerListEl.scrollWidth - streamerListEl.clientWidth;
     const step = event.deltaMode === 1 ? event.deltaY * 40 : event.deltaY;
@@ -2478,6 +2486,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
     initHomeInteractions();
+    initResize();
     initChzzkAsk(() => state.streamers);
     linkPicker = createLinkPicker({
       mount: stageEl,
@@ -2673,6 +2682,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     pipButtonToggle?.addEventListener("change", (e) => {
       updatePreferences({ enablePipButton: e.target.checked });
+    });
+    youtubeClipToggle?.addEventListener("change", (e) => {
+      updatePreferences({ enableYoutubeClip: e.target.checked });
     });
     autoRefreshToggle?.addEventListener("change", (e) => {
       updatePreferences({ autoRefreshPlayerErrors: e.target.checked });
@@ -2922,5 +2934,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 // Recap : page dediee, ouverte dans un onglet (le popup se ferme au clic).
 document.getElementById("open-recap")?.addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("html/recap.html") }, () => window.close());
+  chrome.tabs.create({ url: chrome.runtime.getURL("html/recap.html") }, () => closePopup());
 });
