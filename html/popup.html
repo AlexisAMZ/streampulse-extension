@@ -215,6 +215,10 @@
           </div>
           <p id="feedback-message" class="feedback-message" hidden></p>
         </form>
+        <button id="open-mosaic" type="button" class="button button-ghost" hidden data-i18n-attr-title="popup.mosaic.title" title="Watch your live streamers side by side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M12 14v6"/></svg>
+          <span class="dock-label" data-i18n="popup.mosaic.open">Multiview</span>
+        </button>
         <button id="open-recap" type="button" class="button button-ghost" data-i18n-attr-title="popup.cplus.recap" title="Mon récap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 14v2M12 10v6M16 12v4"/></svg>
           <span class="dock-label" data-i18n="popup.cplus.recap">Mon récap</span>
@@ -1522,7 +1526,11 @@
     </section>
 
     <!-- Poignée de redimensionnement (js/popup-resize.js), absente en fenêtre détachée. -->
-    <div class="resize-grip" id="resize-grip" role="button" tabindex="0" data-side="left" title="Tirer pour redimensionner" aria-label="Tirer pour redimensionner"></div>
+    <!-- Bords : un seul axe à la fois. Coin : les deux. Seul le coin prend le focus clavier. -->
+    <div class="resize-edge resize-edge--x" data-resize-axis="x" data-side="left" aria-hidden="true"></div>
+    <div class="resize-edge resize-edge--y" data-resize-axis="y" data-side="left" aria-hidden="true"></div>
+    <div class="resize-grip" id="resize-grip" role="button" tabindex="0" data-resize-axis="both" data-side="left" title="Tirer pour redimensionner" aria-label="Tirer pour redimensionner"></div>
+    <output class="resize-readout" id="resize-readout" hidden></output>
     <script type="module" src="../js/popup.js"></script>
   </body>
 </html>

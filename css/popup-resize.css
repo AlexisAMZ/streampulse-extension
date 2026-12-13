@@ -13,8 +13,12 @@ html.is-window { width: 100%; min-width: 400px; height: 100%; min-height: 420px;
 body { width: 100%; height: 100%; container: popup / size; }
 html.is-resizing,
 html.is-resizing * { cursor: nwse-resize !important; user-select: none !important; }
-html.is-resizing .resize-grip[data-side="left"],
-html.is-resizing .resize-grip[data-side="left"] * { cursor: nesw-resize !important; }
+html[data-resizing="both-left"],
+html[data-resizing="both-left"] * { cursor: nesw-resize !important; }
+html[data-resizing="x"],
+html[data-resizing="x"] * { cursor: ew-resize !important; }
+html[data-resizing="y"],
+html[data-resizing="y"] * { cursor: ns-resize !important; }
 
 /* ── Poignée et bouton « fenêtre » ───────────────────────────────────────── */
 .resize-grip {
@@ -42,7 +46,58 @@ html.is-resizing .resize-grip[data-side="left"] * { cursor: nesw-resize !importa
 .resize-grip:hover,
 .resize-grip:focus-visible,
 html.is-resizing .resize-grip { color: var(--lcd); }
+
+/* Bords : la largeur seule (bord libre) ou la hauteur seule (bord bas). Fins
+   pour ne rien voler aux clics ; un trait s'allume au survol et pendant le geste. */
+.resize-edge {
+  position: absolute;
+  z-index: 59;
+  touch-action: none;
+}
+.resize-edge::after {
+  content: "";
+  position: absolute;
+  background: var(--lcd);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.resize-edge--x { top: 0; bottom: 18px; width: 5px; cursor: ew-resize; }
+.resize-edge--x[data-side="left"] { left: 0; }
+.resize-edge--x[data-side="right"] { right: 0; }
+.resize-edge--x::after { top: 0; bottom: 0; width: 2px; }
+.resize-edge--x[data-side="left"]::after { left: 0; }
+.resize-edge--x[data-side="right"]::after { right: 0; }
+.resize-edge--y { bottom: 0; height: 5px; cursor: ns-resize; }
+.resize-edge--y[data-side="left"] { left: 18px; right: 0; }
+.resize-edge--y[data-side="right"] { left: 0; right: 18px; }
+.resize-edge--y::after { left: 0; right: 0; bottom: 0; height: 2px; }
+.resize-edge:hover::after,
+html[data-resizing="x"] .resize-edge--x::after,
+html[data-resizing="y"] .resize-edge--y::after { opacity: 0.9; }
+
+/* Taille en pixels, visible pendant le geste. Orange au plafond du navigateur. */
+.resize-readout {
+  position: absolute;
+  z-index: 61;
+  bottom: 24px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(10, 10, 12, 0.86);
+  color: var(--lcd);
+  font: 600 11px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.resize-readout[hidden] { display: none; }
+.resize-grip[data-side="left"] ~ .resize-readout { left: 10px; }
+.resize-grip[data-side="right"] ~ .resize-readout { right: 10px; }
+.resize-readout.is-capped { color: #ffb454; }
+html.is-capped .window-button { color: #ffb454; box-shadow: 0 0 0 2px rgba(255, 180, 84, 0.55); }
+
 html.is-window .resize-grip,
+html.is-window .resize-edge,
+html.is-window .resize-readout,
 html.is-window .window-button { display: none; }
 
 /* ── Barre du haut : onglets en icônes quand elle déborde (popup-layout.js) ── */
@@ -60,7 +115,15 @@ body.is-settings .topbar.is-icons .tab-button.active { background: var(--surface
 /* ── Dock : icônes seules quand la place manque ─────────────────────────── */
 #open-bulk-add svg { display: none; }
 #open-recap svg,
+#open-mosaic svg,
 #open-bulk-add svg { width: 15px; height: 15px; }
+/* Mosaïque : icône seule à toutes les tailles, le dock d'origine n'a pas la place d'un libellé de plus. */
+#open-mosaic { flex: none; width: 40px; padding: 0; }
+#open-mosaic .dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Quand il est là, « Ajouter plusieurs streamers » lui cède la place et passe en icône. */
+.dock:has(#open-mosaic:not([hidden])) #open-bulk-add { flex: none; width: 40px; padding: 0; }
+.dock:has(#open-mosaic:not([hidden])) #open-bulk-add svg { display: block; }
+.dock:has(#open-mosaic:not([hidden])) #open-bulk-add .dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ── Grande popup ou fenêtre : les lives passent en grille ───────────────── */
 /* La bande des lives mesure sa propre hauteur : assez haute pour plus d'une

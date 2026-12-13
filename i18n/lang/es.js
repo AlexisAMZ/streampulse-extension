@@ -1295,6 +1295,10 @@ export default {
       "readError": "No se ha podido cargar tu lista. Actualiza la página para volver a intentarlo.",
       "writeError": "No se ha podido guardar tu cambio. Tu borrador sigue aquí; inténtalo de nuevo."
     },
+    "mosaic": {
+      "open": "Multivista",
+      "title": "Mira tus directos lado a lado"
+    },
     "bulkAdd": {
       "open": "Añade varios streamers a la vez"
     },

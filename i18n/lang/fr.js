@@ -1295,6 +1295,10 @@ export default {
       "readError": "Impossible de charger ta liste. Actualise pour réessayer.",
       "writeError": "Ta modification n'a pas pu être enregistrée. Ton brouillon est toujours là ; réessaie."
     },
+    "mosaic": {
+      "open": "Mosaïque",
+      "title": "Regarde tes lives côte à côte"
+    },
     "bulkAdd": {
       "open": "Ajouter plusieurs streamers"
     },

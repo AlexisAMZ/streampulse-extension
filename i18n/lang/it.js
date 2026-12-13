@@ -1295,6 +1295,10 @@ export default {
       "readError": "Non è stato possibile caricare il tuo elenco. Aggiorna la pagina per riprovare.",
       "writeError": "Non è stato possibile salvare la modifica. La tua bozza è ancora qui; riprova."
     },
+    "mosaic": {
+      "open": "Multivista",
+      "title": "Guarda le tue live una accanto all’altra"
+    },
     "bulkAdd": {
       "open": "Aggiungi più streamer contemporaneamente"
     },

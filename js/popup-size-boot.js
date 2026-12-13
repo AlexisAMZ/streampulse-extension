@@ -46,6 +46,41 @@
     };
   }
 
+  // Clavier : une flèche déplace d'un pixel, de vingt avec Maj.
+  var KEY_STEP = 1;
+  var KEY_STEP_FAST = 20;
+
+  /**
+   * Taille visée après un glissement, avant bornage.
+   * @param {{width:number,height:number}} start taille au début du geste
+   * @param {{dx:number,dy:number}} delta déplacement du pointeur à l'écran
+   * @param {{side:"left"|"right",axis:"x"|"y"|"both"}} handle poignée tirée
+   */
+  function sizeFromDrag(start, delta, handle) {
+    var grow = handle.side === "left" ? -1 : 1;
+    return {
+      width: handle.axis === "y" ? start.width : start.width + delta.dx * grow,
+      height: handle.axis === "x" ? start.height : start.height + delta.dy,
+    };
+  }
+
+  /** Taille visée après une touche, ou null si la touche ne redimensionne pas. */
+  function sizeFromKey(start, key, options) {
+    var step = options.shift ? KEY_STEP_FAST : KEY_STEP;
+    var grow = options.side === "left" ? -1 : 1;
+    if (key === "ArrowLeft") return { width: start.width - step * grow, height: start.height };
+    if (key === "ArrowRight") return { width: start.width + step * grow, height: start.height };
+    if (key === "ArrowUp") return { width: start.width, height: start.height - step };
+    if (key === "ArrowDown") return { width: start.width, height: start.height + step };
+    if (key === "Home") return { width: DEFAULT.width, height: DEFAULT.height };
+    return null;
+  }
+
+  /** Axes où la taille demandée dépasse le plafond du navigateur. */
+  function overflow(size) {
+    return { width: Number(size && size.width) > MAX.width, height: Number(size && size.height) > MAX.height };
+  }
+
   function parse(raw) {
     if (typeof raw !== "string" || !raw) return null;
     try {
@@ -94,6 +129,9 @@
     WINDOW_DEFAULT: WINDOW_DEFAULT,
     clampSize: clampSize,
     clampWindowSize: clampWindowSize,
+    sizeFromDrag: sizeFromDrag,
+    sizeFromKey: sizeFromKey,
+    overflow: overflow,
     readStored: readStored,
     isFillLayout: isFillLayout,
   });

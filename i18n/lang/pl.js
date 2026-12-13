@@ -1304,6 +1304,10 @@ export default {
       "readError": "Nie udało się załadować listy. Odśwież stronę i spróbuj ponownie.",
       "writeError": "Nie udało się zapisać zmian. Twój szkic nadal tu jest; spróbuj jeszcze raz."
     },
+    "mosaic": {
+      "open": "Multiview",
+      "title": "Oglądaj transmisje obok siebie"
+    },
     "bulkAdd": {
       "open": "Dodaj kilku streamerów naraz"
     },

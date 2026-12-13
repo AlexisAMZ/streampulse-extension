@@ -1,7 +1,7 @@
 // Popup redimensionnable : poignée de coin, mémoire de la taille et fenêtre détachée.
 //
 // La taille est appliquée avant le premier rendu par js/popup-size-boot.js ;
-// ce module ne fait que la changer (poignée, clavier, double-clic) et ouvrir
+// ce module ne fait que la changer (coin, bords, clavier, double-clic) et ouvrir
 // la popup dans sa propre fenêtre, qu'on agrandit sans le plafond 800 × 600.
 
 import "./popup-size-boot.js";
@@ -13,7 +13,6 @@ const SIZE = globalThis.StreamPulsePopupSize;
 // vers la gauche, la poignée va donc dans le coin bas gauche. Mesuré au premier
 // glissement et retenu, pour les navigateurs qui font l'inverse.
 const ANCHOR_KEY = "streamPulsePopupAnchor";
-const KEY_STEP = 20;
 const WINDOW_SAVE_DELAY_MS = 400;
 
 const html = document.documentElement;
@@ -51,44 +50,79 @@ function readAnchor() {
   return SIZE.readStored(storage(), ANCHOR_KEY) === "left" ? "left" : "right";
 }
 
-function placeGrip(grip, anchor) {
-  // Poignée du côté libre : à l'opposé du bord que le navigateur garde fixe.
-  grip.dataset.side = anchor === "right" ? "left" : "right";
+const HANDLE_SELECTOR = "[data-resize-axis]";
+const READOUT_HIDE_DELAY_MS = 900;
+
+function handles() {
+  return [...document.querySelectorAll(HANDLE_SELECTOR)];
 }
 
-function labelGrip(grip) {
+function placeHandles(anchor) {
+  // Poignées du côté libre : à l'opposé du bord que le navigateur garde fixe.
+  const side = anchor === "right" ? "left" : "right";
+  for (const handle of handles()) handle.dataset.side = side;
+}
+
+function labelHandles() {
   const label = t("popup.resize.grip");
-  grip.title = label;
-  grip.setAttribute("aria-label", label);
+  for (const handle of handles()) {
+    handle.title = label;
+    handle.setAttribute("aria-label", label);
+  }
 }
 
-function wireGrip(grip) {
+/** Affiche « largeur × hauteur » pendant le geste ; signale le plafond du navigateur. */
+function createReadout() {
+  const node = document.getElementById("resize-readout");
+  let timer = 0;
+  const hide = () => {
+    if (node) node.hidden = true;
+    html.classList.remove("is-capped");
+  };
+  return {
+    show(size, wanted) {
+      const over = SIZE.overflow(wanted);
+      const capped = over.width || over.height;
+      // Au plafond, le bouton « fenêtre » s'allume : c'est là qu'on agrandit sans limite.
+      html.classList.toggle("is-capped", capped);
+      if (!node) return;
+      clearTimeout(timer);
+      node.textContent = `${size.width} × ${size.height}`;
+      node.classList.toggle("is-capped", capped);
+      node.hidden = false;
+    },
+    hideSoon() {
+      clearTimeout(timer);
+      timer = setTimeout(hide, READOUT_HIDE_DELAY_MS);
+    },
+  };
+}
+
+function wireHandle(handle, readout) {
   let drag = null;
   let frame = 0;
   let pending = null;
 
   const flush = () => {
     frame = 0;
-    if (pending) applySize(pending);
+    if (pending) readout.show(applySize(pending), pending);
     pending = null;
   };
 
-  grip.addEventListener("pointerdown", (event) => {
+  handle.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
     event.preventDefault();
-    grip.setPointerCapture(event.pointerId);
-    drag = { x: event.screenX, y: event.screenY, size: currentSize(), left: window.screenX, side: grip.dataset.side };
+    handle.setPointerCapture(event.pointerId);
+    const size = currentSize();
+    drag = { x: event.screenX, y: event.screenY, size, left: window.screenX, side: handle.dataset.side, axis: handle.dataset.resizeAxis };
     html.classList.add("is-resizing");
+    html.dataset.resizing = drag.axis === "both" ? `both-${drag.side}` : drag.axis;
+    readout.show(size, size);
   });
 
-  grip.addEventListener("pointermove", (event) => {
+  handle.addEventListener("pointermove", (event) => {
     if (!drag) return;
-    const dx = event.screenX - drag.x;
-    const dy = event.screenY - drag.y;
-    pending = {
-      width: drag.side === "left" ? drag.size.width - dx : drag.size.width + dx,
-      height: drag.size.height + dy,
-    };
+    pending = SIZE.sizeFromDrag(drag.size, { dx: event.screenX - drag.x, dy: event.screenY - drag.y }, drag);
     if (!frame) frame = requestAnimationFrame(flush);
   });
 
@@ -98,39 +132,37 @@ function wireGrip(grip) {
       cancelAnimationFrame(frame);
       flush();
     }
-    if (grip.hasPointerCapture?.(event.pointerId)) grip.releasePointerCapture(event.pointerId);
+    if (handle.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
     const size = currentSize();
     save(SIZE.STORAGE_KEY, size);
     // Le bord gauche a bougé pendant que la largeur changeait : c'est le droit qui est fixe.
     if (size.width !== drag.size.width) {
       const anchor = window.screenX !== drag.left ? "right" : "left";
       save(ANCHOR_KEY, anchor);
-      placeGrip(grip, anchor);
+      placeHandles(anchor);
     }
     drag = null;
     html.classList.remove("is-resizing");
+    delete html.dataset.resizing;
+    readout.hideSoon();
   };
-  grip.addEventListener("pointerup", end);
-  grip.addEventListener("pointercancel", end);
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
 
   // Double-clic : retour à la taille d'origine.
-  grip.addEventListener("dblclick", () => save(SIZE.STORAGE_KEY, applySize(SIZE.DEFAULT)));
+  handle.addEventListener("dblclick", () => save(SIZE.STORAGE_KEY, applySize(SIZE.DEFAULT)));
+}
 
-  // Clavier : les flèches agrandissent ou réduisent, Origine remet la taille d'origine.
+/** Clavier, sur la poignée de coin : une flèche = 1 px, Maj + flèche = 20 px, Origine = taille d'origine. */
+function wireKeyboard(grip, readout) {
   grip.addEventListener("keydown", (event) => {
-    const size = currentSize();
-    const grow = grip.dataset.side === "left" ? -1 : 1;
-    const moves = {
-      ArrowLeft: { width: size.width - KEY_STEP * grow, height: size.height },
-      ArrowRight: { width: size.width + KEY_STEP * grow, height: size.height },
-      ArrowUp: { width: size.width, height: size.height - KEY_STEP },
-      ArrowDown: { width: size.width, height: size.height + KEY_STEP },
-      Home: SIZE.DEFAULT,
-    };
-    const next = moves[event.key];
-    if (!next) return;
+    const wanted = SIZE.sizeFromKey(currentSize(), event.key, { side: grip.dataset.side, shift: event.shiftKey });
+    if (!wanted) return;
     event.preventDefault();
-    save(SIZE.STORAGE_KEY, applySize(next));
+    const size = applySize(wanted);
+    save(SIZE.STORAGE_KEY, size);
+    readout.show(size, wanted);
+    readout.hideSoon();
   });
 }
 
@@ -199,9 +231,11 @@ export function initResize() {
   if (fill) {
     rememberWindowSize();
   } else if (grip) {
-    placeGrip(grip, readAnchor());
-    labelGrip(grip);
-    wireGrip(grip);
+    const readout = createReadout();
+    placeHandles(readAnchor());
+    labelHandles();
+    for (const handle of handles()) wireHandle(handle, readout);
+    wireKeyboard(grip, readout);
   }
 
   if (detach && typeof chrome.windows?.create === "function") {
@@ -216,7 +250,7 @@ export function initResize() {
   labelMenuTabs();
   onLanguageChange(() => {
     labelMenuTabs();
-    if (grip && !fill) labelGrip(grip);
+    if (grip && !fill) labelHandles();
     if (detach) labelDetach(detach);
   });
 }

@@ -56,6 +56,7 @@ import { initLinkedAccounts } from "./popup-linked-accounts.js";
 import { ACCENT_KEY, initProfileCard } from "./popup-profile-card.js";
 import { initClipsTab, renderClipsPanel } from "./popup-clips.js";
 import { initResize, closePopup } from "./popup-resize.js";
+import { initMosaic, renderMosaicButton } from "./popup-mosaic.js";
 
 const defaultPreferences = DEFAULT_PREFERENCES;
 let preferenceControls = null;
@@ -815,6 +816,7 @@ function greetingSubKey(liveCount) {
 }
 
 function renderGreeting(live = state.streamers.filter((s) => isLiveId(s.id))) {
+  renderMosaicButton(live, state.statuses);
   const titleEl = document.getElementById("greeting-title");
   if (titleEl) {
     const name = state.userProfile?.displayName || state.userProfile?.handle || "";
@@ -2931,6 +2933,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 }
+
+initMosaic();
 
 // Recap : page dediee, ouverte dans un onglet (le popup se ferme au clic).
 document.getElementById("open-recap")?.addEventListener("click", () => {

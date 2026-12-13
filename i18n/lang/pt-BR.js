@@ -1295,6 +1295,10 @@ export default {
       "readError": "Não foi possível carregar sua lista. Atualize a página para tentar novamente.",
       "writeError": "Não foi possível salvar sua alteração. Seu rascunho ainda está aqui; tente de novo."
     },
+    "mosaic": {
+      "open": "Multiview",
+      "title": "Assista às suas lives lado a lado"
+    },
     "bulkAdd": {
       "open": "Adicione vários streamers de uma vez só"
     },

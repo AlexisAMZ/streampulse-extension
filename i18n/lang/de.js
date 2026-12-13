@@ -1286,6 +1286,10 @@ export default {
       "readError": "Deine Liste konnte nicht geladen werden. Aktualisiere die Seite, um es erneut zu versuchen.",
       "writeError": "Deine Änderung konnte nicht gespeichert werden. Dein Entwurf ist noch da; versuch es noch einmal."
     },
+    "mosaic": {
+      "open": "Multiview",
+      "title": "Sieh deine Streams nebeneinander"
+    },
     "bulkAdd": {
       "open": "Mehrere Streamer auf einmal hinzufügen"
     },

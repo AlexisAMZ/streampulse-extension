@@ -1286,6 +1286,10 @@ export default {
       "readError": "Listeniz yüklenemedi. Yenile düğmesine basarak tekrar deneyin.",
       "writeError": "Değişikliğiniz kaydedilemedi. Taslağınız hâlâ burada; lütfen tekrar deneyin."
     },
+    "mosaic": {
+      "open": "Çoklu görünüm",
+      "title": "Yayınlarını yan yana izle"
+    },
     "bulkAdd": {
       "open": "Aynı anda birden fazla yayıncı ekleyin"
     },

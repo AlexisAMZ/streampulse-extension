@@ -36,3 +36,33 @@ test("popup size: only ?layout=window fills the window", () => {
   assert.equal(size.isFillLayout("?menu=data"), false);
   assert.equal(size.isFillLayout(""), false);
 });
+
+test("popup size: an edge handle moves one axis, the corner moves both", () => {
+  const start = { width: 600, height: 500 };
+  assert.deepEqual(size.sizeFromDrag(start, { dx: 37, dy: 13 }, { side: "right", axis: "both" }), { width: 637, height: 513 });
+  assert.deepEqual(size.sizeFromDrag(start, { dx: 37, dy: 13 }, { side: "right", axis: "x" }), { width: 637, height: 500 });
+  assert.deepEqual(size.sizeFromDrag(start, { dx: 37, dy: 13 }, { side: "right", axis: "y" }), { width: 600, height: 513 });
+});
+
+test("popup size: a handle on the left side grows the popup when pulled left", () => {
+  const start = { width: 600, height: 500 };
+  assert.deepEqual(size.sizeFromDrag(start, { dx: -1, dy: 0 }, { side: "left", axis: "x" }), { width: 601, height: 500 });
+  assert.deepEqual(size.sizeFromDrag(start, { dx: 50, dy: -1 }, { side: "left", axis: "both" }), { width: 550, height: 499 });
+});
+
+test("popup size: knows when the pull goes past what the browser allows", () => {
+  assert.deepEqual(size.overflow({ width: 801, height: 600 }), { width: true, height: false });
+  assert.deepEqual(size.overflow({ width: 800, height: 640 }), { width: false, height: true });
+  assert.deepEqual(size.overflow({ width: 640, height: 480 }), { width: false, height: false });
+  assert.deepEqual(size.overflow({ width: 100, height: 100 }), { width: false, height: false });
+});
+
+test("popup size: arrow keys move one pixel, twenty with Shift", () => {
+  const start = { width: 600, height: 500 };
+  assert.deepEqual(size.sizeFromKey(start, "ArrowRight", { side: "right", shift: false }), { width: 601, height: 500 });
+  assert.deepEqual(size.sizeFromKey(start, "ArrowRight", { side: "left", shift: false }), { width: 599, height: 500 });
+  assert.deepEqual(size.sizeFromKey(start, "ArrowDown", { side: "left", shift: true }), { width: 600, height: 520 });
+  assert.deepEqual(size.sizeFromKey(start, "ArrowUp", { side: "left", shift: false }), { width: 600, height: 499 });
+  assert.deepEqual(size.sizeFromKey(start, "Home", { side: "left", shift: false }), { width: 780, height: 600 });
+  assert.equal(size.sizeFromKey(start, "Enter", { side: "left", shift: false }), null);
+});

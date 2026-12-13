@@ -1286,6 +1286,10 @@ export default {
       "readError": "Your list could not be loaded. Refresh to try again.",
       "writeError": "Your change could not be saved. Your draft is still here; try again."
     },
+    "mosaic": {
+      "open": "Multiview",
+      "title": "Watch your live streamers side by side"
+    },
     "bulkAdd": {
       "open": "Add several streamers"
     },
