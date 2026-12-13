@@ -52,6 +52,81 @@ const FALLBACK_LANGUAGE = "en";
 export const RELEASES = [
 
   {
+    version: "26.12.13",
+    "date": "2026-12-13",
+    "title": {
+      "fr": "Tous tes lives, côte à côte",
+      "en": "All your lives, side by side",
+      "es": "Todos tus directos, lado a lado",
+      "pt-BR": "Todas as suas lives, lado a lado",
+      "de": "Alle deine Streams, Seite an Seite",
+      "it": "Tutte le tue live, fianco a fianco",
+      "pl": "Wszystkie transmisje, obok siebie",
+      "tr": "Tüm yayınların, yan yana",
+      "ru": "Все ваши стримы, бок о бок",
+      "ja": "すべての配信を、並べて視聴",
+      "ko": "모든 방송을, 나란히",
+      "ar": "كل بثوثك، جنبًا إلى جنب",
+      "uk": "Усі ваші стріми, пліч-о-пліч"
+    },
+    "subtitle": {
+      "fr": "La mosaïque arrive, et la popup se règle au pixel près.",
+      "en": "Multiview arrives, and the popup now resizes to the pixel.",
+      "es": "Llega la multivista, y la popup se ajusta al píxel.",
+      "pt-BR": "O multiview chegou, e o popup agora se ajusta no pixel.",
+      "de": "Multiview ist da, und das Popup lässt sich pixelgenau anpassen.",
+      "it": "Arriva la multivista, e il popup si regola al pixel.",
+      "pl": "Pojawia się multiview, a popup można ustawić co do piksela.",
+      "tr": "Çoklu görünüm geldi, popup artık piksel piksel ayarlanıyor.",
+      "ru": "Появился мультипросмотр, а размер попапа настраивается с точностью до пикселя.",
+      "ja": "マルチビューが登場。ポップアップはピクセル単位で調整できます。",
+      "ko": "멀티뷰가 추가되었고, 팝업은 픽셀 단위로 조절됩니다.",
+      "ar": "العرض المتعدد وصل، والنافذة المنبثقة تُضبط بدقة البكسل.",
+      "uk": "З’явився мультиперегляд, а розмір попапа налаштовується з точністю до пікселя."
+    },
+    "changes": [
+      {
+        "type": "new",
+        "area": "interface",
+        "text": {
+          "fr": "Mosaïque : dès que deux de tes streamers sont en live, un bouton du dock les ouvre côte à côte sur streampulse.tech. Trois dispositions au choix : grille égale, scène avec vignettes, ou toile libre où tu places et redimensionnes chaque live au pixel. Chat à côté, jusqu'à 9 lives Twitch, Kick et YouTube.",
+          "en": "Multiview: as soon as two of your streamers are live, a dock button opens them side by side on streampulse.tech. Pick one of three layouts: equal grid, stage with thumbnails, or a free canvas where you place and resize each live to the pixel. Chat on the side, up to 9 Twitch, Kick and YouTube lives.",
+          "es": "Multivista: en cuanto dos de tus streamers están en directo, un botón del dock los abre lado a lado en streampulse.tech. Tres disposiciones a elegir: cuadrícula igual, escenario con miniaturas o lienzo libre donde colocas y redimensionas cada directo al píxel. Chat al lado, hasta 9 directos de Twitch, Kick y YouTube.",
+          "pt-BR": "Multiview: assim que dois dos seus streamers estiverem ao vivo, um botão do dock abre todos lado a lado em streampulse.tech. Três disposições à escolha: grade igual, palco com miniaturas ou tela livre, onde você posiciona e redimensiona cada live no pixel. Chat ao lado, até 9 lives da Twitch, do Kick e do YouTube.",
+          "de": "Multiview: Sobald zwei deiner Streamer live sind, öffnet ein Button im Dock sie nebeneinander auf streampulse.tech. Drei Anordnungen zur Wahl: gleichmäßiges Raster, Bühne mit Vorschaubildern oder freie Fläche, auf der du jeden Stream pixelgenau platzierst und skalierst. Chat daneben, bis zu 9 Streams von Twitch, Kick und YouTube.",
+          "it": "Multivista: appena due dei tuoi streamer sono in live, un pulsante del dock li apre uno accanto all’altro su streampulse.tech. Tre disposizioni a scelta: griglia uguale, palco con miniature o tela libera dove posizioni e ridimensioni ogni live al pixel. Chat di fianco, fino a 9 live di Twitch, Kick e YouTube.",
+          "pl": "Multiview: gdy co najmniej dwóch twoich streamerów jest na żywo, przycisk w docku otwiera ich obok siebie na streampulse.tech. Trzy układy do wyboru: równa siatka, scena z miniaturami albo dowolny układ, w którym ustawiasz i skalujesz każdą transmisję co do piksela. Czat obok, do 9 transmisji z Twitch, Kick i YouTube.",
+          "tr": "Çoklu görünüm: yayıncılarından ikisi canlı olur olmaz, dock’taki bir düğme onları streampulse.tech üzerinde yan yana açar. Üç düzen arasından seç: eşit ızgara, küçük resimli sahne veya her yayını piksel piksel yerleştirip boyutlandırdığın serbest alan. Sohbet yanında, en fazla 9 Twitch, Kick ve YouTube yayını.",
+          "ru": "Мультипросмотр: как только двое ваших стримеров в эфире, кнопка в доке открывает их рядом на streampulse.tech. Три раскладки на выбор: равная сетка, сцена с миниатюрами или свободное полотно, где каждый стрим можно разместить и растянуть с точностью до пикселя. Чат сбоку, до 9 стримов Twitch, Kick и YouTube.",
+          "ja": "マルチビュー：ストリーマーが 2 人以上配信中になると、ドックのボタンから streampulse.tech で並べて視聴できます。レイアウトは 3 種類：均等グリッド、サムネイル付きステージ、各配信をピクセル単位で配置・サイズ変更できるフリーキャンバス。横にチャット、Twitch・Kick・YouTube の配信を最大 9 件まで。",
+          "ko": "멀티뷰: 스트리머 두 명 이상이 방송 중이면 독의 버튼으로 streampulse.tech에서 나란히 볼 수 있습니다. 배치는 세 가지: 균등 그리드, 썸네일이 있는 무대, 각 방송을 픽셀 단위로 배치하고 크기를 조절하는 자유 캔버스. 옆에는 채팅, Twitch·Kick·YouTube 방송을 최대 9개까지.",
+          "ar": "العرض المتعدد: فور أن يبدأ اثنان من البثّاثين لديك البث، يفتحهما زر في الشريط السفلي جنبًا إلى جنب على streampulse.tech. ثلاثة تخطيطات للاختيار: شبكة متساوية، مسرح مع مصغّرات، أو لوحة حرة تضع فيها كل بث وتغيّر حجمه بدقة البكسل. الدردشة بجانبها، وحتى 9 بثوث من Twitch و Kick و YouTube.",
+          "uk": "Мультиперегляд: щойно двоє ваших стримерів в ефірі, кнопка в доку відкриває їх поруч на streampulse.tech. Три розкладки на вибір: рівна сітка, сцена з мініатюрами або вільне полотно, де кожен стрім можна розмістити й розтягнути з точністю до пікселя. Чат збоку, до 9 стрімів Twitch, Kick і YouTube."
+        }
+      },
+      {
+        "type": "improved",
+        "area": "interface",
+        "text": {
+          "fr": "Popup redimensionnable, en plus précis : tire le bord du côté pour la largeur seule, le bord du bas pour la hauteur seule, le coin pour les deux. La taille s'affiche en pixels pendant le geste, et les flèches du clavier bougent d'un pixel (20 avec Maj).",
+          "en": "Resizable popup, now more precise: pull the side edge for width only, the bottom edge for height only, the corner for both. The size shows in pixels while you drag, and the arrow keys move by one pixel (20 with Shift).",
+          "es": "Popup redimensionable, ahora más precisa: tira del borde lateral para cambiar solo el ancho, del borde inferior para solo el alto y de la esquina para ambos. El tamaño se muestra en píxeles durante el gesto y las flechas del teclado mueven un píxel (20 con Mayús).",
+          "pt-BR": "Popup redimensionável, agora mais preciso: puxe a borda lateral para mudar só a largura, a borda inferior para só a altura e o canto para as duas. O tamanho aparece em pixels durante o gesto, e as setas do teclado movem um pixel (20 com Shift).",
+          "de": "Popup-Größe, jetzt genauer: Zieh am seitlichen Rand nur für die Breite, am unteren Rand nur für die Höhe, an der Ecke für beides. Die Größe wird beim Ziehen in Pixeln angezeigt, und die Pfeiltasten bewegen um ein Pixel (20 mit Umschalt).",
+          "it": "Popup ridimensionabile, ora più preciso: tira il bordo laterale per la sola larghezza, il bordo inferiore per la sola altezza, l’angolo per entrambe. La dimensione appare in pixel durante il gesto e le frecce della tastiera spostano di un pixel (20 con Maiusc).",
+          "pl": "Zmiana rozmiaru popupu, teraz dokładniejsza: pociągnij boczną krawędź, by zmienić tylko szerokość, dolną, by zmienić tylko wysokość, a róg, by zmienić obie. Rozmiar jest pokazywany w pikselach podczas przeciągania, a strzałki na klawiaturze przesuwają o jeden piksel (o 20 z Shift).",
+          "tr": "Yeniden boyutlandırılabilir popup artık daha hassas: yalnızca genişlik için yan kenarı, yalnızca yükseklik için alt kenarı, ikisi için köşeyi çek. Boyut sürüklerken piksel olarak görünür ve ok tuşları bir piksel kaydırır (Shift ile 20).",
+          "ru": "Размер попапа, теперь точнее: тяните боковой край, чтобы менять только ширину, нижний край, чтобы менять только высоту, и угол для обоих. Размер показывается в пикселях во время перетаскивания, а стрелки на клавиатуре сдвигают на один пиксель (на 20 с Shift).",
+          "ja": "ポップアップのサイズ変更がより正確に：横の端で幅だけ、下の端で高さだけ、角で両方を変えられます。ドラッグ中はサイズがピクセルで表示され、矢印キーで 1 ピクセルずつ（Shift で 20 ピクセル）動かせます。",
+          "ko": "팝업 크기 조절이 더 정밀해졌습니다: 옆 가장자리는 너비만, 아래 가장자리는 높이만, 모서리는 둘 다 바꿉니다. 끄는 동안 크기가 픽셀로 표시되고, 화살표 키는 1픽셀씩(Shift와 함께 20픽셀) 움직입니다.",
+          "ar": "تغيير حجم النافذة المنبثقة صار أدق: اسحب الحافة الجانبية لتغيير العرض فقط، والحافة السفلية لتغيير الارتفاع فقط، والزاوية لتغيير الاثنين. يظهر الحجم بالبكسل أثناء السحب، وتحرّك مفاتيح الأسهم بكسلًا واحدًا (20 مع Shift).",
+          "uk": "Розмір попапа, тепер точніше: тягніть бічний край, щоб змінити лише ширину, нижній край, щоб змінити лише висоту, і кут для обох. Розмір показується в пікселях під час перетягування, а стрілки на клавіатурі зсувають на один піксель (на 20 із Shift)."
+        }
+      }
+    ]
+  },
+
+  {
     version: "26.12.7",
     "date": "2026-12-07",
     "title": {
@@ -106,44 +181,6 @@ export const RELEASES = [
           "ko": "YouTube 내장 미니 편집기: 클립의 시작과 끝을 자르고 제목을 붙이거나 타임스탬프 링크를 복사하고 MP4/WebM으로 다운로드할 수 있어요. 만든 클립은 StreamPulse 클립 탭에도 표시돼요.",
           "ar": "محرر مصغر مدمج على YouTube: قص البداية والنهاية، أضف عنوانًا، انسخ الرابط بالوقت المحدد أو نزّل الفيديو بصيغة MP4/WebM. يظهر كل مقطع أيضًا في تبويب المقاطع في StreamPulse.",
           "uk": "Вбудований міні-редактор на YouTube: обріж початок і кінець кліпу, додай назву, скопіюй посилання з таймкодом або завантаж відео у MP4/WebM. Кожен кліп також з'являється у вкладці «Кліпи» StreamPulse."
-        }
-      },
-      {
-        "type": "new",
-        "area": "interface",
-        "text": {
-          "fr": "Mosaïque : dès que deux de tes streamers sont en live, un bouton du dock les ouvre côte à côte sur streampulse.tech. Trois dispositions au choix : grille égale, scène avec vignettes, ou toile libre où tu places et redimensionnes chaque live au pixel. Chat à côté, jusqu'à 9 lives Twitch, Kick et YouTube.",
-          "en": "Multiview: as soon as two of your streamers are live, a dock button opens them side by side on streampulse.tech. Pick one of three layouts: equal grid, stage with thumbnails, or a free canvas where you place and resize each live to the pixel. Chat on the side, up to 9 Twitch, Kick and YouTube lives.",
-          "es": "Multivista: en cuanto dos de tus streamers están en directo, un botón del dock los abre lado a lado en streampulse.tech. Tres disposiciones a elegir: cuadrícula igual, escenario con miniaturas o lienzo libre donde colocas y redimensionas cada directo al píxel. Chat al lado, hasta 9 directos de Twitch, Kick y YouTube.",
-          "pt-BR": "Multiview: assim que dois dos seus streamers estiverem ao vivo, um botão do dock abre todos lado a lado em streampulse.tech. Três disposições à escolha: grade igual, palco com miniaturas ou tela livre, onde você posiciona e redimensiona cada live no pixel. Chat ao lado, até 9 lives da Twitch, do Kick e do YouTube.",
-          "de": "Multiview: Sobald zwei deiner Streamer live sind, öffnet ein Button im Dock sie nebeneinander auf streampulse.tech. Drei Anordnungen zur Wahl: gleichmäßiges Raster, Bühne mit Vorschaubildern oder freie Fläche, auf der du jeden Stream pixelgenau platzierst und skalierst. Chat daneben, bis zu 9 Streams von Twitch, Kick und YouTube.",
-          "it": "Multivista: appena due dei tuoi streamer sono in live, un pulsante del dock li apre uno accanto all’altro su streampulse.tech. Tre disposizioni a scelta: griglia uguale, palco con miniature o tela libera dove posizioni e ridimensioni ogni live al pixel. Chat di fianco, fino a 9 live di Twitch, Kick e YouTube.",
-          "pl": "Multiview: gdy co najmniej dwóch twoich streamerów jest na żywo, przycisk w docku otwiera ich obok siebie na streampulse.tech. Trzy układy do wyboru: równa siatka, scena z miniaturami albo dowolny układ, w którym ustawiasz i skalujesz każdą transmisję co do piksela. Czat obok, do 9 transmisji z Twitch, Kick i YouTube.",
-          "tr": "Çoklu görünüm: yayıncılarından ikisi canlı olur olmaz, dock’taki bir düğme onları streampulse.tech üzerinde yan yana açar. Üç düzen arasından seç: eşit ızgara, küçük resimli sahne veya her yayını piksel piksel yerleştirip boyutlandırdığın serbest alan. Sohbet yanında, en fazla 9 Twitch, Kick ve YouTube yayını.",
-          "ru": "Мультипросмотр: как только двое ваших стримеров в эфире, кнопка в доке открывает их рядом на streampulse.tech. Три раскладки на выбор: равная сетка, сцена с миниатюрами или свободное полотно, где каждый стрим можно разместить и растянуть с точностью до пикселя. Чат сбоку, до 9 стримов Twitch, Kick и YouTube.",
-          "ja": "マルチビュー：ストリーマーが 2 人以上配信中になると、ドックのボタンから streampulse.tech で並べて視聴できます。レイアウトは 3 種類：均等グリッド、サムネイル付きステージ、各配信をピクセル単位で配置・サイズ変更できるフリーキャンバス。横にチャット、Twitch・Kick・YouTube の配信を最大 9 件まで。",
-          "ko": "멀티뷰: 스트리머 두 명 이상이 방송 중이면 독의 버튼으로 streampulse.tech에서 나란히 볼 수 있습니다. 배치는 세 가지: 균등 그리드, 썸네일이 있는 무대, 각 방송을 픽셀 단위로 배치하고 크기를 조절하는 자유 캔버스. 옆에는 채팅, Twitch·Kick·YouTube 방송을 최대 9개까지.",
-          "ar": "العرض المتعدد: فور أن يبدأ اثنان من البثّاثين لديك البث، يفتحهما زر في الشريط السفلي جنبًا إلى جنب على streampulse.tech. ثلاثة تخطيطات للاختيار: شبكة متساوية، مسرح مع مصغّرات، أو لوحة حرة تضع فيها كل بث وتغيّر حجمه بدقة البكسل. الدردشة بجانبها، وحتى 9 بثوث من Twitch و Kick و YouTube.",
-          "uk": "Мультиперегляд: щойно двоє ваших стримерів в ефірі, кнопка в доку відкриває їх поруч на streampulse.tech. Три розкладки на вибір: рівна сітка, сцена з мініатюрами або вільне полотно, де кожен стрім можна розмістити й розтягнути з точністю до пікселя. Чат збоку, до 9 стрімів Twitch, Kick і YouTube."
-        }
-      },
-      {
-        "type": "improved",
-        "area": "interface",
-        "text": {
-          "fr": "Popup redimensionnable, en plus précis : tire le bord du côté pour la largeur seule, le bord du bas pour la hauteur seule, le coin pour les deux. La taille s'affiche en pixels pendant le geste, et les flèches du clavier bougent d'un pixel (20 avec Maj).",
-          "en": "Resizable popup, now more precise: pull the side edge for width only, the bottom edge for height only, the corner for both. The size shows in pixels while you drag, and the arrow keys move by one pixel (20 with Shift).",
-          "es": "Popup redimensionable, ahora más precisa: tira del borde lateral para cambiar solo el ancho, del borde inferior para solo el alto y de la esquina para ambos. El tamaño se muestra en píxeles durante el gesto y las flechas del teclado mueven un píxel (20 con Mayús).",
-          "pt-BR": "Popup redimensionável, agora mais preciso: puxe a borda lateral para mudar só a largura, a borda inferior para só a altura e o canto para as duas. O tamanho aparece em pixels durante o gesto, e as setas do teclado movem um pixel (20 com Shift).",
-          "de": "Popup-Größe, jetzt genauer: Zieh am seitlichen Rand nur für die Breite, am unteren Rand nur für die Höhe, an der Ecke für beides. Die Größe wird beim Ziehen in Pixeln angezeigt, und die Pfeiltasten bewegen um ein Pixel (20 mit Umschalt).",
-          "it": "Popup ridimensionabile, ora più preciso: tira il bordo laterale per la sola larghezza, il bordo inferiore per la sola altezza, l’angolo per entrambe. La dimensione appare in pixel durante il gesto e le frecce della tastiera spostano di un pixel (20 con Maiusc).",
-          "pl": "Zmiana rozmiaru popupu, teraz dokładniejsza: pociągnij boczną krawędź, by zmienić tylko szerokość, dolną, by zmienić tylko wysokość, a róg, by zmienić obie. Rozmiar jest pokazywany w pikselach podczas przeciągania, a strzałki na klawiaturze przesuwają o jeden piksel (o 20 z Shift).",
-          "tr": "Yeniden boyutlandırılabilir popup artık daha hassas: yalnızca genişlik için yan kenarı, yalnızca yükseklik için alt kenarı, ikisi için köşeyi çek. Boyut sürüklerken piksel olarak görünür ve ok tuşları bir piksel kaydırır (Shift ile 20).",
-          "ru": "Размер попапа, теперь точнее: тяните боковой край, чтобы менять только ширину, нижний край, чтобы менять только высоту, и угол для обоих. Размер показывается в пикселях во время перетаскивания, а стрелки на клавиатуре сдвигают на один пиксель (на 20 с Shift).",
-          "ja": "ポップアップのサイズ変更がより正確に：横の端で幅だけ、下の端で高さだけ、角で両方を変えられます。ドラッグ中はサイズがピクセルで表示され、矢印キーで 1 ピクセルずつ（Shift で 20 ピクセル）動かせます。",
-          "ko": "팝업 크기 조절이 더 정밀해졌습니다: 옆 가장자리는 너비만, 아래 가장자리는 높이만, 모서리는 둘 다 바꿉니다. 끄는 동안 크기가 픽셀로 표시되고, 화살표 키는 1픽셀씩(Shift와 함께 20픽셀) 움직입니다.",
-          "ar": "تغيير حجم النافذة المنبثقة صار أدق: اسحب الحافة الجانبية لتغيير العرض فقط، والحافة السفلية لتغيير الارتفاع فقط، والزاوية لتغيير الاثنين. يظهر الحجم بالبكسل أثناء السحب، وتحرّك مفاتيح الأسهم بكسلًا واحدًا (20 مع Shift).",
-          "uk": "Розмір попапа, тепер точніше: тягніть бічний край, щоб змінити лише ширину, нижній край, щоб змінити лише висоту, і кут для обох. Розмір показується в пікселях під час перетягування, а стрілки на клавіатурі зсувають на один піксель (на 20 із Shift)."
         }
       }
     ]
