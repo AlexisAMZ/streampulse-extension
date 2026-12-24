@@ -52,6 +52,81 @@ const FALLBACK_LANGUAGE = "en";
 export const RELEASES = [
 
   {
+    version: "26.12.24",
+    "date": "2026-12-24",
+    "title": {
+      "fr": "Tes clips, montés en un clic",
+      "en": "Your clips, edited in one click",
+      "es": "Tus clips, editados en un clic",
+      "pt-BR": "Seus clipes, editados em um clique",
+      "de": "Deine Clips, bearbeitet mit einem Klick",
+      "it": "Le tue clip, montate in un clic",
+      "pl": "Twoje klipy, zmontowane jednym kliknięciem",
+      "tr": "Kliplerin, tek tıkla düzenlensin",
+      "ru": "Ваши клипы, монтаж в один клик",
+      "ja": "あなたのクリップを、ワンクリックで編集",
+      "ko": "내 클립을, 클릭 한 번으로 편집",
+      "ar": "مقاطعك، مونتاج بنقرة واحدة",
+      "uk": "Ваші кліпи, монтаж в один клік"
+    },
+    "subtitle": {
+      "fr": "Le bouton SPclips est maintenant bien visible sur les clips Twitch et Kick.",
+      "en": "The SPclips button is now easy to spot on Twitch and Kick clips.",
+      "es": "El botón SPclips ahora se ve bien en los clips de Twitch y Kick.",
+      "pt-BR": "O botão SPclips agora está bem visível nos clipes da Twitch e do Kick.",
+      "de": "Der SPclips-Button ist jetzt bei Twitch- und Kick-Clips gut sichtbar.",
+      "it": "Il pulsante SPclips ora è ben visibile sulle clip di Twitch e Kick.",
+      "pl": "Przycisk SPclips jest teraz dobrze widoczny przy klipach z Twitcha i Kicka.",
+      "tr": "SPclips düğmesi artık Twitch ve Kick kliplerinde kolayca görülüyor.",
+      "ru": "Кнопка SPclips теперь хорошо видна на клипах Twitch и Kick.",
+      "ja": "Twitch と Kick のクリップで、SPclips ボタンが見つけやすくなりました。",
+      "ko": "이제 Twitch와 Kick 클립에서 SPclips 버튼이 눈에 잘 띕니다.",
+      "ar": "زر SPclips صار واضحًا الآن في مقاطع Twitch و Kick.",
+      "uk": "Кнопку SPclips тепер добре видно на кліпах Twitch і Kick."
+    },
+    "changes": [
+      {
+        "type": "improved",
+        "area": "interface",
+        "text": {
+          "fr": "Clips Twitch : le bouton SPclips est maintenant juste sous « Partager », à droite du clip. Il ne cache plus le menu « Plus ». Un clic copie le lien et ouvre le clip dans SPclips pour le monter en vertical.",
+          "en": "Twitch clips: the SPclips button now sits right below “Share”, to the right of the clip. It no longer covers the “More” menu. One click copies the link and opens the clip in SPclips to edit it vertically.",
+          "es": "Clips de Twitch: el botón SPclips está ahora justo debajo de «Compartir», a la derecha del clip. Ya no tapa el menú «Más». Un clic copia el enlace y abre el clip en SPclips para editarlo en vertical.",
+          "pt-BR": "Clipes da Twitch: o botão SPclips agora fica logo abaixo de “Compartilhar”, à direita do clipe. Ele não cobre mais o menu “Mais”. Um clique copia o link e abre o clipe no SPclips para editar na vertical.",
+          "de": "Twitch-Clips: Der SPclips-Button sitzt jetzt direkt unter „Teilen“, rechts neben dem Clip. Er verdeckt das Menü „Mehr“ nicht mehr. Ein Klick kopiert den Link und öffnet den Clip in SPclips, um ihn im Hochformat zu bearbeiten.",
+          "it": "Clip di Twitch: il pulsante SPclips ora è subito sotto “Condividi”, a destra della clip. Non copre più il menu “Altro”. Un clic copia il link e apre la clip in SPclips per montarla in verticale.",
+          "pl": "Klipy z Twitcha: przycisk SPclips jest teraz tuż pod „Udostępnij”, po prawej stronie klipu. Nie zasłania już menu „Więcej”. Jedno kliknięcie kopiuje link i otwiera klip w SPclips, aby zmontować go w pionie.",
+          "tr": "Twitch klipleri: SPclips düğmesi artık klibin sağında, “Paylaş” düğmesinin hemen altında. “Daha fazla” menüsünü artık kapatmıyor. Tek tıkla bağlantı kopyalanır ve klip, dikey olarak düzenlemen için SPclips’te açılır.",
+          "ru": "Клипы Twitch: кнопка SPclips теперь прямо под «Поделиться», справа от клипа. Она больше не закрывает меню «Ещё». Один клик копирует ссылку и открывает клип в SPclips для вертикального монтажа.",
+          "ja": "Twitch のクリップ：SPclips ボタンが、クリップの右側にある「シェア」のすぐ下に移動しました。「その他」メニューを隠すこともありません。ワンクリックでリンクをコピーし、SPclips でクリップを開いて縦型に編集できます。",
+          "ko": "Twitch 클립: SPclips 버튼이 이제 클립 오른쪽의 “공유” 바로 아래에 있습니다. 더 이상 “더 보기” 메뉴를 가리지 않습니다. 클릭 한 번으로 링크를 복사하고 SPclips에서 클립을 열어 세로 영상으로 편집할 수 있습니다.",
+          "ar": "مقاطع Twitch: زر SPclips صار الآن مباشرة تحت «مشاركة»، على يمين المقطع. ولم يعد يغطي قائمة «المزيد». نقرة واحدة تنسخ الرابط وتفتح المقطع في SPclips لتحريره بالوضع العمودي.",
+          "uk": "Кліпи Twitch: кнопка SPclips тепер одразу під «Поділитися», праворуч від кліпу. Вона більше не закриває меню «Більше». Один клік копіює посилання й відкриває кліп у SPclips для вертикального монтажу."
+        }
+      },
+      {
+        "type": "new",
+        "area": "interface",
+        "text": {
+          "fr": "Clips Kick : un bouton SPclips apparaît à côté du titre sur la page d'un clip. Un clic ouvre le clip dans SPclips et l'ajoute à l'onglet Clips de la popup.",
+          "en": "Kick clips: an SPclips button now appears next to the title on a clip’s page. One click opens the clip in SPclips and adds it to the popup’s Clips tab.",
+          "es": "Clips de Kick: aparece un botón SPclips junto al título en la página de un clip. Un clic abre el clip en SPclips y lo añade a la pestaña Clips de la popup.",
+          "pt-BR": "Clipes do Kick: um botão SPclips aparece ao lado do título na página de um clipe. Um clique abre o clipe no SPclips e o adiciona à aba Clips do popup.",
+          "de": "Kick-Clips: Auf der Seite eines Clips erscheint jetzt ein SPclips-Button neben dem Titel. Ein Klick öffnet den Clip in SPclips und fügt ihn im Popup zum Tab „Clips“ hinzu.",
+          "it": "Clip di Kick: sulla pagina di una clip appare un pulsante SPclips accanto al titolo. Un clic apre la clip in SPclips e la aggiunge alla scheda Clip del popup.",
+          "pl": "Klipy z Kicka: na stronie klipu obok tytułu pojawia się przycisk SPclips. Jedno kliknięcie otwiera klip w SPclips i dodaje go do karty Klipy w popupie.",
+          "tr": "Kick klipleri: klip sayfasında başlığın yanında artık bir SPclips düğmesi var. Tek tıkla klip SPclips’te açılır ve popup’taki Klipler sekmesine eklenir.",
+          "ru": "Клипы Kick: на странице клипа рядом с названием появилась кнопка SPclips. Один клик открывает клип в SPclips и добавляет его на вкладку «Клипы» в попапе.",
+          "ja": "Kick のクリップ：クリップページのタイトル横に SPclips ボタンが表示されます。ワンクリックで SPclips でクリップを開き、ポップアップの「クリップ」タブに追加します。",
+          "ko": "Kick 클립: 클립 페이지의 제목 옆에 SPclips 버튼이 표시됩니다. 클릭 한 번으로 SPclips에서 클립을 열고 팝업의 클립 탭에 추가합니다.",
+          "ar": "مقاطع Kick: يظهر زر SPclips بجانب العنوان في صفحة المقطع. نقرة واحدة تفتح المقطع في SPclips وتضيفه إلى تبويب المقاطع في النافذة المنبثقة.",
+          "uk": "Кліпи Kick: на сторінці кліпу поруч із назвою з’явилася кнопка SPclips. Один клік відкриває кліп у SPclips і додає його на вкладку «Кліпи» в попапі."
+        }
+      }
+    ]
+  },
+
+  {
     version: "26.12.13",
     "date": "2026-12-13",
     "title": {

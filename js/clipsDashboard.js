@@ -57,8 +57,7 @@
 
   async function openClip(row, link) {
     const parsed = HANDOFF.parseClipUrl(link);
-    const url = parsed && HANDOFF.editorUrlForClip(link, "twitch_dashboard");
-    if (!url) return;
+    if (!parsed) return;
     try {
       await navigator.clipboard.writeText(parsed.canonicalUrl);
     } catch (_) {
@@ -67,7 +66,7 @@
     const title = row.querySelector("h5[title]")?.getAttribute("title") || "Clip";
     HANDOFF.saveClipToHistory?.({ id: parsed.slug, url: parsed.canonicalUrl, title, channel: parsed.channel || "", platform: "twitch" });
     toast(i18n("clipLinkCopied"));
-    window.open(url, "_blank", "noopener");
+    HANDOFF.openEditor(link, "twitch_dashboard");
   }
 
   /** Lien du clip d'une ligne du tableau : le premier lien /clip/ qu'elle contient. */

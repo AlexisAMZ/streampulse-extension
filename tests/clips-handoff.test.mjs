@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import "../js/inject/clips-handoff.js";
 
-const { editorUrlForClipPath, editorUrlForClip, parseClipUrl, EDITOR_ORIGIN } = globalThis.StreamPulseClipsHandoff;
+const { editorUrlForClipPath, editorUrlForClip, parseClipUrl, openEditor, EDITOR_ORIGIN } = globalThis.StreamPulseClipsHandoff;
 const CANON = "https://www.twitch.tv/gotaga/clip/Abc-1_x";
 
 test("clip Twitch : ouvre l'éditeur avec le lien canonique du clip", () => {
@@ -58,4 +59,40 @@ test("parseClipUrl : la page d'édition clips.twitch.tv/<slug>/edit donne le mê
   assert.equal(edit.slug, "AbCd-123_x");
   assert.equal(edit.canonicalUrl, "https://clips.twitch.tv/AbCd-123_x");
   assert.equal(parseClipUrl("https://clips.twitch.tv/create"), null);
+});
+
+test("parseClipUrl : la page d'un clip Kick (/<chaîne>/clips/<id>) est reconnue", () => {
+  const id = "clip_01M9VCFJTZ2NRF3CW8RBNX8051";
+  for (const link of [`https://kick.com/xqc/clips/${id}`, `https://kick.com/xqc/clips/${id}/`, `https://www.kick.com/xqc/clips/${id}?sort=view`]) {
+    assert.deepEqual(parseClipUrl(link), { platform: "kick", slug: id, channel: "xqc", canonicalUrl: `https://kick.com/xqc?clip=${id}` }, link);
+  }
+  for (const link of ["https://kick.com/xqc/clips", "https://kick.com/xqc", "https://kick.com/xqc/videos/123", `https://exemple.com/xqc/clips/${id}`]) {
+    assert.equal(parseClipUrl(link), null, link);
+  }
+});
+
+test("openEditor : ouvre le studio avec sa campagne, sans adresse d'origine (sinon la visite est classée « twitch »)", () => {
+  const opened = [];
+  globalThis.window = { open: (...args) => { opened.push(args); return null; } };
+  try {
+    assert.equal(openEditor("https://www.twitch.tv/gotaga/clip/Abc-1_x", "clip_button"), true);
+    assert.equal(openEditor("https://exemple.com/", "clip_button"), false);
+  } finally {
+    delete globalThis.window;
+  }
+  assert.equal(opened.length, 1);
+  const [url, target, features] = opened[0];
+  assert.equal(new URL(url).searchParams.get("utm_campaign"), "clip_button");
+  assert.equal(target, "_blank");
+  assert.deepEqual(features.split(","), ["noopener", "noreferrer"]);
+});
+
+test("manifeste : les pages de clips Twitch et Kick chargent la passerelle avant leur bouton", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
+  for (const [match, button] of [["https://www.twitch.tv/*", "js/twitchPlayerButtons.js"], ["https://kick.com/*", "js/kickClipButton.js"]]) {
+    const entry = manifest.content_scripts.find((script) => script.matches.includes(match) && script.js.includes(button));
+    assert.ok(entry, `${button} absent de ${match}`);
+    const handoff = entry.js.indexOf("js/inject/clips-handoff.js");
+    assert.ok(handoff >= 0 && handoff < entry.js.indexOf(button), `${match} : passerelle absente ou chargée trop tard`);
+  }
 });

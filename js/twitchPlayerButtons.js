@@ -260,6 +260,15 @@
       }
       .streampulse-spclips-handoff.is-inline:hover { background: #772ce8; transform: none; }
       .streampulse-spclips-handoff.is-inline img { width: 22px; height: 22px; border-radius: 6px; }
+      /* Colonne d'actions à droite d'un clip : même taille que « Partager », cerclé de violet pour qu'on le voie */
+      .streampulse-spclips-feed {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; padding: 0; border: 0; border-radius: 9000px; cursor: pointer;
+        background: #0e0e10; box-shadow: inset 0 0 0 2px #9146ff; transition: background 160ms ease;
+      }
+      .streampulse-spclips-feed:hover { background: #2a1a45; }
+      .streampulse-spclips-feed:focus-visible { outline: 2px solid #9146ff; outline-offset: 2px; }
+      .streampulse-spclips-feed img { width: 22px; height: 22px; object-fit: contain; pointer-events: none; }
       /* Icône ronde dans la rangée de partage de la fenêtre « Créer un clip », comme celles des réseaux */
       .streampulse-spclips-share {
         display: inline-flex; align-items: center; justify-content: center;
@@ -890,20 +899,41 @@
     });
   }
 
-  /** Ouvre le clip dans le studio 9:16, l'ajoute à l'onglet Clips de la popup et garde le lien dans le presse-papiers. */
-  async function openClipInStudio(link) {
+  const pageTitle = () => document.title.replace(/\s*-\s*Twitch\s*$/i, "").trim();
+
+  /** Ouvre le clip dans le studio 9:16 et l'ajoute à l'onglet Clips de la popup. `copied` : le lien est dans le presse-papiers. */
+  function openClipInStudio(link, { campaign, title, copied }) {
     const parsed = link && HANDOFF.parseClipUrl(link);
-    const url = parsed && HANDOFF.editorUrlForClip(link, "twitch_clip_window");
-    if (!url) {
+    if (!parsed) {
       showToast(i18n("clipLinkMissing"));
       return;
     }
-    const title = document.querySelector('meta[property="og:title"]')?.content?.trim() ||
-      document.querySelector(`#${POPUP_ID} h3 + *`)?.textContent?.trim() ||
-      document.title.replace(/\s*-\s*Twitch\s*$/i, "").trim() || "Clip";
     HANDOFF.saveClipToHistory?.({ id: parsed.slug, url: link, title, channel: parsed.channel || "", platform: "twitch" });
-    showToast(i18n("clipLinkCopied"));
-    window.open(url, "_blank", "noopener");
+    if (copied) showToast(i18n("clipLinkCopied"));
+    HANDOFF.openEditor(link, campaign);
+  }
+
+  /** Fenêtre « Créer un clip » : le lien vient du bouton « Copier le lien » de Twitch. */
+  async function openFromClipWindow(popup) {
+    const link = await linkFromTwitchCopy(popup);
+    const title = document.querySelector('meta[property="og:title"]')?.content?.trim() ||
+      popup.querySelector("h3 + *")?.textContent?.trim() || pageTitle() || "Clip";
+    openClipInStudio(link, { campaign: "twitch_clip_window", title, copied: true });
+  }
+
+  /** Page d'un clip : le lien vient de l'adresse, relue au clic (« Clip suivant » la change sans recharger la page). */
+  async function openFromClipPage() {
+    const link = clipLinkFromPage();
+    let copied = false;
+    try {
+      if (link) {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      }
+    } catch (_) {
+      // Copie refusée : l'ouverture du studio suffit.
+    }
+    openClipInStudio(link, { campaign: "clip_button", title: pageTitle() || "Clip", copied });
   }
 
   /** Icône ronde StreamPulse Clips, calquée sur celles des réseaux de la rangée de partage. */
@@ -923,8 +953,7 @@
       event.preventDefault();
       event.stopPropagation();
       const popup = document.getElementById(POPUP_ID);
-      const task = popup ? linkFromTwitchCopy(popup) : Promise.resolve(clipLinkFromPage());
-      task.then(openClipInStudio).catch((error) => console.warn("StreamPulse: SP Clips handoff failed", error));
+      if (popup) openFromClipWindow(popup).catch((error) => console.warn("StreamPulse: SP Clips handoff failed", error));
     });
     wrapper.appendChild(button);
     return wrapper;
@@ -951,7 +980,7 @@
    * Renvoie { row, anchor } : la rangée et son enfant qui contient « Partager », ou null.
    */
   function clipActionRow() {
-    const title = document.title.replace(/\s*-\s*Twitch\s*$/i, "").trim();
+    const title = pageTitle();
     if (!title) return null;
     const ending = new RegExp(`\\s?:\\s?${escapeRegExp(title)}$`);
     const share = Array.from(document.querySelectorAll("button[aria-label]")).find(
@@ -977,20 +1006,58 @@
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      openClipInStudio(clipLinkFromPage()).catch((error) => console.warn("StreamPulse: SP Clips handoff failed", error));
+      openFromClipPage().catch((error) => console.warn("StreamPulse: SP Clips handoff failed", error));
     });
     return button;
   }
 
   /**
-   * Page d'un clip : pastille violette dans la rangée d'actions sous le lecteur, juste après « Partager ». Si la page
-   * n'a pas cette rangée (clips.twitch.tv, mise en page changée), pastille flottante au-dessus du lecteur.
+   * Colonne d'actions à droite du clip (Aimer, Commentaire, Partager, Plus), la page de clip actuelle de Twitch.
+   * Repérée par ses data-a-target, les mêmes dans toutes les langues. Renvoie l'élément « Partager », ou null.
+   */
+  function clipFeedShareItem() {
+    let item = document.querySelector('[data-a-target="clip-feed-share-button"]');
+    for (let level = 0; item?.parentElement && level < 8; level += 1) {
+      if (item.parentElement.querySelector('[data-a-target="clip-feed-more-button"]')) return item;
+      item = item.parentElement;
+    }
+    return null;
+  }
+
+  /** Élément de la colonne : bouton rond et nom dessous, avec les classes de « Partager » pour suivre le thème de Twitch. */
+  function makeFeedItem(shareItem) {
+    const item = document.createElement("div");
+    item.id = HANDOFF_ID;
+    item.className = `${shareItem.className} streampulse-spclips-handoff-item`;
+    const button = makeClipPageButton(false);
+    button.removeAttribute("id");
+    button.className = "streampulse-spclips-feed";
+    button.querySelector("span").remove();
+    window.__SP_TIP__?.attach(button, () => i18n("clipOpenEditor"));
+    const name = document.createElement("strong");
+    name.setAttribute("aria-hidden", "true");
+    name.className = shareItem.querySelector("strong")?.className || "";
+    name.textContent = "SPclips"; // nom du produit : ne se traduit pas
+    item.append(button, name);
+    return item;
+  }
+
+  /**
+   * Page d'un clip : bouton rond dans la colonne d'actions, juste après « Partager ». Sur l'ancienne mise en page,
+   * pastille violette dans la rangée sous le lecteur ; si aucune des deux n'existe, pastille flottante.
    */
   function ensureClipPageButton() {
     const existing = document.getElementById(HANDOFF_ID);
-    if (existing && !existing.classList.contains("streampulse-spclips-handoff")) return; // c'est l'icône ronde de la fenêtre de clip
+    if (existing?.querySelector(".streampulse-spclips-share")) return; // c'est l'icône ronde de la fenêtre de clip
     if (!isClipPage()) {
       existing?.remove();
+      return;
+    }
+    const shareItem = clipFeedShareItem();
+    if (shareItem) {
+      if (existing?.previousElementSibling === shareItem) return;
+      existing?.remove();
+      shareItem.after(makeFeedItem(shareItem));
       return;
     }
     const placed = clipActionRow();
