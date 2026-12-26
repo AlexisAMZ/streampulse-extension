@@ -18,6 +18,17 @@ export function trialEndFrom(stored) {
 }
 
 /**
+ * Gains à citer dans la notification : ceux comptés depuis le début de l'essai.
+ * Un compteur plus ancien (abonnement passé) ne dit rien de l'essai : rien.
+ * @param {{ badges: number, drops: number, since: number }} value
+ */
+export function trialGains(value, record) {
+  const total = value.badges + value.drops;
+  if (total <= 0 || value.since < (Number(record?.since) || 0)) return null;
+  return { badges: value.badges, drops: value.drops };
+}
+
+/**
  * @param {{ now: number, record: object|null, endsAt: number, state: { since: number, soon: boolean, ended: boolean } }} input
  * @returns {{ notify: "soon"|"ended"|null, state: object }}
  */

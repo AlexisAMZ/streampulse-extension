@@ -267,8 +267,24 @@ function setDynamicI18n(element, key) {
   element.textContent = t(key);
 }
 
+/** Essai 7 jours encore disponible : pas de licence active, jamais pris ici ni sur ce compte Google. */
+function trialOffered() {
+  return !plusActive() && !trialState.used && !trialState.pending;
+}
+
+/**
+ * Bandeau -30 % : seulement quand l'essai gratuit n'a plus rien à montrer.
+ * L'essai à prendre, puis son compte à rebours, passent devant ; le prix de fin
+ * d'année reste visible dans l'écran StreamPulse+ et sur la pastille de la barre.
+ */
 function yearEndOfferShown() {
-  return isYearEndOfferEligible(plusRecord) && !yearEndDismissed;
+  if (!isYearEndOfferEligible(plusRecord) || yearEndDismissed) return false;
+  return !trialState.pending && !trialOffered() && !trialRunning();
+}
+
+/** Essai en cours, y compris en pause sur un autre compte Twitch. */
+function trialRunning() {
+  return plusRecord?.plan === "trial" && (plusActive() || trialPaused(plusRecord));
 }
 
 function updateOfferUi() {
@@ -291,16 +307,14 @@ function updateOfferUi() {
 
 /** Boutons « Essayer 7 jours gratuitement » : sans licence, tant que l'essai n'a jamais servi ici. */
 function renderTrialOffer() {
-  const eligible = !plusActive() && !trialState.used && !trialState.pending;
+  const eligible = trialOffered();
   const showYearEnd = yearEndOfferShown();
   for (const button of document.querySelectorAll(".trial-start, .trial-note")) button.hidden = !eligible;
-  // Bandeau du haut : pendant l'offre de fin d'année, le bandeau -30 % occupe le créneau tant qu'il n'est pas fermé.
   const strip = $("trial-offer-strip");
-  if (strip) strip.hidden = !eligible || showYearEnd;
+  if (strip) strip.hidden = !eligible;
   const yearEndStrip = $("yearend-strip");
   if (yearEndStrip) yearEndStrip.hidden = !showYearEnd;
-  const trialBannerActive = plusRecord?.plan === "trial" && (plusActive() || trialPaused(plusRecord));
-  document.body.classList.toggle("has-trial", showYearEnd || eligible || trialBannerActive);
+  document.body.classList.toggle("has-trial", showYearEnd || eligible || trialRunning());
   // Avec l'essai proposé, l'écran des alertes manquées garde un seul bouton.
   for (const buy of document.querySelectorAll(".missed-lcd-buy")) buy.hidden = eligible;
 }
@@ -329,9 +343,8 @@ async function startTrialFromButton(event) {
 function renderTrialStrip(trial) {
   const strip = $("trial-strip");
   if (!strip) return;
-  const visible = trial && !yearEndOfferShown();
-  strip.hidden = !visible;
-  if (!visible) return;
+  strip.hidden = !trial;
+  if (!trial) return;
   const days = Math.max(1, Math.ceil((trialEndsAt(plusRecord) - Date.now()) / DAY_MS));
   $("trial-days").textContent = t("popup.trial.days", { days });
   // Essai lié à un autre compte Twitch : les récupérations sont en pause, on le dit.
@@ -364,7 +377,7 @@ function renderPlus() {
   }
   // Pendant l'essai, l'offre reste visible : c'est le moment de s'abonner.
   // Essai en cours, même en pause sur un autre compte Twitch : le bandeau reste.
-  const trial = plusRecord?.plan === "trial" && (active || trialPaused(plusRecord));
+  const trial = trialRunning();
   if ($("plus-offer")) $("plus-offer").hidden = (active && !trial) || deviceLimited;
   if ($("plus-device-limited")) $("plus-device-limited").hidden = !deviceLimited;
   if ($("plus-active")) $("plus-active").hidden = !active;
@@ -393,8 +406,7 @@ function renderPlus() {
  * chaque fermeture est gardée en storage.
  */
 function renderPromo() {
-  const trialOffered = !plusActive() && !trialState.used && !trialState.pending;
-  const topStripShown = trialOffered || yearEndOfferShown();
+  const topStripShown = trialOffered() || yearEndOfferShown();
   const showPlus = !topStripShown && promoDue && promoSlot && promoPlusOk && !plusActive() && !promoState.plusClosed;
   const plus = $("promo-plus");
   if (plus) plus.hidden = !showPlus;
@@ -417,8 +429,7 @@ function decidePromoDue() {
   if (!activated || !promoSuccess) return false;
   if (reviewAskDecision().due) return false; // la demande d'avis gagne la place
   if (promoRemoteOff) return false; // coupe-circuit piloté depuis streampulse.tech
-  const trialOffered = !plusActive() && !trialState.used && !trialState.pending;
-  if (trialOffered) return false;
+  if (trialOffered()) return false;
   promoPlusOk = promoHasDrops;
   if (!promoPlusOk) return false;
   promoState.opens = (promoState.opens || 0) + 1;

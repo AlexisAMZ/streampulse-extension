@@ -95,7 +95,44 @@ test("notification de mise à jour : promo fin d'année pour non-abonnés avant 
   assert.equal(created3[2][2].title, "StreamPulse a été mis à jour");
 });
 
-test("popup : bandeau fin d'année, écran StreamPulse+ à 13,30 €, changement de langue et fermeture", async () => {
+test("popup : l'essai gratuit passe devant le bandeau -30 %, puis le compte à rebours pendant l'essai", async () => {
+  const result = await extensionPage("popup", async ({ $, module, tick, waitFor }) => {
+    const during = Date.UTC(2026, 11, 26, 12, 0, 0);
+    Date.now = () => during;
+    const { initI18n, applyTranslations } = await module("i18n.js");
+    await initI18n("fr");
+    applyTranslations(document);
+    const { initFeatures } = await module("popup-features.js");
+    await initFeatures();
+    await waitFor(() => !$("trial-offer-strip").hidden);
+    await tick();
+    const strips = () => ({
+      offer: !$("trial-offer-strip").hidden,
+      running: !$("trial-strip").hidden,
+      yearEnd: !$("yearend-strip").hidden,
+      pill: !$("open-plus-promo").hidden,
+      hasTrialClass: document.body.classList.contains("has-trial"),
+    });
+    const neverTried = strips();
+    await chrome.storage.local.set({
+      streamPulsePlus: {
+        status: "active",
+        licenseKey: "TRIAL-abcdef0123456789abcdef0123456789",
+        plan: "trial",
+        since: during - 86_400_000,
+        verifiedAt: during,
+        iat: during,
+        sig: "sig",
+      },
+    });
+    await waitFor(() => !$("trial-strip").hidden);
+    return { neverTried, trying: strips() };
+  });
+  assert.deepEqual(result.neverTried, { offer: true, running: false, yearEnd: false, pill: true, hasTrialClass: true });
+  assert.deepEqual(result.trying, { offer: false, running: true, yearEnd: false, pill: true, hasTrialClass: true });
+});
+
+test("popup, essai déjà pris : bandeau fin d'année, écran StreamPulse+ à 13,30 €, changement de langue et fermeture", async () => {
   const result = await extensionPage("popup", async ({ $, module, calls, tick, waitFor }) => {
     // Horloge figée pendant l'offre : le test doit encore passer après le 31 décembre.
     const during = Date.UTC(2026, 11, 26, 12, 0, 0);
@@ -146,7 +183,7 @@ test("popup : bandeau fin d'année, écran StreamPulse+ à 13,30 €, changement
     await setLanguage("fr");
     await tick();
 
-    // Fermeture du bandeau : persiste le choix et laisse la place au bandeau d'essai 7 jours.
+    // Fermeture du bandeau : persiste le choix, sans reproposer un essai déjà pris.
     $("plus-close").click();
     $("yearend-strip-close").click();
     await tick();
@@ -158,7 +195,7 @@ test("popup : bandeau fin d'année, écran StreamPulse+ à 13,30 €, changement
     };
 
     return { initial, offerFr, offerEn, afterClose };
-  });
+  }, { stored: { streamPulseTrial: { pending: false, used: true, at: 1 } } });
 
   assert.equal(result.initial.pillHidden, false);
   assert.equal(result.initial.pillText, "-30 %");
@@ -183,7 +220,7 @@ test("popup : bandeau fin d'année, écran StreamPulse+ à 13,30 €, changement
   assert.equal(result.offerEn.cardTitle, "Year-end price: 30% off");
 
   assert.equal(result.afterClose.stripHidden, true);
-  assert.equal(result.afterClose.trialOfferRevealed, true);
+  assert.equal(result.afterClose.trialOfferRevealed, false);
   assert.equal(result.afterClose.pillStillVisible, true);
   assert.equal(result.afterClose.dismissSaved, true);
 });

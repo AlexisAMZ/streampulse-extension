@@ -282,14 +282,9 @@
             <span class="compare-plus" data-i18n="popup.plus.compareBadgesPlus">Tous, sans limite</span>
           </li>
           <li class="plus-compare-row">
-            <span class="compare-name" data-i18n="popup.plus.compareVod">Démutage VOD (Twitch)</span>
-            <span class="compare-free" data-i18n="popup.plus.compareVodFree">Muet copyright</span>
-            <span class="compare-plus" data-i18n="popup.plus.compareVodPlus">Son restauré direct</span>
-          </li>
-          <li class="plus-compare-row">
-            <span class="compare-name" data-i18n="popup.plus.comparePlayer">Lecteur anti-pause</span>
-            <span class="compare-free" data-i18n="popup.plus.comparePlayerFree">Qualité bridée 160p</span>
-            <span class="compare-plus" data-i18n="popup.plus.comparePlayerPlus">1080p60 continue</span>
+            <span class="compare-name" data-i18n="popup.plus.compareAlerts">Alertes</span>
+            <span class="compare-free" data-i18n="popup.plus.compareAlertsFree">Live, jeu et titre</span>
+            <span class="compare-plus" data-i18n="popup.plus.compareAlertsPlus">Filtrées par jeu, mot-clé ou viewers, et campagnes Drops</span>
           </li>
           <li class="plus-compare-row">
             <span class="compare-name" data-i18n="popup.plus.comparePredictions">Prédictions</span>
@@ -297,24 +292,29 @@
             <span class="compare-plus" data-i18n="popup.plus.comparePredictionsPlus">Mise auto et historique</span>
           </li>
           <li class="plus-compare-row">
-            <span class="compare-name" data-i18n="popup.plus.compareClips">Clips</span>
-            <span class="compare-free" data-i18n="popup.plus.compareClipsFree">Standard</span>
+            <span class="compare-name" data-i18n="popup.plus.compareClips">Clips (Twitch, Kick)</span>
+            <span class="compare-free" data-i18n="popup.plus.compareClipsFree">Sans téléchargement</span>
             <span class="compare-plus" data-i18n="popup.plus.compareClipsPlus">Téléchargement MP4</span>
           </li>
           <li class="plus-compare-row">
-            <span class="compare-name" data-i18n="popup.plus.compareAlerts">Alertes</span>
-            <span class="compare-free" data-i18n="popup.plus.compareAlertsFree">Un streamer passe en direct</span>
-            <span class="compare-plus" data-i18n="popup.plus.compareAlertsPlus">Jeu, mot-clé, viewers, campagnes Drops</span>
+            <span class="compare-name" data-i18n="popup.plus.compareRecap">Récap</span>
+            <span class="compare-free" data-i18n="popup.plus.compareRecapFree">Wrapped et image à partager</span>
+            <span class="compare-plus" data-i18n="popup.plus.compareRecapPlus">Heures par catégorie, courbe d'activité</span>
           </li>
           <li class="plus-compare-row">
-            <span class="compare-name" data-i18n="popup.plus.compareRecap">Récap</span>
-            <span class="compare-free" data-i18n="popup.plus.compareRecapFree">L'essentiel</span>
-            <span class="compare-plus" data-i18n="popup.plus.compareRecapPlus">Avancé, image à partager</span>
+            <span class="compare-name" data-i18n="popup.plus.compareSounds">Sons d'alerte</span>
+            <span class="compare-free" data-i18n="popup.plus.compareSoundsFree">Un son général</span>
+            <span class="compare-plus" data-i18n="popup.plus.compareSoundsPlus">Un son par type d'alerte</span>
           </li>
           <li class="plus-compare-row">
             <span class="compare-name" data-i18n="popup.plus.compareFx">Effets</span>
-            <span class="compare-free" data-i18n="popup.plus.compareFxFree">Standard</span>
+            <span class="compare-free" data-i18n="popup.plus.compareFxFree">Badge fixe</span>
             <span class="compare-plus"><span data-i18n="popup.plus.compareFxPlus">Badge et pseudo animés</span><span class="plus-fx-strip" id="plus-fx-strip" aria-hidden="true"></span><span class="visually-hidden" data-i18n="popup.plus.compareNone">·</span></span>
+          </li>
+          <li class="plus-compare-row">
+            <span class="compare-name" data-i18n="popup.plus.compareVod">VOD muettes (bêta)</span>
+            <span class="compare-free" data-i18n="popup.plus.compareVodFree">Passages muets</span>
+            <span class="compare-plus" data-i18n="popup.plus.compareVodPlus">Son rétabli si possible</span>
           </li>
         </ul>
       </div>
@@ -356,7 +356,7 @@
         <div class="plus-creator-row">
           <input id="plus-creator-input" class="text-input" type="text" autocomplete="off" spellcheck="false" data-i18n-attr-placeholder="popup.plus.creatorPlaceholder" placeholder="Code créateur ou promo (facultatif)" aria-label="Code créateur ou promo" data-i18n-attr-aria-label="popup.plus.creatorPlaceholder" />
         </div>
-        <p class="plus-secure" data-i18n="popup.plus.secure">Paiement sécurisé sur streampulse.tech</p>
+        <p class="plus-secure" data-i18n="popup.plus.secure">Paiement sécurisé par Stripe</p>
       </aside>
 
       <aside class="plus-offer" id="plus-device-limited" hidden>
