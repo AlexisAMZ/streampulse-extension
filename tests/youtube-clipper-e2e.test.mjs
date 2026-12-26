@@ -243,7 +243,8 @@ async function runYoutubeClipperE2E({ isLive, scenario }) {
       server.close();
     }
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    // Chrome écrit encore dans son profil juste après SIGKILL : sans reprise, rmdir échoue parfois en ENOTEMPTY.
+    await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 
