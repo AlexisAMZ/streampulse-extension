@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activatePlusFromSite, isTrustedPlusSender } from "../js/sw/plus-external.js";
+import { readFileSync } from "node:fs";
+import { PLUS_SITE_ORIGINS, activatePlusFromSite, isTrustedPlusSender } from "../js/sw/plus-external.js";
 
 function memoryStorage() {
   const data = {};
@@ -17,9 +18,18 @@ const SITE = { origin: "https://streampulse.tech", url: "https://streampulse.tec
 test("seul le site StreamPulse est accepté", () => {
   assert.equal(isTrustedPlusSender(SITE), true);
   assert.equal(isTrustedPlusSender({ url: "https://www.streampulse.tech/plus/merci" }), true);
+  assert.equal(isTrustedPlusSender({ url: "https://streampulse.fr/fr/plus/merci" }), true);
+  assert.equal(isTrustedPlusSender({ origin: "https://www.streampulse.fr" }), true);
   assert.equal(isTrustedPlusSender({ origin: "https://streampulse.tech.evil.com" }), false);
+  assert.equal(isTrustedPlusSender({ origin: "https://streampulse.fr.evil.com" }), false);
+  assert.equal(isTrustedPlusSender({ origin: "http://streampulse.fr" }), false);
   assert.equal(isTrustedPlusSender({ url: "pas une url" }), false);
   assert.equal(isTrustedPlusSender(undefined), false);
+});
+
+test("le manifeste ouvre la messagerie aux mêmes domaines que le contrôle d'origine", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+  assert.deepEqual(manifest.externally_connectable.matches, PLUS_SITE_ORIGINS.map((origin) => `${origin}/*`));
 });
 
 test("une clé valide est vérifiée puis enregistrée", async () => {

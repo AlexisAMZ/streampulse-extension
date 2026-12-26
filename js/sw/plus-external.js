@@ -5,8 +5,13 @@
 
 import { PLUS_KEY, getDeviceId, verifyLicense } from "../plus.js";
 
-/** Seules origines autorisées à demander une activation. */
-export const PLUS_SITE_ORIGINS = Object.freeze(["https://streampulse.tech", "https://www.streampulse.tech"]);
+/** Seules origines autorisées à demander une activation (mêmes domaines que externally_connectable du manifeste). */
+export const PLUS_SITE_ORIGINS = Object.freeze([
+  "https://streampulse.fr",
+  "https://www.streampulse.fr",
+  "https://streampulse.tech",
+  "https://www.streampulse.tech",
+]);
 
 export function isTrustedPlusSender(sender) {
   const origin = sender?.origin || (() => {
