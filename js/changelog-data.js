@@ -52,6 +52,143 @@ const FALLBACK_LANGUAGE = "en";
 export const RELEASES = [
 
   {
+    version: "26.12.27",
+    "date": "2026-12-26",
+    "title": {
+      "fr": "StreamPulse+ : essai et activation simplifiés",
+      "en": "StreamPulse+: easier trial and activation",
+      "es": "StreamPulse+: prueba y activación más sencillas",
+      "pt-BR": "StreamPulse+: teste e ativação mais simples",
+      "de": "StreamPulse+: Testen und Aktivieren wird einfacher",
+      "it": "StreamPulse+: prova e attivazione più semplici",
+      "pl": "StreamPulse+: prostszy test i aktywacja",
+      "tr": "StreamPulse+: deneme ve etkinleştirme artık daha kolay",
+      "ru": "StreamPulse+: пробный период и активация стали проще",
+      "ja": "StreamPulse+：お試しと有効化がもっと簡単に",
+      "ko": "StreamPulse+: 더 쉬워진 체험과 활성화",
+      "ar": "StreamPulse+: تجربة وتفعيل أسهل",
+      "uk": "StreamPulse+: пробний період і активація стали простішими",
+      "id": "StreamPulse+: uji coba dan aktivasi lebih mudah",
+      "nl": "StreamPulse+: eenvoudiger proberen en activeren",
+      "sv": "StreamPulse+: enklare provperiod och aktivering",
+      "cs": "StreamPulse+: jednodušší vyzkoušení i aktivace"
+    },
+    "subtitle": {
+      "fr": "7 jours pour essayer sans carte bancaire, puis une activation en un clic après l'achat.",
+      "en": "7 days to try it with no credit card, then one-click activation after purchase.",
+      "es": "7 días para probarlo sin tarjeta y activación en un clic después de la compra.",
+      "pt-BR": "7 dias para testar sem cartão de crédito e ativação em um clique depois da compra.",
+      "de": "7 Tage testen ohne Kreditkarte, danach Aktivierung mit einem Klick nach dem Kauf.",
+      "it": "7 giorni per provarlo senza carta di credito, poi attivazione in un clic dopo l'acquisto.",
+      "pl": "7 dni na wypróbowanie bez karty, a po zakupie aktywacja jednym kliknięciem.",
+      "tr": "Kredi kartı olmadan 7 gün dene, satın aldıktan sonra tek tıkla etkinleştir.",
+      "ru": "7 дней, чтобы попробовать без банковской карты, а после покупки активация в один клик.",
+      "ja": "クレジットカード不要で7日間お試し。購入後はワンクリックで有効化できます。",
+      "ko": "신용카드 없이 7일 동안 체험하고, 구매 후에는 클릭 한 번으로 활성화하세요.",
+      "ar": "7 أيام للتجربة دون بطاقة مصرفية، ثم تفعيل بنقرة واحدة بعد الشراء.",
+      "uk": "7 днів, щоб спробувати без банківської картки, а після покупки активація в один клік.",
+      "id": "7 hari untuk mencoba tanpa kartu kredit, lalu aktivasi satu klik setelah pembelian.",
+      "nl": "7 dagen proberen zonder creditcard, daarna met één klik activeren na je aankoop.",
+      "sv": "7 dagar att prova utan betalkort och sedan aktivering med ett klick efter köpet.",
+      "cs": "7 dní na vyzkoušení bez platební karty a po nákupu aktivace jedním kliknutím."
+    },
+    "changes": [
+      {
+        "type": "new",
+        "area": "plus",
+        "text": {
+          "fr": "Activation en un clic : après le paiement, clique sur « Activer dans StreamPulse » sur la page de remerciement. Plus besoin de copier ta clé de licence.",
+          "en": "One-click activation: after payment, click \"Activate in StreamPulse\" on the thank-you page. No more copying your license key.",
+          "es": "Activación en un clic: después del pago, haz clic en «Activar en StreamPulse» en la página de agradecimiento. Ya no hace falta copiar tu clave de licencia.",
+          "pt-BR": "Ativação em um clique: depois do pagamento, clique em \"Ativar no StreamPulse\" na página de agradecimento. Não é mais preciso copiar a chave de licença.",
+          "de": "Aktivierung mit einem Klick: Klicke nach der Zahlung auf der Dankesseite auf „In StreamPulse aktivieren“. Den Lizenzschlüssel musst du nicht mehr kopieren.",
+          "it": "Attivazione in un clic: dopo il pagamento, clicca su \"Attiva in StreamPulse\" nella pagina di ringraziamento. Non serve più copiare la chiave di licenza.",
+          "pl": "Aktywacja jednym kliknięciem: po płatności kliknij „Aktywuj w StreamPulse” na stronie z podziękowaniem. Nie trzeba już kopiować klucza licencyjnego.",
+          "tr": "Tek tıkla etkinleştirme: ödemeden sonra teşekkür sayfasındaki \"StreamPulse'ta etkinleştir\" düğmesine tıkla. Artık lisans anahtarını kopyalaman gerekmiyor.",
+          "ru": "Активация в один клик: после оплаты нажми «Активировать в StreamPulse» на странице с благодарностью. Копировать лицензионный ключ больше не нужно.",
+          "ja": "ワンクリックで有効化：お支払い後、サンクスページの「StreamPulse で有効化」をクリックするだけ。ライセンスキーをコピーする必要はもうありません。",
+          "ko": "클릭 한 번으로 활성화: 결제 후 감사 페이지에서 'StreamPulse에서 활성화'를 클릭하세요. 이제 라이선스 키를 복사할 필요가 없습니다.",
+          "ar": "تفعيل بنقرة واحدة: بعد الدفع، انقر على «فعّل في StreamPulse» في صفحة الشكر. لم تعد بحاجة إلى نسخ مفتاح الترخيص.",
+          "uk": "Активація в один клік: після оплати натисніть «Активувати в StreamPulse» на сторінці подяки. Копіювати ліцензійний ключ більше не потрібно.",
+          "id": "Aktivasi satu klik: setelah pembayaran, klik \"Activate in StreamPulse\" di halaman terima kasih. Kamu tidak perlu lagi menyalin kunci lisensi.",
+          "nl": "Activeren met één klik: klik na de betaling op \"Activate in StreamPulse\" op de bedankpagina. Je hoeft je licentiesleutel niet meer te kopiëren.",
+          "sv": "Aktivering med ett klick: klicka på \"Activate in StreamPulse\" på tacksidan efter betalningen. Du behöver inte längre kopiera licensnyckeln.",
+          "cs": "Aktivace jedním kliknutím: po zaplacení klikni na děkovné stránce na „Activate in StreamPulse“. Licenční klíč už nemusíš kopírovat."
+        }
+      },
+      {
+        "type": "improved",
+        "area": "plus",
+        "text": {
+          "fr": "L'essai gratuit de 7 jours passe en premier dans le popup : sans carte bancaire, une fois par compte Twitch. L'offre de fin d'année prend le relais si tu l'as déjà utilisé.",
+          "en": "The 7-day free trial now comes first in the popup: no credit card, once per Twitch account. The year-end offer takes over if you have already used it.",
+          "es": "La prueba gratuita de 7 días aparece primero en el popup: sin tarjeta, una vez por cuenta de Twitch. Si ya la usaste, verás la oferta de fin de año.",
+          "pt-BR": "O teste grátis de 7 dias aparece primeiro no popup: sem cartão de crédito, uma vez por conta da Twitch. Se você já usou, aparece a oferta de fim de ano.",
+          "de": "Der kostenlose 7-Tage-Test steht im Popup jetzt an erster Stelle: ohne Kreditkarte, einmal pro Twitch-Konto. Hast du ihn schon genutzt, siehst du das Jahresendangebot.",
+          "it": "La prova gratuita di 7 giorni ora viene per prima nel popup: senza carta di credito, una volta per account Twitch. Se l'hai già usata, vedi l'offerta di fine anno.",
+          "pl": "Darmowy 7-dniowy okres próbny jest teraz w popupie na pierwszym miejscu: bez karty, raz na konto Twitch. Po jego wykorzystaniu zobaczysz ofertę na koniec roku.",
+          "tr": "7 günlük ücretsiz deneme artık açılır pencerede ilk sırada: kredi kartı yok, Twitch hesabı başına bir kez. Daha önce kullandıysan yıl sonu teklifini görürsün.",
+          "ru": "Бесплатный период на 7 дней теперь стоит в попапе первым: без банковской карты, один раз на аккаунт Twitch. После него появится предложение конца года.",
+          "ja": "7日間の無料お試しをポップアップで最初に表示するようにしました。クレジットカード不要、Twitch アカウントごとに1回です。利用済みの場合は年末特典が表示されます。",
+          "ko": "이제 팝업에서 7일 무료 체험이 먼저 표시됩니다. 신용카드가 필요 없고 Twitch 계정당 한 번 이용할 수 있습니다. 이미 사용했다면 연말 혜택이 표시됩니다.",
+          "ar": "أصبحت التجربة المجانية لمدة 7 أيام تظهر أولًا في النافذة المنبثقة: دون بطاقة مصرفية، ومرة واحدة لكل حساب Twitch. إذا سبق أن استخدمتها، يظهر عرض نهاية العام.",
+          "uk": "Безкоштовний період на 7 днів тепер стоїть у спливному вікні першим: без банківської картки, один раз на обліковий запис Twitch. Якщо ви його вже використали, з'явиться пропозиція кінця року.",
+          "id": "Uji coba gratis 7 hari kini tampil lebih dulu di popup: tanpa kartu kredit, satu kali per akun Twitch. Jika sudah pernah dipakai, penawaran akhir tahun yang muncul.",
+          "nl": "De gratis proefperiode van 7 dagen staat nu vooraan in de pop-up: zonder creditcard, één keer per Twitch-account. Heb je die al gebruikt, dan zie je de eindejaarsaanbieding.",
+          "sv": "Den kostnadsfria provperioden på 7 dagar visas nu först i popupen: utan betalkort, en gång per Twitch-konto. Har du redan använt den visas årsskifteserbjudandet.",
+          "cs": "Bezplatná zkušební verze na 7 dní je teď v popupu na prvním místě: bez platební karty, jednou na účet Twitch. Pokud už ji máš za sebou, uvidíš koncoroční nabídku."
+        }
+      },
+      {
+        "type": "improved",
+        "area": "plus",
+        "text": {
+          "fr": "À la fin de l'essai, le rappel t'indique combien de Drops et de badges StreamPulse+ a récupérés pour toi.",
+          "en": "When your trial ends, the reminder tells you how many Drops and badges StreamPulse+ collected for you.",
+          "es": "Al terminar la prueba, el aviso te indica cuántos Drops e insignias ha conseguido StreamPulse+ para ti.",
+          "pt-BR": "No fim do teste, o lembrete mostra quantos Drops e emblemas o StreamPulse+ resgatou para você.",
+          "de": "Am Ende des Tests zeigt dir die Erinnerung, wie viele Drops und Abzeichen StreamPulse+ für dich abgeholt hat.",
+          "it": "Alla fine della prova, il promemoria ti dice quanti Drops e badge StreamPulse+ ha riscattato per te.",
+          "pl": "Pod koniec okresu próbnego przypomnienie pokaże, ile Dropów i odznak StreamPulse+ odebrał dla ciebie.",
+          "tr": "Deneme bittiğinde hatırlatma, StreamPulse+'ın senin için kaç Drop ve rozet topladığını gösterir.",
+          "ru": "В конце пробного периода напоминание покажет, сколько Drops и значков StreamPulse+ собрал для тебя.",
+          "ja": "お試し期間の終わりに、StreamPulse+ が受け取った Drops とバッジの数をお知らせします。",
+          "ko": "체험이 끝날 때 StreamPulse+가 대신 받은 Drops와 배지 개수를 알림으로 알려 드립니다.",
+          "ar": "عند انتهاء التجربة، يوضح لك التذكير عدد Drops والشارات التي جمعها StreamPulse+ من أجلك.",
+          "uk": "Наприкінці пробного періоду нагадування покаже, скільки Drops і значків StreamPulse+ зібрав для вас.",
+          "id": "Saat uji coba berakhir, pengingat menunjukkan berapa banyak Drops dan lencana yang dikumpulkan StreamPulse+ untukmu.",
+          "nl": "Aan het einde van de proefperiode zie je in de herinnering hoeveel Drops en badges StreamPulse+ voor je heeft opgehaald.",
+          "sv": "När provperioden är slut visar påminnelsen hur många Drops och märken StreamPulse+ har hämtat åt dig.",
+          "cs": "Na konci zkušební verze ti připomínka ukáže, kolik Drops a odznaků pro tebe StreamPulse+ vyzvedl."
+        }
+      },
+      {
+        "type": "fix",
+        "area": "plus",
+        "text": {
+          "fr": "Tableau Gratuit / StreamPulse+ corrigé : le Wrapped et son image à partager y figurent bien comme gratuits.",
+          "en": "Free / StreamPulse+ comparison corrected: Wrapped and its shareable image are now listed as free.",
+          "es": "Tabla Gratis / StreamPulse+ corregida: Wrapped y su imagen para compartir figuran ahora como gratuitos.",
+          "pt-BR": "Tabela Grátis / StreamPulse+ corrigida: o Wrapped e a imagem para compartilhar agora aparecem como gratuitos.",
+          "de": "Vergleich Gratis / StreamPulse+ korrigiert: Wrapped und das Bild zum Teilen sind jetzt als kostenlos aufgeführt.",
+          "it": "Tabella Gratis / StreamPulse+ corretta: Wrapped e la sua immagine da condividere ora risultano gratuiti.",
+          "pl": "Poprawiona tabela Darmowe / StreamPulse+: Wrapped i obrazek do udostępnienia są teraz oznaczone jako darmowe.",
+          "tr": "Ücretsiz / StreamPulse+ tablosu düzeltildi: Wrapped ve paylaşılabilir görseli artık ücretsiz olarak gösteriliyor.",
+          "ru": "Исправлена таблица сравнения с бесплатной версией: Wrapped и картинка для публикации теперь указаны как бесплатные.",
+          "ja": "無料版と StreamPulse+ の比較表を修正：Wrapped と共有画像を無料機能として正しく表示します。",
+          "ko": "무료 / StreamPulse+ 비교표 수정: Wrapped와 공유 이미지가 이제 무료로 표시됩니다.",
+          "ar": "تصحيح جدول المقارنة بين المجاني وStreamPulse+: يظهر Wrapped وصورته للمشاركة الآن ضمن المزايا المجانية.",
+          "uk": "Виправлено таблицю порівняння з безкоштовною версією: Wrapped і картинка для публікації тепер позначені як безкоштовні.",
+          "id": "Tabel Gratis / StreamPulse+ diperbaiki: Wrapped dan gambar untuk dibagikan kini tercantum sebagai gratis.",
+          "nl": "Vergelijking Gratis / StreamPulse+ gecorrigeerd: Wrapped en de deelbare afbeelding staan nu als gratis vermeld.",
+          "sv": "Jämförelsen Gratis / StreamPulse+ är rättad: Wrapped och bilden att dela visas nu som gratis.",
+          "cs": "Opravené srovnání Zdarma / StreamPulse+: Wrapped a obrázek ke sdílení jsou teď uvedené jako bezplatné."
+        }
+      }
+    ]
+  },
+
+  {
     version: "26.12.26",
     "date": "2026-12-26",
     "title": {
