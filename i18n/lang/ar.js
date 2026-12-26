@@ -1431,6 +1431,19 @@ export default {
       "unlink": "فك الربط",
       "unlinkConfirm": "تأكيد فك الربط",
       "unlinked": "فُكّ ربط الحسابين. الإحصاءات والإعدادات لم تتغير."
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "31 ديسمبر",
+      "stripBody": "سعر نهاية العام: 13.30 € للسنة الأولى بدلاً من 19 € · حتى 31 ديسمبر",
+      "stripCta": "عرض الخصم",
+      "cardTitle": "سعر نهاية العام: خصم 30%",
+      "cardBody": "13.30 € للسنة الأولى بدلاً من 19 €، حتى 31 ديسمبر.",
+      "yearlyPrice": "13.30 €",
+      "yearlyOld": "ثم 19 €/سنويًا",
+      "yearlyNote": "أي 1.11 € شهريًا في السنة الأولى",
+      "checkoutYearly": "اشتراك سنوي (13.30 €)",
+      "trustYearly": "الخصم مطبق عند الدفع · حتى 31 ديسمبر"
     }
   },
   "background": {
@@ -1518,7 +1531,9 @@ export default {
       "plusThanksTitle": "شكرًا من أعماق قلبي ❤️",
       "plusThanksMessage": "اشتراكك في StreamPulse+ يعني لي الكثير حقًا. بفضلك أستطيع الاستمرار في تحسين الإضافة. شكرًا لك! أليكسيس",
       "updateTitle": "تم تحديث StreamPulse",
-      "updateMessage": "انقر لترى الجديد وما أُصلح."
+      "updateMessage": "انقر لترى الجديد وما أُصلح.",
+      "yearEndPromoTitle": "StreamPulse+: خصم 30% حتى 31 ديسمبر",
+      "yearEndPromoMessage": "سعر نهاية العام: الاشتراك السنوي بـ 13.30 € للسنة الأولى بدلاً من 19 €. انقر لعرض التفاصيل."
     },
     "badge": {
       "idle": "StreamPulse",

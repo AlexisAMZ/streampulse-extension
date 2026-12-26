@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_appName__",
   "description": "__MSG_appDesc__",
-  "version": "26.12.24",
+  "version": "26.12.26",
   "permissions": [
     "storage",
     "alarms",

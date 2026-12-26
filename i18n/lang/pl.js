@@ -1413,6 +1413,19 @@ export default {
       "unlink": "Rozłącz",
       "unlinkConfirm": "Potwierdź rozłączenie",
       "unlinked": "Konta rozłączone. Statystyki i ustawienia bez zmian."
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "31 GRU",
+      "stripBody": "Cena na koniec roku: 13,30 € w 1. roku zamiast 19 € · do 31 gru",
+      "stripCta": "Zobacz ofertę",
+      "cardTitle": "Cena na koniec roku: -30%",
+      "cardBody": "13,30 € w pierwszym roku zamiast 19 €, do 31 grudnia.",
+      "yearlyPrice": "13,30 €",
+      "yearlyOld": "potem 19 €/rok",
+      "yearlyNote": "Tylko 1,11 €/mies. w 1. roku",
+      "checkoutYearly": "Subskrybuj na rok (13,30 €)",
+      "trustYearly": "Zniżka naliczona przy płatności · do 31 gru"
     }
   },
   "background": {
@@ -1500,7 +1513,9 @@ export default {
       "plusThanksTitle": "Dziękuję z całego serca ❤️",
       "plusThanksMessage": "Twoja subskrypcja StreamPulse+ naprawdę wiele dla mnie znaczy. Dzięki tobie mogę dalej rozwijać rozszerzenie. Dziękuję! Alexis",
       "updateTitle": "StreamPulse został zaktualizowany",
-      "updateMessage": "Kliknij, aby zobaczyć nowości i poprawki."
+      "updateMessage": "Kliknij, aby zobaczyć nowości i poprawki.",
+      "yearEndPromoTitle": "StreamPulse+: -30% do 31 grudnia",
+      "yearEndPromoMessage": "Cena na koniec roku: plan roczny za 13,30 € w pierwszym roku zamiast 19 €. Kliknij, aby zobaczyć ofertę."
     },
     "badge": {
       "idle": "StreamPulse",

@@ -26,10 +26,13 @@ export async function soundFor(preferences, kind) {
 
 /** Cible de notification qui ouvre le popup de l'extension (rappel de l'essai). */
 export const OPEN_POPUP_URL = "streampulse:popup";
+/** Cible de notification qui ouvre le popup directement sur l'écran StreamPulse+. */
+export const OPEN_PLUS_POPUP_URL = "streampulse:popup-plus";
+export const OPEN_PLUS_ONCE_KEY = "streamPulseOpenPlusOnce";
 
 /** Ouvre le popup ; sans chrome.action.openPopup (ancien navigateur, refus), le popup s'ouvre dans un onglet. */
-function openPopupFromNotification() {
-  const fallback = () => chrome.tabs.create({ url: chrome.runtime.getURL("html/popup.html?layout=window") });
+function openPopupFromNotification(fallbackPath = "html/popup.html?layout=window") {
+  const fallback = () => chrome.tabs.create({ url: chrome.runtime.getURL(fallbackPath) });
   if (typeof chrome.action?.openPopup !== "function") {
     fallback();
     return;
@@ -149,6 +152,9 @@ export class NotificationCenter {
     }
     if (info.streamerId) {
       openStreamerFromNotification(info.streamerId);
+    } else if (info.url === OPEN_PLUS_POPUP_URL) {
+      await chrome.storage.local.set({ [OPEN_PLUS_ONCE_KEY]: Date.now() }).catch(() => {});
+      openPopupFromNotification("html/popup.html?layout=window&plus=1");
     } else if (info.url === OPEN_POPUP_URL) {
       openPopupFromNotification();
     } else if (info.url) {

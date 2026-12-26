@@ -1395,6 +1395,19 @@ export default {
       "unlink": "Unlink",
       "unlinkConfirm": "Confirm unlinking",
       "unlinked": "Accounts unlinked. Stats and settings are unchanged."
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "DEC 31",
+      "stripBody": "Year-end price: €13.30 for the first year instead of €19 · until Dec 31",
+      "stripCta": "See the offer",
+      "cardTitle": "Year-end price: 30% off",
+      "cardBody": "€13.30 for the first year instead of €19, until December 31.",
+      "yearlyPrice": "€13.30",
+      "yearlyOld": "then €19/year",
+      "yearlyNote": "€1.11/mo for the first year",
+      "checkoutYearly": "Subscribe for a year (€13.30)",
+      "trustYearly": "Discount applied at checkout · until Dec 31"
     }
   },
   "background": {
@@ -1482,7 +1495,9 @@ export default {
       "plusThanksTitle": "Thank you from the bottom of my heart ❤️",
       "plusThanksMessage": "Your StreamPulse+ subscription truly means a lot to me. Thanks to you, I can keep making the extension better. Thank you! Alexis",
       "updateTitle": "StreamPulse has been updated",
-      "updateMessage": "Click to see what's new and what's fixed."
+      "updateMessage": "Click to see what's new and what's fixed.",
+      "yearEndPromoTitle": "StreamPulse+: 30% off until December 31",
+      "yearEndPromoMessage": "Year-end price: the yearly plan is €13.30 for the first year instead of €19. Click to see the offer."
     },
     "diagnostics": {},
     "badge": {

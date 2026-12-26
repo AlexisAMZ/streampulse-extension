@@ -1395,6 +1395,19 @@ export default {
       "unlink": "Bağı kaldır",
       "unlinkConfirm": "Bağı kaldırmayı onayla",
       "unlinked": "Hesapların bağı kaldırıldı. İstatistikler ve ayarlar değişmedi."
+    },
+    "yearEnd": {
+      "pill": "%30",
+      "untilTag": "31 ARA",
+      "stripBody": "Yıl sonu fiyatı: ilk yıl 19 € yerine 13,30 € · 31 Ara’ya kadar",
+      "stripCta": "Teklifi gör",
+      "cardTitle": "Yıl sonu fiyatı: %30 indirim",
+      "cardBody": "31 Aralık’a kadar ilk yıl 19 € yerine 13,30 €.",
+      "yearlyPrice": "13,30 €",
+      "yearlyOld": "sonra 19 €/yıl",
+      "yearlyNote": "İlk yıl ayda 1,11 €",
+      "checkoutYearly": "Bir yıllık abone ol (13,30 €)",
+      "trustYearly": "İndirim ödeme ekranında uygulanır · 31 Ara’ya kadar"
     }
   },
   "background": {
@@ -1482,7 +1495,9 @@ export default {
       "plusThanksTitle": "Yürekten teşekkürler ❤️",
       "plusThanksMessage": "StreamPulse+ aboneliğin benim için gerçekten çok değerli. Senin sayende eklentiyi geliştirmeye devam edebiliyorum. Teşekkürler! Alexis",
       "updateTitle": "StreamPulse güncellendi",
-      "updateMessage": "Yenilikleri ve düzeltmeleri görmek için tıkla."
+      "updateMessage": "Yenilikleri ve düzeltmeleri görmek için tıkla.",
+      "yearEndPromoTitle": "StreamPulse+: 31 Aralık’a kadar %30 indirim",
+      "yearEndPromoMessage": "Yıl sonu fiyatı: yıllık plan ilk yıl 19 € yerine 13,30 €. Teklifi görmek için tıkla."
     },
     "badge": {
       "idle": "StreamPulse",

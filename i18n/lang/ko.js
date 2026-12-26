@@ -1386,6 +1386,19 @@ export default {
       "unlink": "연결 해제",
       "unlinkConfirm": "연결 해제 확인",
       "unlinked": "계정 연결을 해제했습니다. 통계와 설정은 그대로입니다."
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "12/31",
+      "stripBody": "연말 특가: 첫해 19€ 대신 13.30€ · 12월 31일까지",
+      "stripCta": "혜택 보기",
+      "cardTitle": "연말 특가: 30% 할인",
+      "cardBody": "12월 31일까지 첫해 19€ 대신 13.30€로 시작하세요.",
+      "yearlyPrice": "13.30€",
+      "yearlyOld": "이후 19€/년",
+      "yearlyNote": "첫해 월 1.11€",
+      "checkoutYearly": "1년 구독하기 (13.30€)",
+      "trustYearly": "결제 화면에서 할인 자동 적용 · 12월 31일까지"
     }
   },
   "background": {
@@ -1473,7 +1486,9 @@ export default {
       "plusThanksTitle": "진심으로 감사합니다 ❤️",
       "plusThanksMessage": "StreamPulse+ 구독이 저에게 정말 큰 의미가 있어요. 덕분에 확장 프로그램을 계속 발전시킬 수 있습니다. 감사합니다! Alexis",
       "updateTitle": "StreamPulse가 업데이트되었습니다",
-      "updateMessage": "클릭해서 새로운 기능과 수정 사항을 확인하세요."
+      "updateMessage": "클릭해서 새로운 기능과 수정 사항을 확인하세요.",
+      "yearEndPromoTitle": "StreamPulse+: 12월 31일까지 30% 할인",
+      "yearEndPromoMessage": "연말 특가: 연간 플랜 첫해 19€ 대신 13.30€. 클릭해서 혜택을 확인하세요."
     },
     "badge": {
       "idle": "StreamPulse",

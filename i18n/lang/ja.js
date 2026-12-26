@@ -1386,6 +1386,19 @@ export default {
       "unlink": "リンク解除",
       "unlinkConfirm": "リンク解除を確定",
       "unlinked": "リンクを解除しました。統計と設定は変わりません。"
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "12/31",
+      "stripBody": "年末特別価格：初年度 19 € が 13.30 € · 12月31日まで",
+      "stripCta": "特典を見る",
+      "cardTitle": "年末特別価格：30%OFF",
+      "cardBody": "12月31日まで、初年度 19 € のところ 13.30 €。",
+      "yearlyPrice": "13.30 €",
+      "yearlyOld": "2年目以降 19 €/年",
+      "yearlyNote": "初年度は月あたり 1.11 €",
+      "checkoutYearly": "1年間登録する (13.30 €)",
+      "trustYearly": "割引はお支払い画面で適用済み · 12月31日まで"
     }
   },
   "background": {
@@ -1473,7 +1486,9 @@ export default {
       "plusThanksTitle": "心から感謝します ❤️",
       "plusThanksMessage": "StreamPulse+ へのご登録、本当に嬉しいです。おかげで拡張機能をさらに良くしていけます。ありがとうございます！ Alexis",
       "updateTitle": "StreamPulse を更新しました",
-      "updateMessage": "クリックして新機能や修正内容を確認しましょう。"
+      "updateMessage": "クリックして新機能や修正内容を確認しましょう。",
+      "yearEndPromoTitle": "StreamPulse+：12月31日まで30%OFF",
+      "yearEndPromoMessage": "年末特別価格：年間プランが初年度 19 € のところ 13.30 €。クリックして詳細を確認しましょう。"
     },
     "badge": {
       "idle": "StreamPulse",

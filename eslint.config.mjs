@@ -126,6 +126,7 @@ const ES_MODULES = [
   "js/popup-profile-card.js",
   "js/gta6-launch.js",
   "js/theme-gta6.js",
+  "js/yearend-offer.js",
   "eslint.config.mjs",
 ];
 

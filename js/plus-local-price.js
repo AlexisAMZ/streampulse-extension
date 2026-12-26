@@ -1,5 +1,6 @@
 import { EUR_PRICES, formatLocalEquivalent, loadRates, rateFrom, resolveCurrency } from "./currency.js";
 import { getCurrentLanguage, onLanguageChange } from "./i18n.js";
+import { YEAREND_FIRST_YEAR_EUR, isYearEndOfferActive } from "./yearend-offer.js";
 
 const STORAGE_KEY = "currencyRates";
 const LOCAL_CLASS = "plan-local";
@@ -25,7 +26,10 @@ function render(payload) {
     const price = button.querySelector(".plan-price");
     if (!price) return;
     price.querySelector(`.${LOCAL_CLASS}`)?.remove();
-    const text = formatLocalEquivalent(EUR_PRICES[button.dataset.plan], { currency, rate, locale: language });
+    const eurPrice = button.dataset.plan === "yearly" && isYearEndOfferActive()
+      ? YEAREND_FIRST_YEAR_EUR
+      : EUR_PRICES[button.dataset.plan];
+    const text = formatLocalEquivalent(eurPrice, { currency, rate, locale: language });
     if (!text) return;
     const local = document.createElement("small");
     local.className = LOCAL_CLASS;

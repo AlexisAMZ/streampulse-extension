@@ -79,6 +79,21 @@ export async function extensionPage(page, scenario, { stored = {}, search = "", 
             return structuredClone(Object.fromEntries(list.filter((key) => key in stored).map((key) => [key, stored[key]])));
           },
           set: async (items) => { calls.push({ type: "storage.set", items: structuredClone(items) }); await api.write(items); api.change(items); },
+          remove: async (keys) => {
+            const list = typeof keys === "string" ? [keys] : keys;
+            calls.push({ type: "storage.remove", keys: list });
+            for (const key of list) delete stored[key];
+          },
+        },
+        sync: {
+          get: async (keys) => {
+            const syncStore = stored.__sync || {};
+            const list = typeof keys === "string" ? [keys] : Array.isArray(keys) ? keys : Object.keys(keys || syncStore);
+            return structuredClone(Object.fromEntries(list.filter((key) => key in syncStore).map((key) => [key, syncStore[key]])));
+          },
+          set: async (items) => {
+            stored.__sync = { ...(stored.__sync || {}), ...structuredClone(items) };
+          },
         },
         onChanged: { addListener: (listener) => changes.add(listener), removeListener: (listener) => changes.delete(listener) },
       },
@@ -93,7 +108,7 @@ export async function extensionPage(page, scenario, { stored = {}, search = "", 
   // uncached files while that clock races ahead can end --dump-dom too early.
   const modules = page === "onboarding"
     ? ["js/onboarding.js"]
-    : ["js/popup-layout.js", "js/popup-clips.js", "js/popup-sounds.js", "js/popup-identity.js", "js/popup-points.js", "js/points-data.js", "js/linked-accounts.js", "js/popup-linked-accounts.js", "js/watch-later.js", "js/popup-watch-later.js", "js/popup-alert-scope.js", "js/alert-scope.js", "js/badges-data.js", "js/confetti.js"];
+    : ["js/popup-layout.js", "js/popup-clips.js", "js/popup-sounds.js", "js/popup-identity.js", "js/popup-points.js", "js/points-data.js", "js/linked-accounts.js", "js/popup-linked-accounts.js", "js/watch-later.js", "js/popup-watch-later.js", "js/popup-alert-scope.js", "js/alert-scope.js", "js/badges-data.js", "js/confetti.js", "js/popup-features.js"];
   const driver = `
     ${["js/i18n.js", "i18n/lang/en.js", "i18n/lang/fr.js", ...modules].map((path) => `import ${JSON.stringify(new URL(`../${path}`, base).href)};`).join("\n")}
     const { api, failures } = window.__pageTest;

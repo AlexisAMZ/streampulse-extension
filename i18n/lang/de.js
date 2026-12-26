@@ -1395,6 +1395,19 @@ export default {
       "unlink": "Trennen",
       "unlinkConfirm": "Trennen bestätigen",
       "unlinked": "Konten getrennt. Statistiken und Einstellungen bleiben unverändert."
+    },
+    "yearEnd": {
+      "pill": "-30 %",
+      "untilTag": "31. DEZ.",
+      "stripBody": "Jahresendpreis: 13,30 € im 1. Jahr statt 19 € · bis 31. Dez.",
+      "stripCta": "Zum Angebot",
+      "cardTitle": "Jahresendpreis: 30 % Rabatt",
+      "cardBody": "13,30 € im ersten Jahr statt 19 €, gültig bis zum 31. Dezember.",
+      "yearlyPrice": "13,30 €",
+      "yearlyOld": "danach 19 €/Jahr",
+      "yearlyNote": "Nur 1,11 €/Monat im 1. Jahr",
+      "checkoutYearly": "Ein Jahr abonnieren (13,30 €)",
+      "trustYearly": "Rabatt beim Bezahlen abgezogen · bis 31. Dez."
     }
   },
   "background": {
@@ -1482,7 +1495,9 @@ export default {
       "plusThanksTitle": "Von Herzen danke ❤️",
       "plusThanksMessage": "Dein StreamPulse+ Abo bedeutet mir wirklich viel. Dank dir kann ich die Erweiterung weiter verbessern. Danke! Alexis",
       "updateTitle": "StreamPulse wurde aktualisiert",
-      "updateMessage": "Klicke, um die Neuigkeiten und Korrekturen zu sehen."
+      "updateMessage": "Klicke, um die Neuigkeiten und Korrekturen zu sehen.",
+      "yearEndPromoTitle": "StreamPulse+: 30 % Rabatt bis 31. Dezember",
+      "yearEndPromoMessage": "Jahresendpreis: Das Jahresabo kostet im ersten Jahr 13,30 € statt 19 €. Klicke, um das Angebot zu sehen."
     },
     "badge": {
       "idle": "StreamPulse",

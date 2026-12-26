@@ -23,6 +23,7 @@ import { TRIAL_STATE_KEY, trialStateFrom, trialTakenOnAccount } from "./sw/trial
 import { celebrateTrial } from "./confetti.js";
 import { POPUP_SEEN_KEY } from "./trial-reminder.js";
 import { PLUS_KEY, plusPageUrl, getDeviceId, isPlusActive, normalizeLicenseKey, portalUrl, releaseDevice, trialEndsAt, trialPaused, verifyLicense } from "./plus.js";
+import { YEAREND_DISMISSED_KEY, isYearEndOfferEligible } from "./yearend-offer.js";
 import { hasRecentSuccess, reviewAskDecision, REMOTE_CONFIG_CACHE_KEY } from "./popup-review.js";
 import { PLUS_VALUE_KEY, plusValueFrom } from "./plus-value.js";
 import {
@@ -230,6 +231,8 @@ function initHistory() {
 
 let plusRecord = null;
 let selectedPlan = "yearly";
+let yearEndDismissed = false;
+const OPEN_PLUS_ONCE_KEY = "streamPulseOpenPlusOnce";
 const PROMO_KEY = "streamPulsePromo";
 const PROMO_FREQ_MS = 20 * 60 * 60 * 1000; // une fois par jour au plus
 const PROMO_MIN_OPENS = 3; // pas avant la 3e ouverture éligible
@@ -257,14 +260,47 @@ const DAY_MS = 86_400_000;
 // En attente tant que le stockage n'est pas lu : le bandeau d'offre ne clignote pas.
 let trialState = { ...trialStateFrom(null), pending: true };
 
+/** Met à jour une chaîne traduite dont la clé change avec l'état (survit à applyTranslations). */
+function setDynamicI18n(element, key) {
+  if (!element) return;
+  element.dataset.i18n = key;
+  element.textContent = t(key);
+}
+
+function yearEndOfferShown() {
+  return isYearEndOfferEligible(plusRecord) && !yearEndDismissed;
+}
+
+function updateOfferUi() {
+  const yearEnd = isYearEndOfferEligible(plusRecord);
+  const card = $("plus-yearend-card");
+  if (card) card.hidden = !yearEnd;
+  const oldLine = $("plus-yearly-old");
+  if (oldLine) oldLine.hidden = !yearEnd;
+  setDynamicI18n($("plus-yearly-note"), yearEnd ? "popup.yearEnd.yearlyNote" : "popup.plus.yearlyNote");
+  setDynamicI18n($("plus-yearly-save"), yearEnd ? "popup.yearEnd.pill" : "popup.plus.savePercent");
+  setDynamicI18n($("plus-yearly-price"), yearEnd ? "popup.yearEnd.yearlyPrice" : "popup.plus.yearlyPrice");
+  if (selectedPlan === "monthly") {
+    setDynamicI18n($("plus-checkout"), "popup.plus.checkoutTrial");
+    setDynamicI18n($("plus-trust-main-text"), "popup.plus.trustTrial");
+  } else {
+    setDynamicI18n($("plus-checkout"), yearEnd ? "popup.yearEnd.checkoutYearly" : "popup.plus.checkoutYearly");
+    setDynamicI18n($("plus-trust-main-text"), yearEnd ? "popup.yearEnd.trustYearly" : "popup.plus.trustYearly");
+  }
+}
+
 /** Boutons « Essayer 7 jours gratuitement » : sans licence, tant que l'essai n'a jamais servi ici. */
 function renderTrialOffer() {
   const eligible = !plusActive() && !trialState.used && !trialState.pending;
+  const showYearEnd = yearEndOfferShown();
   for (const button of document.querySelectorAll(".trial-start, .trial-note")) button.hidden = !eligible;
-  // Bandeau du haut : l'essai se propose, il ne démarre jamais sans ce clic.
+  // Bandeau du haut : pendant l'offre de fin d'année, le bandeau -30 % occupe le créneau tant qu'il n'est pas fermé.
   const strip = $("trial-offer-strip");
-  if (strip) strip.hidden = !eligible;
-  document.body.classList.toggle("has-trial", eligible || (plusRecord?.plan === "trial" && (plusActive() || trialPaused(plusRecord))));
+  if (strip) strip.hidden = !eligible || showYearEnd;
+  const yearEndStrip = $("yearend-strip");
+  if (yearEndStrip) yearEndStrip.hidden = !showYearEnd;
+  const trialBannerActive = plusRecord?.plan === "trial" && (plusActive() || trialPaused(plusRecord));
+  document.body.classList.toggle("has-trial", showYearEnd || eligible || trialBannerActive);
   // Avec l'essai proposé, l'écran des alertes manquées garde un seul bouton.
   for (const buy of document.querySelectorAll(".missed-lcd-buy")) buy.hidden = eligible;
 }
@@ -293,8 +329,9 @@ async function startTrialFromButton(event) {
 function renderTrialStrip(trial) {
   const strip = $("trial-strip");
   if (!strip) return;
-  strip.hidden = !trial;
-  if (!trial) return;
+  const visible = trial && !yearEndOfferShown();
+  strip.hidden = !visible;
+  if (!visible) return;
   const days = Math.max(1, Math.ceil((trialEndsAt(plusRecord) - Date.now()) / DAY_MS));
   $("trial-days").textContent = t("popup.trial.days", { days });
   // Essai lié à un autre compte Twitch : les récupérations sont en pause, on le dit.
@@ -312,10 +349,12 @@ function renderTrialStrip(trial) {
 function renderPlus() {
   const active = plusActive();
   const deviceLimited = plusRecord?.status === "device_limited";
+  const yearEnd = isYearEndOfferEligible(plusRecord);
   const openButton = $("open-plus");
   openButton?.classList.toggle("is-active", active);
   // Sans abonnement, le bouton + brille tant que le popup est ouvert.
   openButton?.classList.toggle("has-attention", !active);
+  if ($("open-plus-promo")) $("open-plus-promo").hidden = !yearEnd;
   // Le pill de la barre change d'infobulle avec l'état : l'abonnement se
   // découvre ou se gère, et le lecteur d'écran entend la bonne action.
   if (openButton) {
@@ -339,6 +378,7 @@ function renderPlus() {
   }
   if ($("plus-menu-text")) $("plus-menu-text").textContent = t(active ? "popup.plusMenu.statusActive" : "popup.plusMenu.statusInactive");
   if ($("plus-menu-open")) $("plus-menu-open").textContent = t(active ? "popup.plusMenu.manage" : "popup.plusMenu.discover");
+  updateOfferUi();
   renderTrialStrip(trial);
   renderTrialOffer();
   renderPromo();
@@ -348,13 +388,14 @@ function renderPlus() {
 
 /**
  * La carte au-dessus de la barre d'ajout : StreamPulse+ (hors abonnement).
- * Pas de cumul quand le bandeau d'essai 7 jours est proposé en haut.
+ * Pas de cumul quand le bandeau d'essai 7 jours ou l'offre de fin d'année est affiché en haut.
  * Jamais aux nouvelles installations, au plus une fois par jour, et
  * chaque fermeture est gardée en storage.
  */
 function renderPromo() {
   const trialOffered = !plusActive() && !trialState.used && !trialState.pending;
-  const showPlus = !trialOffered && promoDue && promoSlot && promoPlusOk && !plusActive() && !promoState.plusClosed;
+  const topStripShown = trialOffered || yearEndOfferShown();
+  const showPlus = !topStripShown && promoDue && promoSlot && promoPlusOk && !plusActive() && !promoState.plusClosed;
   const plus = $("promo-plus");
   if (plus) plus.hidden = !showPlus;
   const container = $("promo-float");
@@ -504,27 +545,27 @@ function initPlus() {
   });
 
   const plans = document.querySelectorAll(".plus-plan");
-  const updateOfferUi = () => {
-    const checkout = $("plus-checkout");
-    const trustMain = $("plus-trust-main-text");
-    if (selectedPlan === "monthly") {
-      if (checkout) checkout.textContent = t("popup.plus.checkoutTrial");
-      if (trustMain) trustMain.textContent = t("popup.plus.trustTrial");
-    } else {
-      if (checkout) checkout.textContent = t("popup.plus.checkoutYearly");
-      if (trustMain) trustMain.textContent = t("popup.plus.trustYearly");
-    }
-  };
   const selectPlan = (plan) => {
+    if (!plan) return;
     selectedPlan = plan.dataset.plan;
     plans.forEach((other) => {
       const on = other === plan;
       other.classList.toggle("active", on);
       other.setAttribute("aria-checked", String(on));
+      other.tabIndex = on ? 0 : -1;
     });
     updateOfferUi();
   };
   plans.forEach((plan) => plan.addEventListener("click", () => selectPlan(plan)));
+  $("yearend-strip-cta")?.addEventListener("click", () => {
+    selectPlan(document.querySelector('.plus-plan[data-plan="yearly"]'));
+    openPlus();
+  });
+  $("yearend-strip-close")?.addEventListener("click", () => {
+    yearEndDismissed = true;
+    renderPlus();
+    chrome.storage.local.set({ [YEAREND_DISMISSED_KEY]: true }).catch((error) => console.warn("[popup] offre fin d'année :", error?.message || error));
+  });
   updateOfferUi();
   // Motif radiogroup ARIA : les flèches déplacent la sélection (et le focus),
   // les deux boutons ne restent pas tous deux dans l'ordre de tabulation.
@@ -1232,8 +1273,13 @@ export async function initFeatures() {
   initClipDownloadLock();
   initPredictions();
 
-  const stored = await chrome.storage.local.get([PLUS_KEY, PROMO_KEY, SMART_ALERTS_KEY, PREDICTION_RULE_KEY, PREDICTION_HISTORY_KEY, "betaGeneralStreamers", "betaGeneralStatuses", CUSTOM_SOUNDS_KEY, "streamPulseWatchTimeDaily", "streamPulsePointsDaily", "streamPulseDropsProgress", REMOTE_CONFIG_CACHE_KEY, ...IDENTITY_STORAGE_KEYS]);
+  const stored = await chrome.storage.local.get([PLUS_KEY, PROMO_KEY, YEAREND_DISMISSED_KEY, OPEN_PLUS_ONCE_KEY, SMART_ALERTS_KEY, PREDICTION_RULE_KEY, PREDICTION_HISTORY_KEY, "betaGeneralStreamers", "betaGeneralStatuses", CUSTOM_SOUNDS_KEY, "streamPulseWatchTimeDaily", "streamPulsePointsDaily", "streamPulseDropsProgress", REMOTE_CONFIG_CACHE_KEY, ...IDENTITY_STORAGE_KEYS]);
   plusRecord = stored[PLUS_KEY] || null;
+  yearEndDismissed = stored[YEAREND_DISMISSED_KEY] === true;
+  const openPlusOnceAt = Number(stored[OPEN_PLUS_ONCE_KEY]) || 0;
+  if (openPlusOnceAt) {
+    chrome.storage.local.remove(OPEN_PLUS_ONCE_KEY).catch(() => {});
+  }
   promoState = {
     plusClosed: stored[PROMO_KEY]?.plusClosed === true,
     opens: stored[PROMO_KEY]?.opens || 0,
@@ -1262,6 +1308,10 @@ export async function initFeatures() {
   customLibrary = normalizeLibrary(stored[CUSTOM_SOUNDS_KEY]);
   promoDue = decidePromoDue();
   renderPlus();
+  const wantsPlusFromUrl = new URLSearchParams(globalThis.location?.search || "").get("plus") === "1";
+  if (wantsPlusFromUrl || (openPlusOnceAt && Date.now() - openPlusOnceAt < 120_000)) {
+    openPlus();
+  }
   $("promo-plus-close")?.addEventListener("click", () => {
     promoState.plusClosed = true;
     renderPromo();

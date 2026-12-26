@@ -52,6 +52,74 @@ const FALLBACK_LANGUAGE = "en";
 export const RELEASES = [
 
   {
+    version: "26.12.26",
+    "date": "2026-12-26",
+    "title": {
+      "fr": "Prix de fin d'année StreamPulse+",
+      "en": "StreamPulse+ year-end offer",
+      "es": "Precio de fin de año en StreamPulse+",
+      "pt-BR": "Preço de fim de ano no StreamPulse+",
+      "de": "StreamPulse+ zum Jahresendpreis",
+      "it": "Prezzo di fine anno per StreamPulse+",
+      "pl": "Cena na koniec roku w StreamPulse+",
+      "tr": "StreamPulse+ yıl sonu fiyatı",
+      "ru": "Новогодняя цена на StreamPulse+",
+      "ja": "StreamPulse+ 年末特別価格",
+      "ko": "StreamPulse+ 연말 특가",
+      "ar": "سعر نهاية العام في StreamPulse+",
+      "uk": "Новорічна ціна на StreamPulse+",
+      "id": "Harga akhir tahun StreamPulse+",
+      "nl": "Eindejaarsprijs voor StreamPulse+",
+      "sv": "Årsskiftespris på StreamPulse+",
+      "cs": "Koncoroční cena StreamPulse+"
+    },
+    "subtitle": {
+      "fr": "Jusqu'au 31 décembre : -30 % la première année sur l'abonnement annuel, directement depuis le popup.",
+      "en": "Until December 31: 30% off your first year on the yearly plan, right inside the popup.",
+      "es": "Hasta el 31 de diciembre: -30 % el primer año en el plan anual, directamente desde el popup.",
+      "pt-BR": "Até 31 de dezembro: 30% de desconto no primeiro ano do plano anual, direto no popup.",
+      "de": "Bis zum 31. Dezember: 30 % Rabatt im ersten Jahr auf das Jahresabo, direkt im Popup.",
+      "it": "Fino al 31 dicembre: -30% il primo anno sul piano annuale, direttamente dal popup.",
+      "pl": "Do 31 grudnia: -30% w pierwszym roku planu rocznego, prosto w popupie.",
+      "tr": "31 Aralık'a kadar: yıllık planda ilk yıl %30 indirim, doğrudan açılır pencerede.",
+      "ru": "До 31 декабря: скидка 30 % на первый год годового плана прямо во всплывающем окне.",
+      "ja": "12月31日まで、年間プランが初年度30%OFF。ポップアップからすぐ確認できます。",
+      "ko": "12월 31일까지 연간 플랜 첫해 30% 할인, 팝업에서 바로 확인하세요.",
+      "ar": "حتى 31 ديسمبر: خصم 30% على السنة الأولى من الاشتراك السنوي مباشرة داخل النافذة المنبثقة.",
+      "uk": "До 31 грудня: знижка 30 % на перший рік річного плану просто у спливному вікні.",
+      "id": "Hingga 31 Desember: diskon 30% tahun pertama untuk paket tahunan, langsung di popup.",
+      "nl": "Tot en met 31 december: 30% korting op het eerste jaar van het jaarabonnement, direct in de pop-up.",
+      "sv": "Till den 31 december: 30 % rabatt första året på årsplanen, direkt i popupen.",
+      "cs": "Do 31. prosince: sleva 30 % na první rok ročního plánu přímo ve vyskakovacím okně."
+    },
+    "changes": [
+      {
+        "type": "new",
+        "area": "plus",
+        "text": {
+          "fr": "Offre de fin d'année : l'abonnement annuel StreamPulse+ passe à 13,30 € la première année au lieu de 19 € (soit 1,11 €/mois) jusqu'au 31 décembre à 23 h 59. L'offre s'affiche dans le popup et l'écran StreamPulse+ pour les personnes non abonnées, avec une notification lors de la mise à jour.",
+          "en": "Year-end offer: the StreamPulse+ yearly plan is €13.30 for the first year instead of €19 (€1.11/month) until December 31 at 11:59 pm. Shown in the popup and on the StreamPulse+ screen for non-subscribers, with an update notification.",
+          "es": "Oferta de fin de año: el plan anual de StreamPulse+ pasa a 13,30 € el primer año en lugar de 19 € (1,11 €/mes) hasta el 31 de diciembre a las 23:59. Visible en el popup y en la pantalla de StreamPulse+ para quienes no tienen suscripción, con notificación al actualizar.",
+          "pt-BR": "Oferta de fim de ano: o plano anual do StreamPulse+ sai por 13,30 € no primeiro ano em vez de 19 € (1,11 €/mês) até 31 de dezembro às 23h59. Visível no popup e na tela do StreamPulse+ para quem ainda não assina, com notificação na atualização.",
+          "de": "Jahresendangebot: Das StreamPulse+ Jahresabo kostet bis zum 31. Dezember um 23:59 Uhr im ersten Jahr 13,30 € statt 19 € (1,11 €/Monat). Sichtbar im Popup und auf der StreamPulse+-Ansicht für alle ohne Abo, inklusive Benachrichtigung nach dem Update.",
+          "it": "Offerta di fine anno: il piano annuale di StreamPulse+ è a 13,30 € il primo anno invece di 19 € (1,11 €/mese) fino al 31 dicembre alle 23:59. Visibile nel popup e nella schermata StreamPulse+ per chi non è abbonato, con notifica all'aggiornamento.",
+          "pl": "Oferta na koniec roku: roczny plan StreamPulse+ kosztuje 13,30 € w pierwszym roku zamiast 19 € (1,11 €/mies.) do 31 grudnia, 23:59. Widoczna w popupie i na ekranie StreamPulse+ dla osób bez subskrypcji, wraz z powiadomieniem po aktualizacji.",
+          "tr": "Yıl sonu teklifi: StreamPulse+ yıllık planı 31 Aralık 23:59'a kadar ilk yıl 19 € yerine 13,30 € (ayda 1,11 €). Aboneliği olmayanlar için açılır pencerede, StreamPulse+ ekranında ve güncelleme bildiriminde görünür.",
+          "ru": "Предложение конца года: годовой план StreamPulse+ стоит 13,30 € за первый год вместо 19 € (1,11 €/мес.) до 31 декабря, 23:59. Отображается в попапе и на экране StreamPulse+ для пользователей без подписки, а также в уведомлении при обновлении.",
+          "ja": "年末特典：12月31日 23:59 まで、StreamPulse+ の年間プランが初年度 19 € のところ 13.30 €（月あたり 1.11 €）になります。未登録の方向けにポップアップと StreamPulse+ 画面に表示され、アップデート時にも通知でお知らせします。",
+          "ko": "연말 혜택: 12월 31일 23:59까지 StreamPulse+ 연간 플랜을 첫해 19€ 대신 13.30€(월 1.11€)로 이용할 수 있습니다. 미구독자에게 팝업과 StreamPulse+ 화면, 업데이트 알림으로 안내됩니다.",
+          "ar": "عرض نهاية العام: الاشتراك السنوي في StreamPulse+ بسعر 13.30 € للسنة الأولى بدلاً من 19 € (1.11 € شهريًا) حتى 31 ديسمبر الساعة 23:59. يظهر في النافذة المنبثقة وشاشة StreamPulse+ لغير المشتركين مع إشعار عند التحديث.",
+          "uk": "Пропозиція кінця року: річний план StreamPulse+ коштує 13,30 € за перший рік замість 19 € (1,11 €/міс.) до 31 грудня, 23:59. Показується у спливному вікні та на екрані StreamPulse+ для користувачів без підписки, із сповіщенням під час оновлення.",
+          "id": "Penawaran akhir tahun: paket tahunan StreamPulse+ menjadi 13,30 € di tahun pertama dari harga normal 19 € (1,11 €/bulan) hingga 31 Desember pukul 23.59. Ditampilkan di popup dan layar StreamPulse+ bagi non-pelanggan, disertai notifikasi pembaruan.",
+          "nl": "Eindejaarsaanbieding: het jaarabonnement op StreamPulse+ kost het eerste jaar € 13,30 in plaats van € 19 (€ 1,11/maand) tot 31 december om 23:59. Zichtbaar in de pop-up en op het StreamPulse+-scherm voor niet-abonnees, met een melding bij de update.",
+          "sv": "Årsskifteserbjudande: årsplanen för StreamPulse+ kostar 13,30 € första året i stället för 19 € (1,11 €/mån) fram till 31 december kl. 23:59. Visas i popupen och på StreamPulse+-skärmen för icke-prenumeranter samt som uppdateringsnotis.",
+          "cs": "Koncoroční nabídka: roční plán StreamPulse+ stojí první rok 13,30 € místo 19 € (1,11 €/měs.) až do 31. prosince 23:59. Zobrazuje se v popupu a na obrazovce StreamPulse+ uživatelům bez předplatného spolu s oznámením po aktualizaci."
+        }
+      }
+    ]
+  },
+
+  {
     version: "26.12.24",
     "date": "2026-12-24",
     "title": {

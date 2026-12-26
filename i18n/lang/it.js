@@ -1404,6 +1404,19 @@ export default {
       "unlink": "Scollega",
       "unlinkConfirm": "Conferma scollegamento",
       "unlinked": "Account scollegati. Statistiche e impostazioni restano invariate."
+    },
+    "yearEnd": {
+      "pill": "-30%",
+      "untilTag": "31 DIC.",
+      "stripBody": "Prezzo di fine anno: 13,30 € il 1° anno invece di 19 € · fino al 31 dic.",
+      "stripCta": "Vedi offerta",
+      "cardTitle": "Prezzo di fine anno: -30%",
+      "cardBody": "13,30 € il primo anno invece di 19 €, fino al 31 dicembre.",
+      "yearlyPrice": "13,30 €",
+      "yearlyOld": "poi 19 €/anno",
+      "yearlyNote": "Solo 1,11 €/mese il primo anno",
+      "checkoutYearly": "Abbonati per un anno (13,30 €)",
+      "trustYearly": "Sconto applicato al pagamento · fino al 31 dic."
     }
   },
   "background": {
@@ -1491,7 +1504,9 @@ export default {
       "plusThanksTitle": "Grazie di cuore ❤️",
       "plusThanksMessage": "Il tuo abbonamento a StreamPulse+ mi tocca davvero. Grazie a te posso continuare a migliorare l'estensione. Grazie! Alexis",
       "updateTitle": "StreamPulse è stato aggiornato",
-      "updateMessage": "Clicca per scoprire le novità e le correzioni."
+      "updateMessage": "Clicca per scoprire le novità e le correzioni.",
+      "yearEndPromoTitle": "StreamPulse+: -30% fino al 31 dicembre",
+      "yearEndPromoMessage": "Prezzo di fine anno: il piano annuale a 13,30 € il primo anno invece di 19 €. Clicca per vedere l’offerta."
     },
     "badge": {
       "idle": "StreamPulse",

@@ -1,6 +1,8 @@
 // Installation, mise à jour, démarrage : migrations, onboarding, notes de version.
 
 import { DEFAULT_PREFERENCES } from "../preferences-data.js";
+import { PLUS_KEY } from "../plus.js";
+import { isYearEndOfferEligible } from "../yearend-offer.js";
 import { syncUpdateBadge } from "./action-badge.js";
 import { scheduleKeepAliveAlarm, scheduleWatcherAlarm, setupAutoOpenInventoryAlarm } from "./alarms.js";
 import { syncChzzkAccess } from "./chzzk-access.js";
@@ -8,7 +10,7 @@ import { syncClipsDashboardAccess } from "../clips-dashboard-access.js";
 import { fetchRemoteConfig } from "./config.js";
 import { currentTwitchId, dropsStore, scheduleDropsAlarm } from "./drops.js";
 import { translateWithPrefs } from "./i18n.js";
-import { NotificationCenter } from "./notifications.js";
+import { NotificationCenter, OPEN_PLUS_POPUP_URL } from "./notifications.js";
 import { PlatformChecker } from "./platform-checker.js";
 import { pollStreamers } from "./polling.js";
 import { refreshRaidWatcher } from "./raids.js";
@@ -118,25 +120,28 @@ async function migrateCommunityBadgeOn() {
 // nouveautés. Désactivable dans les Réglages, onglet Alertes.
 const UPDATE_NOTICE_VERSION_KEY = "updateNoticeShownVersion";
 
-async function notifyUpdateOnce(version) {
+export async function notifyUpdateOnce(version, now = Date.now()) {
   try {
     const preferences = await PreferenceStore.get();
     if (preferences.updateNotifications === false) return;
-    const stored = await chrome.storage.local.get(UPDATE_NOTICE_VERSION_KEY);
+    const stored = await chrome.storage.local.get([UPDATE_NOTICE_VERSION_KEY, PLUS_KEY]);
     if (stored[UPDATE_NOTICE_VERSION_KEY] === version) return;
     await chrome.storage.local.set({ [UPDATE_NOTICE_VERSION_KEY]: version });
-    const isVodUnmuteRelease = version === "26.11.21";
-    const title = isVodUnmuteRelease
-      ? "StreamPulse+ : Démutage VOD Twitch"
+    const yearEndEligible = isYearEndOfferEligible(stored[PLUS_KEY], now);
+    const title = yearEndEligible
+      ? translateWithPrefs(preferences, "background.notifications.yearEndPromoTitle")
       : translateWithPrefs(preferences, "background.notifications.updateTitle");
-    const message = isVodUnmuteRelease
-      ? "Restauration automatique du son coupé par copyright sur les rediffusions Twitch. Découvre la mise à jour !"
+    const message = yearEndEligible
+      ? translateWithPrefs(preferences, "background.notifications.yearEndPromoMessage")
       : translateWithPrefs(preferences, "background.notifications.updateMessage");
+    const url = yearEndEligible
+      ? OPEN_PLUS_POPUP_URL
+      : chrome.runtime.getURL("html/changelog.html");
 
     await NotificationCenter.show({
       title,
       message,
-      url: chrome.runtime.getURL("html/changelog.html"),
+      url,
     });
   } catch (error) {
     console.warn("Update notice failed:", error?.message || error);

@@ -22,7 +22,7 @@
       <div class="brand">
         <img src="../images/photos/logosp-64.png" alt="" class="brand-mark" />
         <span class="brand-name" data-i18n="popup.title">StreamPulse</span>
-        <button id="open-plus" class="plus-badge" type="button" data-i18n-attr-title="popup.plus.open" data-i18n-attr-ariaLabel="popup.plus.open" title="Découvrir l'abonnement StreamPulse+" aria-label="Découvrir l'abonnement StreamPulse+"><svg class="plus-badge-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg><svg class="plus-badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span data-i18n="popup.plus.badge">PLUS</span></button>
+        <button id="open-plus" class="plus-badge" type="button" data-i18n-attr-title="popup.plus.open" data-i18n-attr-ariaLabel="popup.plus.open" title="Découvrir l'abonnement StreamPulse+" aria-label="Découvrir l'abonnement StreamPulse+"><svg class="plus-badge-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg><svg class="plus-badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span data-i18n="popup.plus.badge">PLUS</span><span class="plus-badge-promo" id="open-plus-promo" data-i18n="popup.yearEnd.pill" hidden>-30 %</span></button>
       </div>
       <nav class="tabs" role="tablist" data-i18n-attr-ariaLabel="popup.osd.tabsLabel">
         <button id="tab-streamers" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="streamers-view" data-tab="streamers"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span class="tab-label" data-i18n="popup.tabs.streamers">Streamers</span></button>
@@ -55,6 +55,14 @@
         </button>
       </div>
     </header>
+    <div class="trial-strip yearend-strip" id="yearend-strip" role="region" data-i18n-attr-ariaLabel="popup.yearEnd.cardTitle" aria-label="Prix de fin d'année : -30 %" hidden>
+      <b data-i18n="popup.yearEnd.pill">-30 %</b>
+      <span class="yearend-strip-body" data-i18n="popup.yearEnd.stripBody">Prix de fin d'année : 13,30 € la 1re année au lieu de 19 € · jusqu'au 31 déc.</span>
+      <button class="button trial-subscribe" id="yearend-strip-cta" type="button" data-i18n="popup.yearEnd.stripCta">Voir l'offre</button>
+      <button class="yearend-strip-close" id="yearend-strip-close" type="button" data-i18n-attr-ariaLabel="popup.plus.close" data-i18n-attr-title="popup.plus.close" aria-label="Fermer" title="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
     <div class="trial-strip" id="trial-offer-strip" hidden>
       <b data-i18n="popup.trial.offerBadge">7 J</b>
       <span data-i18n="popup.trial.offerBody">StreamPulse+ offert · sans carte bancaire · lié à ton compte Twitch</span>
@@ -319,14 +327,22 @@
           <button class="button button-ghost" id="plus-key-activate" type="submit" data-i18n="popup.plus.activate">Activer</button>
         </form>
         <p class="plus-error" id="plus-key-error" role="alert" hidden></p>
+        <div class="plus-yearend" id="plus-yearend-card" hidden>
+          <div class="plus-yearend-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            <strong data-i18n="popup.yearEnd.cardTitle">Prix de fin d'année : -30 %</strong>
+            <span class="plus-yearend-tag" data-i18n="popup.yearEnd.untilTag">31 DÉC.</span>
+          </div>
+          <p data-i18n="popup.yearEnd.cardBody">13,30 € la 1re année au lieu de 19 €, jusqu'au 31 décembre.</p>
+        </div>
         <div class="plus-plans" role="radiogroup" data-i18n-attr-ariaLabel="popup.plus.plansLabel" aria-label="Formule">
           <button class="plus-plan" type="button" role="radio" aria-checked="false" data-plan="monthly">
             <span class="plan-text"><b data-i18n="popup.plus.monthly">Mensuel</b><small data-i18n="popup.plus.monthlyNote">Sans engagement, résiliable à tout moment</small></span>
             <span class="plan-price"><span data-i18n="popup.plus.monthlyPrice">2,99 €</span><small data-i18n="popup.plus.perMonth">/mois</small></span>
           </button>
           <button class="plus-plan active" type="button" role="radio" aria-checked="true" data-plan="yearly">
-            <span class="plan-text"><b data-i18n="popup.plus.yearly">Annuel</b><small data-i18n="popup.plus.yearlyNote">Soit 1,58 € par mois</small></span>
-            <span class="plan-price"><span class="plus-badge-save" data-i18n="popup.plus.savePercent">-47 %</span><span data-i18n="popup.plus.yearlyPrice">19 €</span><small data-i18n="popup.plus.perYear">/an</small></span>
+            <span class="plan-text"><b data-i18n="popup.plus.yearly">Annuel</b><small id="plus-yearly-note" data-i18n="popup.plus.yearlyNote">Soit 1,58 € par mois</small></span>
+            <span class="plan-price"><span class="plus-badge-save" id="plus-yearly-save" data-i18n="popup.plus.savePercent">-47 %</span><span id="plus-yearly-price" data-i18n="popup.plus.yearlyPrice">19 €</span><small data-i18n="popup.plus.perYear">/an</small><small class="plan-old-line" id="plus-yearly-old" data-i18n="popup.yearEnd.yearlyOld" hidden>puis 19 €/an</small></span>
           </button>
         </div>
         <button class="plus-checkout trial-start" type="button" data-i18n="popup.trial.start" hidden>Débloquer les 7 jours</button>

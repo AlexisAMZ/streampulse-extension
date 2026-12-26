@@ -601,6 +601,9 @@ input[type="checkbox"][role="switch"]:checked::before { background: var(--paper)
 .plus-badge-check { display: none; }
 .plus-badge.is-active .plus-badge-spark { display: none; }
 .plus-badge.is-active .plus-badge-check { display: block; }
+.plus-badge-promo { padding: 2px 5px; border-radius: 999px; background: var(--lcd); color: var(--lcd-ink); font-family: var(--dot, ui-monospace, monospace); font-size: 10.5px; font-weight: 400; line-height: 1; letter-spacing: 0.02em; }
+.plus-badge-promo[hidden],
+.plus-badge.is-active .plus-badge-promo { display: none; }
 /* Animation d'incitation du bouton Plus : en continu pour les non-abonnés */
 .plus-badge.has-attention {
   position: relative;
@@ -1508,6 +1511,13 @@ body.has-trial .stage-pager { top: 100px; }
 .trial-strip span { flex: 1; min-width: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 .trial-strip .trial-subscribe { flex: none; height: 26px; background: var(--lcd-ink); color: var(--lcd); }
 .trial-strip .trial-subscribe:hover { background: #000; }
+.yearend-strip { gap: 10px; padding-inline-start: 6px; }
+.yearend-strip b { flex: none; padding: 3px 8px; border-radius: 7px; background: var(--lcd-ink); color: var(--lcd); font-size: 12.5px; line-height: 1.15; letter-spacing: -0.01em; }
+.yearend-strip .yearend-strip-body { overflow: hidden; font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: -0.005em; text-transform: none; text-overflow: ellipsis; white-space: nowrap; }
+.yearend-strip-close { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--lcd-ink); opacity: 0.72; cursor: pointer; transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.yearend-strip-close:hover { background: rgba(28, 38, 21, 0.12); opacity: 1; }
+.yearend-strip-close:focus-visible { outline: 2px solid var(--lcd-ink); outline-offset: 1px; opacity: 1; }
+.yearend-strip-close svg { width: 13px; height: 13px; }
 .trial-strip.is-ending b { animation: lcd-blink 1s steps(2, start) infinite; }
 @keyframes lcd-blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .trial-strip.is-ending b { animation: none; } }
